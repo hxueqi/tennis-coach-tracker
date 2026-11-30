@@ -56,10 +56,18 @@ class _RegisterScreenState extends State<RegisterScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l.registerTitle)),
+      // Como en el boceto: título centrado y línea bajo la barra.
+      appBar: AppBar(
+        title: Text(l.registerTitle),
+        centerTitle: true,
+        bottom: const PreferredSize(
+          preferredSize: Size.fromHeight(1),
+          child: Divider(height: 1, indent: 16, endIndent: 16),
+        ),
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
           child: Form(
             key: _form,
             autovalidateMode: AutovalidateMode.onUserInteraction,
@@ -73,7 +81,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     textCapitalization: TextCapitalization.words,
                     autofillHints: const [AutofillHints.name],
                     textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(labelText: l.fullNameLabel),
+                    decoration: InputDecoration(
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      labelText: l.fullNameLabel,
+                    ),
                     validator: (v) => Validators.required(l, v),
                   ),
                   const SizedBox(height: 12),
@@ -83,7 +94,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     autofillHints: const [AutofillHints.email],
                     textInputAction: TextInputAction.next,
                     autocorrect: false,
-                    decoration: InputDecoration(labelText: l.emailLabel),
+                    decoration: InputDecoration(
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      labelText: l.emailLabel,
+                    ),
                     validator: (v) => Validators.email(l, v),
                   ),
                   const SizedBox(height: 12),
@@ -92,7 +106,10 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: true,
                     autofillHints: const [AutofillHints.newPassword],
                     textInputAction: TextInputAction.next,
-                    decoration: InputDecoration(labelText: l.passwordMinLabel),
+                    decoration: InputDecoration(
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      labelText: l.passwordMinLabel,
+                    ),
                     validator: (v) => Validators.password(l, v),
                   ),
                   const SizedBox(height: 12),
@@ -101,21 +118,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     obscureText: true,
                     textInputAction: TextInputAction.done,
                     onFieldSubmitted: (_) => _submit(),
-                    decoration: InputDecoration(labelText: l.repeatPasswordLabel),
+                    decoration: InputDecoration(
+                      floatingLabelBehavior: FloatingLabelBehavior.always,
+                      labelText: l.repeatPasswordLabel,
+                    ),
                     validator: (v) => v != _password.text ? l.errorPasswordMatch : null,
                   ),
                   const SizedBox(height: 22),
                   PrimaryButton(label: l.registerButton, loading: _loading, onPressed: _submit),
                   const SizedBox(height: 10),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Text(l.haveAccount, style: GoogleFonts.barlow(fontSize: 15, color: AppColors.muted)),
-                      TextButton(
-                        onPressed: _loading ? null : () => Navigator.of(context).pop(),
-                        child: Text(l.loginLink),
+                  Center(
+                    child: TextButton(
+                      onPressed: _loading ? null : () => Navigator.of(context).pop(),
+                      child: Text(
+                        '${l.haveAccount} ${l.loginLink}',
+                        style: GoogleFonts.barlow(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w500,
+                          color: AppColors.muted,
+                          decoration: TextDecoration.underline,
+                          decorationColor: AppColors.muted,
+                        ),
                       ),
-                    ],
+                    ),
                   ),
                 ],
               ),

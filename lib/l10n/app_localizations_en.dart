@@ -450,7 +450,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get phoneLabel => 'Phone';
 
   @override
-  String get birthDateLabel => 'Date of birth';
+  String get birthDateLabel => 'Birth date';
 
   @override
   String get levelLabel => 'Level';
@@ -571,4 +571,29 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get languageEn => 'English';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String availabilityTitle(String day) {
+    return 'Your schedule · $day';
+  }
+
+  @override
+  String get dayFree => 'Free day: no other sessions.';
+
+  @override
+  String freeTimesLabel(int minutes) {
+    return 'Free times for $minutes min';
+  }
+
+  @override
+  String get noFreeTimes =>
+      'No free times left for this duration. Try another day or a shorter session.';
+
+  @override
+  String slotConflict(String name, String range) {
+    return 'Clashes with $name ($range). Pick a free time.';
+  }
 }

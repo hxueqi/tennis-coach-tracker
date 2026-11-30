@@ -321,3 +321,27 @@ class BottomActionBar extends StatelessWidget {
     ),
   );
 }
+
+/// Formulario en modo edición mientras carga sus datos del servidor (A04, A06, A08).
+class FormLoadingScaffold extends StatelessWidget {
+  const FormLoadingScaffold({super.key, required this.title, this.error, required this.onRetry});
+
+  final String title;
+  final Object? error;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(
+      leading: IconButton(
+        tooltip: context.l10n.cancel,
+        icon: const Icon(Icons.close),
+        onPressed: () => Navigator.of(context).maybePop(),
+      ),
+      title: Text(title),
+    ),
+    body: Center(
+      child: error != null ? ErrorView(error: error!, onRetry: onRetry) : const CircularProgressIndicator(),
+    ),
+  );
+}

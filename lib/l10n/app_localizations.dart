@@ -923,7 +923,7 @@ abstract class AppLocalizations {
   /// No description provided for @birthDateLabel.
   ///
   /// In es, this message translates to:
-  /// **'Fecha de nacimiento'**
+  /// **'Nacimiento'**
   String get birthDateLabel;
 
   /// No description provided for @levelLabel.
@@ -1153,6 +1153,42 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'English'**
   String get languageEn;
+
+  /// No description provided for @done.
+  ///
+  /// In es, this message translates to:
+  /// **'Aceptar'**
+  String get done;
+
+  /// No description provided for @availabilityTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Tu agenda · {day}'**
+  String availabilityTitle(String day);
+
+  /// No description provided for @dayFree.
+  ///
+  /// In es, this message translates to:
+  /// **'Día libre: no tienes otras sesiones.'**
+  String get dayFree;
+
+  /// No description provided for @freeTimesLabel.
+  ///
+  /// In es, this message translates to:
+  /// **'Horas libres para {minutes} min'**
+  String freeTimesLabel(int minutes);
+
+  /// No description provided for @noFreeTimes.
+  ///
+  /// In es, this message translates to:
+  /// **'No quedan horas libres para esta duración. Prueba otro día o una duración más corta.'**
+  String get noFreeTimes;
+
+  /// No description provided for @slotConflict.
+  ///
+  /// In es, this message translates to:
+  /// **'Coincide con {name} ({range}). Elige una hora libre.'**
+  String slotConflict(String name, String range);
 }
 
 class _AppLocalizationsDelegate

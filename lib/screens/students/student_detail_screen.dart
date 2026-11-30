@@ -167,7 +167,7 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
               IconButton(
                 tooltip: l.editStudent,
                 icon: const Icon(Icons.edit_outlined),
-                onPressed: () => _push(StudentFormScreen(student: s), dialog: true),
+                onPressed: () => _push(StudentFormScreen(studentId: s.id), dialog: true),
               ),
               PopupMenuButton<int>(
                 onSelected: (_) => _toggleArchive(),

@@ -6,16 +6,17 @@ import '../../models/student.dart';
 import '../../providers/students_provider.dart';
 import '../../services/student_service.dart';
 import '../../utils/l10n.dart';
+import '../../utils/pickers.dart';
 import '../../utils/ui.dart';
 import '../../utils/validators.dart';
 import '../../widgets/common.dart';
 
 /// A08 · Crear / editar alumno.
 class StudentFormScreen extends StatefulWidget {
-  const StudentFormScreen({super.key, this.student});
+  const StudentFormScreen({super.key, this.studentId});
 
-  /// Alumno a editar (ya cargado con E08 en A09); `null` = nuevo.
-  final Student? student;
+  /// Alumno a editar, que se carga con E08; `null` = nuevo.
+  final String? studentId;
 
   @override
   State<StudentFormScreen> createState() => _StudentFormScreenState();
@@ -35,25 +36,42 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
   bool _saving = false;
   bool _dirty = false;
 
-  bool get _editing => widget.student != null;
+  /// Alumno original en modo edición (E08).
+  Student? _student;
+  Object? _loadError;
+
+  bool get _editing => widget.studentId != null;
 
   @override
   void initState() {
     super.initState();
-    final s = widget.student;
-    if (s != null) {
+    if (_editing) _load();
+    for (final c in [_first, _last, _phone, _email, _goals]) {
+      c.addListener(_touch);
+    }
+  }
+
+  /// E08: carga y rellena los datos del alumno.
+  Future<void> _load() async {
+    setState(() => _loadError = null);
+    try {
+      final s = await context.read<StudentService>().get(widget.studentId!);
+      if (!mounted) return;
       _first.text = s.firstName;
       _last.text = s.lastName;
       _phone.text = s.phone ?? '';
       _email.text = s.email ?? '';
       _goals.text = s.goals ?? '';
-      _birth = s.birthDate;
-      _level = s.level;
-      _hand = s.dominantHand;
-      _backhand = s.backhandType;
-    }
-    for (final c in [_first, _last, _phone, _email, _goals]) {
-      c.addListener(_touch);
+      setState(() {
+        _student = s;
+        _birth = s.birthDate;
+        _level = s.level;
+        _hand = s.dominantHand;
+        _backhand = s.backhandType;
+        _dirty = false;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _loadError = e);
     }
   }
 
@@ -71,12 +89,12 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
 
   Future<void> _pickBirth() async {
     final now = DateTime.now();
-    final d = await showDatePicker(
-      context: context,
-      initialDate: _birth ?? DateTime(now.year - 20),
-      firstDate: DateTime(1920),
-      lastDate: now,
-      initialDatePickerMode: DatePickerMode.year,
+    final d = await showWheelDatePicker(
+      context,
+      title: context.l10n.birthDateLabel,
+      initial: _birth ?? DateTime(now.year - 20, 1, 1),
+      first: DateTime(1920),
+      last: now,
     );
     if (d != null) {
       setState(() {
@@ -92,7 +110,7 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
     FocusScope.of(context).unfocus();
     setState(() => _saving = true);
     final draft = Student(
-      id: widget.student?.id ?? '',
+      id: widget.studentId ?? '',
       firstName: _first.text,
       lastName: _last.text,
       phone: _phone.text,
@@ -102,7 +120,7 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
       dominantHand: _hand,
       backhandType: _backhand,
       goals: _goals.text,
-      status: widget.student?.status ?? StudentStatus.active,
+      status: _student?.status ?? StudentStatus.active,
     );
     try {
       final service = context.read<StudentService>();
@@ -124,6 +142,10 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final opt = ' (${l.optional})';
+
+    if (_editing && _student == null) {
+      return FormLoadingScaffold(title: l.studentEditTitle, error: _loadError, onRetry: _load);
+    }
 
     return UnsavedChangesGuard(
       dirty: _dirty && !_saving,
@@ -167,12 +189,44 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
                 ],
               ),
               const SizedBox(height: 12),
-              TextFormField(
-                controller: _phone,
-                keyboardType: TextInputType.phone,
-                textInputAction: TextInputAction.next,
-                decoration: InputDecoration(labelText: l.phoneLabel + opt),
-                validator: (v) => Validators.optionalPhone(l, v),
+              // Teléfono y fecha de nacimiento en la misma fila, como en el boceto.
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Expanded(
+                    child: TextFormField(
+                      controller: _phone,
+                      keyboardType: TextInputType.phone,
+                      textInputAction: TextInputAction.next,
+                      decoration: InputDecoration(labelText: l.phoneLabel + opt),
+                      validator: (v) => Validators.optionalPhone(l, v),
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: _pickBirth,
+                      child: InputDecorator(
+                        isEmpty: _birth == null,
+                        decoration: InputDecoration(
+                          labelText: l.birthDateLabel + opt,
+                          suffixIcon: _birth == null
+                              ? const Icon(Icons.cake_outlined)
+                              : IconButton(
+                                  tooltip: l.cancel,
+                                  icon: const Icon(Icons.clear),
+                                  onPressed: () => setState(() {
+                                    _birth = null;
+                                    _dirty = true;
+                                  }),
+                                ),
+                        ),
+                        child: _birth == null ? null : Text(Fmt(context).numericDate(_birth!)),
+                      ),
+                    ),
+                  ),
+                ],
               ),
               const SizedBox(height: 12),
               TextFormField(
@@ -182,28 +236,6 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
                 textInputAction: TextInputAction.next,
                 decoration: InputDecoration(labelText: l.emailLabel + opt),
                 validator: (v) => Validators.optionalEmail(l, v),
-              ),
-              const SizedBox(height: 12),
-              InkWell(
-                borderRadius: BorderRadius.circular(14),
-                onTap: _pickBirth,
-                child: InputDecorator(
-                  isEmpty: _birth == null,
-                  decoration: InputDecoration(
-                    labelText: l.birthDateLabel + opt,
-                    suffixIcon: _birth == null
-                        ? const Icon(Icons.cake_outlined)
-                        : IconButton(
-                            tooltip: l.cancel,
-                            icon: const Icon(Icons.clear),
-                            onPressed: () => setState(() {
-                              _birth = null;
-                              _dirty = true;
-                            }),
-                          ),
-                  ),
-                  child: _birth == null ? null : Text(Fmt(context).numericDate(_birth!)),
-                ),
               ),
               const SizedBox(height: 12),
               DropdownButtonFormField<StudentLevel>(

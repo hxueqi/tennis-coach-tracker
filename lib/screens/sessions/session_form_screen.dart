@@ -10,16 +10,18 @@ import '../../services/session_service.dart';
 import '../../services/student_service.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/l10n.dart';
+import '../../utils/pickers.dart';
 import '../../utils/refresh.dart';
 import '../../utils/ui.dart';
 import '../../widgets/common.dart';
+import '../../widgets/day_availability.dart';
 
 /// A04 · Crear / editar sesión.
 class SessionFormScreen extends StatefulWidget {
-  const SessionFormScreen({super.key, this.session, this.initialDate, this.initialStudent});
+  const SessionFormScreen({super.key, this.sessionId, this.initialDate, this.initialStudent});
 
-  /// Sesión a editar (ya cargada con E12 en A05); `null` = nueva.
-  final Session? session;
+  /// Sesión a editar, que se carga con E12; `null` = nueva.
+  final String? sessionId;
   final DateTime? initialDate;
   final Student? initialStudent;
 
@@ -40,29 +42,88 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
   bool _saving = false;
   bool _dirty = false;
 
-  bool get _editing => widget.session != null;
+  /// Sesión original en modo edición (E12).
+  Session? _session;
+  Object? _loadError;
+
+  /// Sesiones previstas del día elegido (E11), sin la que se edita.
+  List<Session>? _busy;
+  Object? _busyError;
+  int _busyRequest = 0;
+
+  /// `true` cuando el entrenador ya ha elegido la hora; si no, se propone la primera libre.
+  bool _timeChosen = false;
+
+  bool get _editing => widget.sessionId != null;
 
   @override
   void initState() {
     super.initState();
-    final s = widget.session;
-    if (s != null) {
-      _student = s.student;
-      _date = DateTime(s.startAt.year, s.startAt.month, s.startAt.day);
-      _time = TimeOfDay.fromDateTime(s.startAt);
-      _duration = s.durationMinutes;
-      _location.text = s.location ?? '';
-      _goal.text = s.plannedGoal ?? '';
+    final now = DateTime.now();
+    final d = widget.initialDate ?? now;
+    _date = DateTime(d.year, d.month, d.day);
+    final isToday = _date == DateTime(now.year, now.month, now.day);
+    _time = isToday && now.hour < 22 ? TimeOfDay(hour: now.hour + 1, minute: 0) : const TimeOfDay(hour: 9, minute: 0);
+    _student = widget.initialStudent;
+    if (_editing) {
+      _load();
     } else {
-      final now = DateTime.now();
-      final d = widget.initialDate ?? now;
-      _date = DateTime(d.year, d.month, d.day);
-      final isToday = _date == DateTime(now.year, now.month, now.day);
-      _time = isToday && now.hour < 22 ? TimeOfDay(hour: now.hour + 1, minute: 0) : const TimeOfDay(hour: 9, minute: 0);
-      _student = widget.initialStudent;
+      _loadDay();
     }
     _location.addListener(_touch);
     _goal.addListener(_touch);
+  }
+
+  /// E12: carga y rellena los datos de la sesión.
+  Future<void> _load() async {
+    setState(() => _loadError = null);
+    try {
+      final s = await context.read<SessionService>().get(widget.sessionId!);
+      if (!mounted) return;
+      _location.text = s.location ?? '';
+      _goal.text = s.plannedGoal ?? '';
+      setState(() {
+        _session = s;
+        _student = s.student;
+        _date = DateTime(s.startAt.year, s.startAt.month, s.startAt.day);
+        _time = TimeOfDay.fromDateTime(s.startAt);
+        _duration = s.durationMinutes;
+        _dirty = false;
+      });
+      _loadDay();
+    } catch (e) {
+      if (mounted) setState(() => _loadError = e);
+    }
+  }
+
+  /// E11 para un solo día: muestra la agenda y las horas libres.
+  Future<void> _loadDay() async {
+    final id = ++_busyRequest;
+    final day = _date;
+    setState(() {
+      _busy = null;
+      _busyError = null;
+    });
+    try {
+      final sessions = await context.read<SessionService>().inRange(day, day.add(const Duration(days: 1)));
+      if (!mounted || id != _busyRequest) return;
+      final busy = sessions.where((x) => x.isScheduled && x.id != widget.sessionId).toList();
+      setState(() {
+        _busy = busy;
+        if (!_editing && !_timeChosen && _clashes) {
+          final free = freeStartTimes(day, Duration(minutes: _duration), busy);
+          if (free.isNotEmpty) _time = TimeOfDay.fromDateTime(free.first);
+        }
+      });
+    } catch (e) {
+      if (mounted && id == _busyRequest) setState(() => _busyError = e);
+    }
+  }
+
+  bool get _clashes {
+    final busy = _busy;
+    if (busy == null) return false;
+    return conflictWith(_start, _start.add(Duration(minutes: _duration)), busy) != null;
   }
 
   void _touch() {
@@ -95,28 +156,26 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
   }
 
   Future<void> _pickDate() async {
-    final d = await showDatePicker(
-      context: context,
-      initialDate: _date,
-      firstDate: DateTime(2020),
-      lastDate: DateTime(2035, 12, 31),
+    final d = await showWheelDatePicker(
+      context,
+      title: context.l10n.dateLabel,
+      initial: _date,
+      first: DateTime(2020),
+      last: DateTime(2035, 12, 31),
     );
-    if (d == null) return;
+    if (d == null || d == _date) return;
     setState(() {
       _date = d;
       _dirty = true;
     });
+    _loadDay();
   }
 
   Future<void> _pickTime() async {
-    final t = await showTimePicker(
-      context: context,
-      initialTime: _time,
-      builder: (ctx, child) =>
-          MediaQuery(data: MediaQuery.of(ctx).copyWith(alwaysUse24HourFormat: true), child: child!),
-    );
+    final t = await showWheelTimePicker(context, title: context.l10n.timeLabel, initial: _time);
     if (t == null) return;
     setState(() {
+      _timeChosen = true;
       _time = t;
       _dirty = true;
     });
@@ -146,18 +205,18 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
     final start = _start;
     final end = start.add(Duration(minutes: _duration));
     try {
-      if (await service.hasOverlap(start, end, excludeId: widget.session?.id)) {
+      if (await service.hasOverlap(start, end, excludeId: widget.sessionId)) {
         if (mounted) await _showOverlap();
         return;
       }
       final draft = Session(
-        id: widget.session?.id ?? '',
+        id: widget.sessionId ?? '',
         studentId: _student!.id,
         startAt: start,
         endAt: end,
         location: _location.text,
         plannedGoal: _goal.text,
-        status: widget.session?.status ?? SessionStatus.scheduled,
+        status: _session?.status ?? SessionStatus.scheduled,
       );
       if (_editing) {
         final json = draft.toJson()..remove('status');
@@ -187,6 +246,10 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
     final fmt = Fmt(context);
     final durations = {..._durations, _duration}.toList()..sort();
 
+    if (_editing && _session == null) {
+      return FormLoadingScaffold(title: l.sessionEditTitle, error: _loadError, onRetry: _load);
+    }
+
     return UnsavedChangesGuard(
       dirty: _dirty && !_saving,
       child: Scaffold(
@@ -207,7 +270,7 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
               placeholder: l.selectStudent,
               icon: Icons.person_search_outlined,
               errorText: _studentError ? l.errorRequired : null,
-              onTap: _editing ? null : _pickStudent,
+              onTap: _pickStudent,
             ),
             const SizedBox(height: 12),
             Row(
@@ -215,7 +278,9 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
                 Expanded(
                   child: _PickerField(
                     label: l.dateLabel,
-                    value: fmt.numericDate(_date),
+                    value: _date.year == DateTime.now().year
+                        ? fmt.dayShort(_date)
+                        : '${fmt.dayShort(_date)} ${_date.year}',
                     icon: Icons.calendar_today_outlined,
                     onTap: _pickDate,
                   ),
@@ -248,6 +313,20 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
               ],
             ),
             const SizedBox(height: 14),
+            DayAvailability(
+              day: _date,
+              busy: _busy,
+              error: _busyError,
+              onRetry: _loadDay,
+              start: _start,
+              duration: Duration(minutes: _duration),
+              onPick: (t) => setState(() {
+                _timeChosen = true;
+                _time = TimeOfDay.fromDateTime(t);
+                _dirty = true;
+              }),
+            ),
+            const SizedBox(height: 14),
             TextField(
               controller: _location,
               textCapitalization: TextCapitalization.sentences,
@@ -264,7 +343,7 @@ class _SessionFormScreenState extends State<SessionFormScreen> {
           ],
         ),
         bottomNavigationBar: BottomActionBar(
-          children: [PrimaryButton(label: l.saveSession, loading: _saving, onPressed: _save)],
+          children: [PrimaryButton(label: l.saveSession, loading: _saving, onPressed: _clashes ? null : _save)],
         ),
       ),
     );

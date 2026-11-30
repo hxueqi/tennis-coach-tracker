@@ -13,6 +13,7 @@ import '../../utils/refresh.dart';
 import '../../utils/ui.dart';
 import '../../widgets/common.dart';
 import '../../widgets/last_time_card.dart';
+import '../../widgets/report_summary_card.dart';
 import '../students/student_detail_screen.dart';
 import 'report_form_screen.dart';
 import 'session_form_screen.dart';
@@ -157,23 +158,11 @@ class _SessionDetailScreenState extends State<SessionDetailScreen> {
                       ),
                     ),
                     const SizedBox(height: 12),
+                    LastTimeCard(session: _lastTime, nextLabel: l.forToday),
                     if (s.status == SessionStatus.completed && s.report != null) ...[
-                      LastTimeCard(session: s, title: l.reportSection, nextLabel: l.forNextTime),
-                      if ((s.report!.drills ?? '').isNotEmpty) ...[
-                        const SizedBox(height: 12),
-                        AppCard(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(l.drillsLabel, style: GoogleFonts.barlow(fontSize: 13, color: AppColors.muted)),
-                              const SizedBox(height: 2),
-                              Text(s.report!.drills!, style: GoogleFonts.barlow(fontSize: 15)),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ] else
-                      LastTimeCard(session: _lastTime, nextLabel: l.forToday),
+                      const SizedBox(height: 12),
+                      ReportSummaryCard(report: s.report!),
+                    ],
                     if (s.isScheduled && !started) ...[
                       const SizedBox(height: 12),
                       Text(
@@ -194,10 +183,10 @@ class _SessionDetailScreenState extends State<SessionDetailScreen> {
               PrimaryButton(
                 label: l.logTraining,
                 accent: true,
-                onPressed: started && !_busy ? () => _open(ReportFormScreen(session: s), dialog: true) : null,
+                onPressed: started && !_busy ? () => _open(ReportFormScreen.create(session: s), dialog: true) : null,
               ),
               OutlinedButton(
-                onPressed: _busy ? null : () => _open(SessionFormScreen(session: s), dialog: true),
+                onPressed: _busy ? null : () => _open(SessionFormScreen(sessionId: s.id), dialog: true),
                 child: Text(l.editSession),
               ),
             ],
@@ -205,7 +194,7 @@ class _SessionDetailScreenState extends State<SessionDetailScreen> {
           SessionStatus.completed => BottomActionBar(
             children: [
               OutlinedButton(
-                onPressed: () => _open(ReportFormScreen(session: s, existing: s.report), dialog: true),
+                onPressed: () => _open(ReportFormScreen.edit(sessionId: s.id), dialog: true),
                 child: Text(l.editReport),
               ),
             ],

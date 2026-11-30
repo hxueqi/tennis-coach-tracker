@@ -2,7 +2,6 @@
   "@@locale": "en",
   "appName": "Trazo",
   "tagline": "Trace every student's progress",
-
   "save": "Save",
   "cancel": "Cancel",
   "confirm": "Confirm",
@@ -13,18 +12,15 @@
   "discardBody": "Any changes you haven't saved will be lost.",
   "discard": "Discard",
   "keepEditing": "Keep editing",
-
   "errorNetwork": "Can't reach the server. Check your connection and try again.",
   "errorGeneric": "Something went wrong. Please try again.",
   "errorSessionExpired": "Your session has expired. Please sign in again.",
   "errorRequired": "Required",
   "errorEmail": "Enter a valid email",
   "errorPhone": "Enter a valid phone number",
-
   "navCalendar": "Calendar",
   "navStudents": "Students",
   "navProfile": "Profile",
-
   "emailLabel": "Email",
   "passwordLabel": "Password",
   "showPassword": "Show password",
@@ -34,7 +30,6 @@
   "createAccountLink": "Create account",
   "errorInvalidCredentials": "Incorrect email or password.",
   "errorEmailNotConfirmed": "Confirm your email before signing in.",
-
   "registerTitle": "Create account",
   "fullNameLabel": "Full name",
   "passwordMinLabel": "Password (min. 8 characters)",
@@ -47,21 +42,24 @@
   "errorEmailTaken": "An account with this email already exists.",
   "errorWeakPassword": "That password is too weak.",
   "registerCheckEmail": "Account created. Check your email to confirm it, then sign in.",
-
   "viewMonth": "Month",
   "viewWeek": "Week",
   "sessionCount": "{count, plural, =0{No sessions} =1{1 session} other{{count} sessions}}",
-  "@sessionCount": { "placeholders": { "count": { "type": "int" } } },
+  "@sessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "noSessionsDay": "No sessions on this day",
   "noSessionsDayHint": "Tap + to schedule one.",
   "newSession": "New session",
   "today": "Today",
-
   "statusScheduled": "Scheduled",
   "statusCompleted": "Completed",
   "statusCancelled": "Cancelled",
   "statusNoShow": "No-show",
-
   "sessionNewTitle": "New session",
   "sessionEditTitle": "Edit session",
   "studentLabel": "Student",
@@ -71,7 +69,13 @@
   "timeLabel": "Time",
   "durationLabel": "Duration",
   "minutes": "{count} min",
-  "@minutes": { "placeholders": { "count": { "type": "int" } } },
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "locationLabel": "Court or venue",
   "plannedGoalLabel": "Planned focus",
   "saveSession": "Save session",
@@ -80,7 +84,6 @@
   "sessionCreated": "Session created",
   "sessionUpdated": "Session updated",
   "noActiveStudents": "You don't have any active students yet.",
-
   "sessionTitle": "Session",
   "markNoShow": "No-show",
   "cancelSession": "Cancel session",
@@ -102,12 +105,23 @@
   "reportSection": "Session log",
   "effortLabel": "Effort",
   "effortValue": "Effort {value}/5",
-  "@effortValue": { "placeholders": { "value": { "type": "int" } } },
+  "@effortValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "drillsLabel": "Drills",
   "noGoal": "No focus set",
-
   "reportTitle": "Log · {name}",
-  "@reportTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@reportTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "focusAreasLabel": "Areas worked on",
   "errorFocusAreas": "Choose at least one area",
   "drillsDoneLabel": "Drills done",
@@ -121,8 +135,16 @@
   "reportUpdated": "Log updated",
   "errorSessionNotAvailable": "This session can no longer be logged.",
   "ratingOf": "{area}: {value} out of 5",
-  "@ratingOf": { "placeholders": { "area": { "type": "String" }, "value": { "type": "int" } } },
-
+  "@ratingOf": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "areaForehand": "Forehand",
   "areaBackhand": "Backhand",
   "areaServe": "Serve",
@@ -131,15 +153,26 @@
   "areaFootwork": "Footwork",
   "areaTactics": "Tactics",
   "areaFitness": "Fitness",
-
   "studentsTitle": "Students",
   "searchStudents": "Search students…",
   "filterActive": "Active",
   "filterArchived": "Archived",
   "lastSessionOn": "Last: {date}",
-  "@lastSessionOn": { "placeholders": { "date": { "type": "String" } } },
+  "@lastSessionOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "nextSessionOn": "Next: {date}",
-  "@nextSessionOn": { "placeholders": { "date": { "type": "String" } } },
+  "@nextSessionOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "noLastSession": "No training yet",
   "noNextSession": "Nothing scheduled",
   "noStudents": "You don't have any students yet",
@@ -147,18 +180,16 @@
   "noArchivedStudents": "No archived students",
   "noSearchResults": "No students match your search",
   "addStudent": "Add student",
-
   "levelBeginner": "Beginner",
   "levelIntermediate": "Intermediate",
   "levelAdvanced": "Advanced",
   "levelCompetition": "Competition",
-
   "studentNewTitle": "New student",
   "studentEditTitle": "Edit student",
   "firstNameLabel": "First name",
   "lastNameLabel": "Last name",
   "phoneLabel": "Phone",
-  "birthDateLabel": "Date of birth",
+  "birthDateLabel": "Birth date",
   "levelLabel": "Level",
   "dominantHandLabel": "Dominant hand",
   "handRight": "Right-handed",
@@ -172,7 +203,6 @@
   "saveStudent": "Save student",
   "studentCreated": "Student added",
   "studentUpdated": "Student updated",
-
   "nextSessionLabel": "Next session",
   "noUpcoming": "No sessions scheduled",
   "historyLabel": "History",
@@ -182,14 +212,25 @@
   "archiveStudent": "Archive student",
   "reactivateStudent": "Reactivate student",
   "confirmArchiveTitle": "Archive {name}?",
-  "@confirmArchiveTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@confirmArchiveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "confirmArchiveBody": "They will no longer appear among active students. Their history is kept and you can reactivate them.",
   "confirmReactivateTitle": "Reactivate {name}?",
-  "@confirmReactivateTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@confirmReactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "studentArchived": "Student archived",
   "studentReactivated": "Student reactivated",
   "archivedBadge": "Archived",
-
   "profileTitle": "Profile",
   "clubLabel": "Club or centre",
   "saveChanges": "Save changes",
@@ -200,5 +241,35 @@
   "languageLabel": "App language",
   "languageAuto": "Automatic",
   "languageEs": "Español",
-  "languageEn": "English"
+  "languageEn": "English",
+  "done": "Done",
+  "availabilityTitle": "Your schedule · {day}",
+  "@availabilityTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayFree": "Free day: no other sessions.",
+  "freeTimesLabel": "Free times for {minutes} min",
+  "@freeTimesLabel": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "noFreeTimes": "No free times left for this duration. Try another day or a shorter session.",
+  "slotConflict": "Clashes with {name} ({range}). Pick a free time.",
+  "@slotConflict": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  }
 }

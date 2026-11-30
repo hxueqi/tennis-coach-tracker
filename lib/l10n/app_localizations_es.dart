@@ -452,7 +452,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get phoneLabel => 'Teléfono';
 
   @override
-  String get birthDateLabel => 'Fecha de nacimiento';
+  String get birthDateLabel => 'Nacimiento';
 
   @override
   String get levelLabel => 'Nivel';
@@ -573,4 +573,29 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get languageEn => 'English';
+
+  @override
+  String get done => 'Aceptar';
+
+  @override
+  String availabilityTitle(String day) {
+    return 'Tu agenda · $day';
+  }
+
+  @override
+  String get dayFree => 'Día libre: no tienes otras sesiones.';
+
+  @override
+  String freeTimesLabel(int minutes) {
+    return 'Horas libres para $minutes min';
+  }
+
+  @override
+  String get noFreeTimes =>
+      'No quedan horas libres para esta duración. Prueba otro día o una duración más corta.';
+
+  @override
+  String slotConflict(String name, String range) {
+    return 'Coincide con $name ($range). Elige una hora libre.';
+  }
 }

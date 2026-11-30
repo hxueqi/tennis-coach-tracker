@@ -14,10 +14,15 @@ import '../../widgets/common.dart';
 
 /// A06 · Registrar entrenamiento. Pensado para completarse en menos de un minuto.
 class ReportFormScreen extends StatefulWidget {
-  const ReportFormScreen({super.key, required this.session, this.existing});
+  /// Registro nuevo de una sesión ya cargada en A05.
+  ReportFormScreen.create({super.key, required Session this.session}) : sessionId = session.id, editing = false;
 
-  final Session session;
-  final SessionReport? existing;
+  /// Edición de un registro existente: se carga con E12.
+  const ReportFormScreen.edit({super.key, required this.sessionId}) : session = null, editing = true;
+
+  final String sessionId;
+  final Session? session;
+  final bool editing;
 
   @override
   State<ReportFormScreen> createState() => _ReportFormScreenState();
@@ -34,24 +39,46 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
   bool _saving = false;
   bool _dirty = false;
 
-  bool get _editing => widget.existing != null;
+  Session? _session;
+  Object? _loadError;
+
+  bool get _editing => widget.editing;
 
   @override
   void initState() {
     super.initState();
-    final r = widget.existing;
-    if (r != null) {
-      _areas.addAll(r.focusAreas);
-      _ratings.addAll(r.ratings);
-      _effort = r.effort;
-      _drills.text = r.drills ?? '';
-      _notes.text = r.notes ?? '';
-      _next.text = r.nextGoals ?? '';
-    }
+    _session = widget.session;
+    if (_editing) _load();
     for (final c in [_drills, _notes, _next]) {
       c.addListener(() {
         if (!_dirty) setState(() => _dirty = true);
       });
+    }
+  }
+
+  /// E12: rellena el formulario con el registro existente.
+  Future<void> _load() async {
+    setState(() => _loadError = null);
+    try {
+      final s = await context.read<SessionService>().get(widget.sessionId);
+      if (!mounted) return;
+      final r = s.report;
+      _drills.text = r?.drills ?? '';
+      _notes.text = r?.notes ?? '';
+      _next.text = r?.nextGoals ?? '';
+      setState(() {
+        _session = s;
+        _areas
+          ..clear()
+          ..addAll(r?.focusAreas ?? const []);
+        _ratings
+          ..clear()
+          ..addAll(r?.ratings ?? const {});
+        _effort = r?.effort;
+        _dirty = false;
+      });
+    } catch (e) {
+      if (mounted) setState(() => _loadError = e);
     }
   }
 
@@ -83,7 +110,7 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
     FocusScope.of(context).unfocus();
     setState(() => _saving = true);
     final report = SessionReport(
-      sessionId: widget.session.id,
+      sessionId: widget.sessionId,
       focusAreas: List.of(_areas),
       ratings: Map.of(_ratings),
       effort: _effort,
@@ -113,7 +140,10 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     final fmt = Fmt(context);
-    final s = widget.session;
+    final s = _session;
+    if (s == null) {
+      return FormLoadingScaffold(title: l.editReport, error: _loadError, onRetry: _load);
+    }
     // Áreas guardadas que ya no están en el catálogo actual se conservan.
     final catalog = [for (final a in FocusArea.values) a.code, ..._areas.where((c) => FocusArea.tryParse(c) == null)];
 
@@ -126,7 +156,7 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
             icon: const Icon(Icons.close),
             onPressed: () => Navigator.of(context).maybePop(),
           ),
-          title: Text(l.reportTitle(s.student?.firstName ?? '')),
+          title: Text(l.reportTitle(s.student?.fullName ?? '')),
         ),
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 0, 16, 24),
@@ -157,6 +187,14 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
                   style: GoogleFonts.barlow(color: AppColors.clay, fontWeight: FontWeight.w500),
                 ),
               ),
+            const SizedBox(height: 16),
+            TextField(
+              controller: _drills,
+              minLines: 2,
+              maxLines: 4,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: l.drillsDoneLabel, alignLabelWithHint: true),
+            ),
             SectionHeader(l.ratingsLabel, trailing: '1 · 5'),
             if (_areas.isEmpty)
               Text(l.ratingsHint, style: GoogleFonts.barlow(fontSize: 14, color: AppColors.muted))
@@ -182,14 +220,6 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
               }),
             ),
             const SizedBox(height: 16),
-            TextField(
-              controller: _drills,
-              minLines: 2,
-              maxLines: 4,
-              textCapitalization: TextCapitalization.sentences,
-              decoration: InputDecoration(labelText: l.drillsDoneLabel, alignLabelWithHint: true),
-            ),
-            const SizedBox(height: 12),
             TextField(
               controller: _notes,
               minLines: 2,

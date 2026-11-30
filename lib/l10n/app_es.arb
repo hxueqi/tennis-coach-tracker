@@ -2,7 +2,6 @@
   "@@locale": "es",
   "appName": "Trazo",
   "tagline": "Traza el progreso de cada alumno",
-
   "save": "Guardar",
   "cancel": "Cancelar",
   "confirm": "Confirmar",
@@ -13,18 +12,15 @@
   "discardBody": "Los cambios que no hayas guardado se perderán.",
   "discard": "Descartar",
   "keepEditing": "Seguir editando",
-
   "errorNetwork": "No hay conexión con el servidor. Comprueba tu red e inténtalo de nuevo.",
   "errorGeneric": "Algo ha fallado. Inténtalo de nuevo.",
   "errorSessionExpired": "Tu sesión ha caducado. Vuelve a iniciar sesión.",
   "errorRequired": "Campo obligatorio",
   "errorEmail": "Introduce un correo válido",
   "errorPhone": "Introduce un teléfono válido",
-
   "navCalendar": "Calendario",
   "navStudents": "Alumnos",
   "navProfile": "Perfil",
-
   "emailLabel": "Correo electrónico",
   "passwordLabel": "Contraseña",
   "showPassword": "Mostrar contraseña",
@@ -34,7 +30,6 @@
   "createAccountLink": "Crear cuenta",
   "errorInvalidCredentials": "Correo o contraseña incorrectos.",
   "errorEmailNotConfirmed": "Confirma tu correo antes de iniciar sesión.",
-
   "registerTitle": "Crear cuenta",
   "fullNameLabel": "Nombre completo",
   "passwordMinLabel": "Contraseña (mín. 8 caracteres)",
@@ -47,21 +42,24 @@
   "errorEmailTaken": "Ya existe una cuenta con este correo.",
   "errorWeakPassword": "La contraseña es demasiado débil.",
   "registerCheckEmail": "Cuenta creada. Revisa tu correo para confirmarla y después inicia sesión.",
-
   "viewMonth": "Mes",
   "viewWeek": "Sem.",
   "sessionCount": "{count, plural, =0{Sin sesiones} =1{1 sesión} other{{count} sesiones}}",
-  "@sessionCount": { "placeholders": { "count": { "type": "int" } } },
+  "@sessionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "noSessionsDay": "No hay sesiones este día",
   "noSessionsDayHint": "Pulsa + para programar una.",
   "newSession": "Nueva sesión",
   "today": "Hoy",
-
   "statusScheduled": "Prevista",
   "statusCompleted": "Completada",
   "statusCancelled": "Cancelada",
   "statusNoShow": "No presentado",
-
   "sessionNewTitle": "Nueva sesión",
   "sessionEditTitle": "Editar sesión",
   "studentLabel": "Alumno",
@@ -71,7 +69,13 @@
   "timeLabel": "Hora",
   "durationLabel": "Duración",
   "minutes": "{count} min",
-  "@minutes": { "placeholders": { "count": { "type": "int" } } },
+  "@minutes": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "locationLabel": "Pista o lugar",
   "plannedGoalLabel": "Objetivo previsto",
   "saveSession": "Guardar sesión",
@@ -80,7 +84,6 @@
   "sessionCreated": "Sesión creada",
   "sessionUpdated": "Sesión actualizada",
   "noActiveStudents": "Todavía no tienes alumnos activos.",
-
   "sessionTitle": "Sesión",
   "markNoShow": "No presentado",
   "cancelSession": "Cancelar sesión",
@@ -102,12 +105,23 @@
   "reportSection": "Registro de la sesión",
   "effortLabel": "Esfuerzo",
   "effortValue": "Esfuerzo {value}/5",
-  "@effortValue": { "placeholders": { "value": { "type": "int" } } },
+  "@effortValue": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "drillsLabel": "Ejercicios",
   "noGoal": "Sin objetivo definido",
-
   "reportTitle": "Registrar · {name}",
-  "@reportTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@reportTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "focusAreasLabel": "Áreas trabajadas",
   "errorFocusAreas": "Elige al menos un área",
   "drillsDoneLabel": "Ejercicios realizados",
@@ -121,8 +135,16 @@
   "reportUpdated": "Registro actualizado",
   "errorSessionNotAvailable": "Esta sesión ya no se puede registrar.",
   "ratingOf": "{area}: {value} de 5",
-  "@ratingOf": { "placeholders": { "area": { "type": "String" }, "value": { "type": "int" } } },
-
+  "@ratingOf": {
+    "placeholders": {
+      "area": {
+        "type": "String"
+      },
+      "value": {
+        "type": "int"
+      }
+    }
+  },
   "areaForehand": "Derecha",
   "areaBackhand": "Revés",
   "areaServe": "Saque",
@@ -131,15 +153,26 @@
   "areaFootwork": "Juego de pies",
   "areaTactics": "Táctica",
   "areaFitness": "Físico",
-
   "studentsTitle": "Alumnos",
   "searchStudents": "Buscar alumno…",
   "filterActive": "Activos",
   "filterArchived": "Archivados",
   "lastSessionOn": "Última: {date}",
-  "@lastSessionOn": { "placeholders": { "date": { "type": "String" } } },
+  "@lastSessionOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "nextSessionOn": "Próxima: {date}",
-  "@nextSessionOn": { "placeholders": { "date": { "type": "String" } } },
+  "@nextSessionOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "noLastSession": "Sin entrenamientos",
   "noNextSession": "Sin próxima",
   "noStudents": "Todavía no tienes alumnos",
@@ -147,18 +180,16 @@
   "noArchivedStudents": "No hay alumnos archivados",
   "noSearchResults": "Ningún alumno coincide con la búsqueda",
   "addStudent": "Añadir alumno",
-
   "levelBeginner": "Iniciación",
   "levelIntermediate": "Intermedio",
   "levelAdvanced": "Avanzado",
   "levelCompetition": "Competición",
-
   "studentNewTitle": "Nuevo alumno",
   "studentEditTitle": "Editar alumno",
   "firstNameLabel": "Nombre",
   "lastNameLabel": "Apellidos",
   "phoneLabel": "Teléfono",
-  "birthDateLabel": "Fecha de nacimiento",
+  "birthDateLabel": "Nacimiento",
   "levelLabel": "Nivel",
   "dominantHandLabel": "Mano dominante",
   "handRight": "Diestro",
@@ -172,7 +203,6 @@
   "saveStudent": "Guardar alumno",
   "studentCreated": "Alumno añadido",
   "studentUpdated": "Alumno actualizado",
-
   "nextSessionLabel": "Próxima sesión",
   "noUpcoming": "Sin sesiones previstas",
   "historyLabel": "Historial",
@@ -182,14 +212,25 @@
   "archiveStudent": "Archivar alumno",
   "reactivateStudent": "Reactivar alumno",
   "confirmArchiveTitle": "¿Archivar a {name}?",
-  "@confirmArchiveTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@confirmArchiveTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "confirmArchiveBody": "Dejará de aparecer en la lista de activos. Su historial se conserva y podrás reactivarlo.",
   "confirmReactivateTitle": "¿Reactivar a {name}?",
-  "@confirmReactivateTitle": { "placeholders": { "name": { "type": "String" } } },
+  "@confirmReactivateTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "studentArchived": "Alumno archivado",
   "studentReactivated": "Alumno reactivado",
   "archivedBadge": "Archivado",
-
   "profileTitle": "Perfil",
   "clubLabel": "Club o centro",
   "saveChanges": "Guardar cambios",
@@ -200,5 +241,35 @@
   "languageLabel": "Idioma de la app",
   "languageAuto": "Automático",
   "languageEs": "Español",
-  "languageEn": "English"
+  "languageEn": "English",
+  "done": "Aceptar",
+  "availabilityTitle": "Tu agenda · {day}",
+  "@availabilityTitle": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "dayFree": "Día libre: no tienes otras sesiones.",
+  "freeTimesLabel": "Horas libres para {minutes} min",
+  "@freeTimesLabel": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "noFreeTimes": "No quedan horas libres para esta duración. Prueba otro día o una duración más corta.",
+  "slotConflict": "Coincide con {name} ({range}). Elige una hora libre.",
+  "@slotConflict": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "range": {
+        "type": "String"
+      }
+    }
+  }
 }
