@@ -87,6 +87,13 @@ uno archivado, historial y sesiones de esta semana. Los datos se pierden al cerr
 `--token-ttl=60` hace que el token caduque al minuto para probar la renovación automática.
 En el emulador de Android, la app usa `10.0.2.2` para llegar al ordenador.
 
+También funciona en el navegador:
+
+```bash
+flutter build web
+python3 -m http.server 8080 --directory build/web   # abre http://localhost:8080
+```
+
 ## Pruebas
 
 ```bash

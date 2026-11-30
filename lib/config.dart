@@ -1,4 +1,4 @@
-import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart';
 
 /// Conexión con Supabase.
 ///
@@ -17,7 +17,8 @@ abstract final class AppConfig {
   static String get supabaseUrl {
     if (_url.isNotEmpty) return _url.endsWith('/') ? _url.substring(0, _url.length - 1) : _url;
     // El emulador de Android llega al ordenador a través de 10.0.2.2.
-    final host = Platform.isAndroid ? '10.0.2.2' : '127.0.0.1';
+    final android = !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+    final host = android ? '10.0.2.2' : '127.0.0.1';
     return 'http://$host:54321';
   }
 

@@ -97,6 +97,16 @@ Future<void> main(List<String> args) async {
   await for (final req in server) {
     final started = DateTime.now();
     var status = 200;
+    // CORS: permite usar la app desde el navegador (flutter run -d chrome / web-server).
+    req.response.headers
+      ..set('Access-Control-Allow-Origin', '*')
+      ..set('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS')
+      ..set('Access-Control-Allow-Headers', 'apikey, authorization, content-type, accept, prefer');
+    if (req.method == 'OPTIONS') {
+      req.response.statusCode = 204;
+      await req.response.close();
+      continue;
+    }
     try {
       final body = await utf8.decodeStream(req);
       final json = body.isEmpty ? null : jsonDecode(body);
