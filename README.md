@@ -72,6 +72,20 @@ tool/mock_supabase.dart  Servidor local que imita a Supabase para desarrollar si
 flutter run --dart-define=SUPABASE_URL=https://xxxx.supabase.co --dart-define=SUPABASE_ANON_KEY=eyJ...
 ```
 
+También se pueden guardar en `supabase.env.json` (no se sube a git):
+
+```json
+{ "SUPABASE_URL": "https://xxxx.supabase.co", "SUPABASE_ANON_KEY": "eyJ..." }
+```
+
+```bash
+dart run tool/seed_supabase.dart                              # crea demo@trazo.app / trazo1234 con datos de ejemplo
+flutter run --dart-define-from-file=supabase.env.json         # app contra Supabase
+flutter build apk --debug --dart-define-from-file=supabase.env.json
+```
+
+`--reset` vuelve a crear los datos de ejemplo. El script usa solo la clave pública y la API REST, así que respeta RLS.
+
 ## Desarrollo sin conexión (servidor local)
 
 Sin `--dart-define`, la app se conecta a `tool/mock_supabase.dart`, que responde con el mismo formato que Supabase

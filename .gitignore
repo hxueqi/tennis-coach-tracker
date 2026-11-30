@@ -46,3 +46,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Conexión con el proyecto Supabase (se pasa con --dart-define-from-file)
+supabase.env.json
