@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de la barra de estado para los recordatorios: el símbolo de Trazo en blanco. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="388"
+    android:viewportHeight="388">
+    <group android:translateX="-62" android:translateY="-63">
+        <path
+            android:pathData="M110,138H376"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="48"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M236,138V288a72,72 0,0 0,72 72"
+            android:strokeColor="#FFFFFF"
+            android:strokeWidth="48"
+            android:strokeLineCap="round"
+            android:strokeLineJoin="round" />
+        <path
+            android:pathData="M346,360a40,40 0,1 0,80 0a40,40 0,1 0,-80 0"
+            android:fillColor="#FFFFFF" />
+    </group>
+</vector>

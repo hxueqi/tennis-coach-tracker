@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import '../../models/coach.dart';
 import '../../providers/auth_provider.dart';
 import '../../providers/locale_provider.dart';
+import '../../providers/reminder_provider.dart';
 import '../../services/coach_service.dart';
 import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
@@ -175,6 +176,8 @@ class _ProfileScreenState extends State<ProfileScreen> {
                       _Lang.auto => null,
                     }),
                   ),
+                  const SizedBox(height: 18),
+                  const _RemindersSection(),
                   const SizedBox(height: 24),
                   PrimaryButton(label: l.saveChanges, loading: _saving, onPressed: _dirty ? _save : null),
                   const SizedBox(height: 10),
@@ -182,6 +185,57 @@ class _ProfileScreenState extends State<ProfileScreen> {
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// Recordatorios antes de cada sesión. Se guardan en el teléfono, como el idioma.
+class _RemindersSection extends StatelessWidget {
+  const _RemindersSection();
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final reminders = context.watch<ReminderProvider>();
+    final muted = GoogleFonts.barlow(fontSize: 13, color: AppColors.muted);
+
+    Future<void> toggle(bool value) async {
+      final ok = await reminders.setEnabled(value, l);
+      if (!ok && context.mounted) showSnack(context, l.remindersDenied);
+    }
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Text(l.remindersTitle, style: AppTheme.display(20, color: AppColors.green)),
+        const SizedBox(height: 8),
+        if (!reminders.supported)
+          Text(l.remindersUnavailable, style: muted)
+        else ...[
+          AppCard(
+            padding: EdgeInsets.zero,
+            child: SwitchListTile(
+              value: reminders.enabled,
+              onChanged: toggle,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              title: Text(l.remindersSwitch, style: GoogleFonts.barlow(fontSize: 16, fontWeight: FontWeight.w600)),
+              subtitle: Text(l.remindersSwitchHint, style: muted),
+            ),
+          ),
+          if (reminders.enabled) ...[
+            FieldLabel(l.remindersLead),
+            SegmentedButton<int>(
+              showSelectedIcon: false,
+              segments: [
+                for (final m in ReminderProvider.leadOptions)
+                  ButtonSegment(value: m, label: Text(m == 60 ? l.oneHour : l.minutes(m))),
+              ],
+              selected: {reminders.leadMinutes},
+              onSelectionChanged: (v) => reminders.setLead(v.first, l),
+            ),
+          ],
+        ],
+      ],
     );
   }
 }

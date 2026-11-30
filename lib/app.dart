@@ -6,6 +6,7 @@ import 'l10n/app_localizations.dart';
 import 'providers/auth_provider.dart';
 import 'providers/calendar_provider.dart';
 import 'providers/locale_provider.dart';
+import 'providers/reminder_provider.dart';
 import 'providers/students_provider.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/home_shell.dart';
@@ -13,6 +14,9 @@ import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'utils/ui.dart';
 import 'widgets/trazo_logo.dart';
+
+/// Navegador principal: permite abrir una sesión al tocar un recordatorio.
+final appNavigatorKey = GlobalKey<NavigatorState>();
 
 class TrazoApp extends StatelessWidget {
   const TrazoApp({super.key});
@@ -22,6 +26,7 @@ class TrazoApp extends StatelessWidget {
     final locale = context.watch<LocaleProvider>().locale;
     return MaterialApp(
       title: 'Trazo',
+      navigatorKey: appNavigatorKey,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(),
       locale: locale,
@@ -61,6 +66,7 @@ class _AuthGateState extends State<AuthGate> {
         if (auth.status == AuthStatus.unauthenticated) {
           context.read<CalendarProvider>().reset();
           context.read<StudentsProvider>().reset();
+          context.read<ReminderProvider>().clear();
           if (auth.consumeExpired()) showSnack(context, AppLocalizations.of(context).errorSessionExpired);
         }
       });

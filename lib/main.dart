@@ -9,10 +9,12 @@ import 'config.dart';
 import 'providers/auth_provider.dart';
 import 'providers/calendar_provider.dart';
 import 'providers/locale_provider.dart';
+import 'providers/reminder_provider.dart';
 import 'providers/students_provider.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
 import 'services/coach_service.dart';
+import 'services/reminder_service.dart';
 import 'services/session_service.dart';
 import 'services/student_service.dart';
 import 'services/token_storage.dart';
@@ -49,6 +51,7 @@ Future<void> main() async {
         ChangeNotifierProvider(create: (_) => LocaleProvider(prefs)),
         ChangeNotifierProvider(create: (_) => CalendarProvider(sessions)),
         ChangeNotifierProvider(create: (_) => StudentsProvider(students)),
+        ChangeNotifierProvider(create: (_) => ReminderProvider(prefs, sessions, LocalReminderScheduler())),
       ],
       child: const TrazoApp(),
     ),

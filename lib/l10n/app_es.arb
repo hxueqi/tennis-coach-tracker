@@ -271,5 +271,55 @@
         "type": "String"
       }
     }
-  }
+  },
+  "remindersTitle": "Recordatorios",
+  "remindersSwitch": "Avisar antes de cada sesión",
+  "remindersSwitchHint": "Con lo que toca trabajar según «La última vez»",
+  "remindersLead": "Cuánto antes",
+  "oneHour": "1 hora",
+  "remindersDenied": "Trazo no tiene permiso para avisarte. Actívalo en los ajustes del teléfono.",
+  "remindersUnavailable": "Los recordatorios funcionan en la app de Android e iOS, no en el navegador.",
+  "reminderTitle": "{name} · {time}",
+  "@reminderTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTitlePlace": "{name} · {time} en {place}",
+  "@reminderTitlePlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyGoal": "Para hoy: {goal}",
+  "@reminderBodyGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyPlanned": "Objetivo: {goal}",
+  "@reminderBodyPlanned": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyEmpty": "Toca para preparar la sesión.",
+  "reminderChannel": "Recordatorios de sesiones"
 }

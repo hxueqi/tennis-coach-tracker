@@ -596,4 +596,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String slotConflict(String name, String range) {
     return 'Clashes with $name ($range). Pick a free time.';
   }
+
+  @override
+  String get remindersTitle => 'Reminders';
+
+  @override
+  String get remindersSwitch => 'Remind me before each session';
+
+  @override
+  String get remindersSwitchHint => 'With what to work on from «Last time»';
+
+  @override
+  String get remindersLead => 'How early';
+
+  @override
+  String get oneHour => '1 hour';
+
+  @override
+  String get remindersDenied =>
+      'Trazo isn\'t allowed to notify you. Turn it on in your phone settings.';
+
+  @override
+  String get remindersUnavailable =>
+      'Reminders work in the Android and iOS app, not in the browser.';
+
+  @override
+  String reminderTitle(String name, String time) {
+    return '$name · $time';
+  }
+
+  @override
+  String reminderTitlePlace(String name, String time, String place) {
+    return '$name · $time at $place';
+  }
+
+  @override
+  String reminderBodyGoal(String goal) {
+    return 'For today: $goal';
+  }
+
+  @override
+  String reminderBodyPlanned(String goal) {
+    return 'Focus: $goal';
+  }
+
+  @override
+  String get reminderBodyEmpty => 'Tap to get ready for the session.';
+
+  @override
+  String get reminderChannel => 'Session reminders';
 }

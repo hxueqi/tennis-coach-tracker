@@ -598,4 +598,54 @@ class AppLocalizationsEs extends AppLocalizations {
   String slotConflict(String name, String range) {
     return 'Coincide con $name ($range). Elige una hora libre.';
   }
+
+  @override
+  String get remindersTitle => 'Recordatorios';
+
+  @override
+  String get remindersSwitch => 'Avisar antes de cada sesión';
+
+  @override
+  String get remindersSwitchHint =>
+      'Con lo que toca trabajar según «La última vez»';
+
+  @override
+  String get remindersLead => 'Cuánto antes';
+
+  @override
+  String get oneHour => '1 hora';
+
+  @override
+  String get remindersDenied =>
+      'Trazo no tiene permiso para avisarte. Actívalo en los ajustes del teléfono.';
+
+  @override
+  String get remindersUnavailable =>
+      'Los recordatorios funcionan en la app de Android e iOS, no en el navegador.';
+
+  @override
+  String reminderTitle(String name, String time) {
+    return '$name · $time';
+  }
+
+  @override
+  String reminderTitlePlace(String name, String time, String place) {
+    return '$name · $time en $place';
+  }
+
+  @override
+  String reminderBodyGoal(String goal) {
+    return 'Para hoy: $goal';
+  }
+
+  @override
+  String reminderBodyPlanned(String goal) {
+    return 'Objetivo: $goal';
+  }
+
+  @override
+  String get reminderBodyEmpty => 'Toca para preparar la sesión.';
+
+  @override
+  String get reminderChannel => 'Recordatorios de sesiones';
 }

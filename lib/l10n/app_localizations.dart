@@ -1189,6 +1189,84 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Coincide con {name} ({range}). Elige una hora libre.'**
   String slotConflict(String name, String range);
+
+  /// No description provided for @remindersTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorios'**
+  String get remindersTitle;
+
+  /// No description provided for @remindersSwitch.
+  ///
+  /// In es, this message translates to:
+  /// **'Avisar antes de cada sesión'**
+  String get remindersSwitch;
+
+  /// No description provided for @remindersSwitchHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Con lo que toca trabajar según «La última vez»'**
+  String get remindersSwitchHint;
+
+  /// No description provided for @remindersLead.
+  ///
+  /// In es, this message translates to:
+  /// **'Cuánto antes'**
+  String get remindersLead;
+
+  /// No description provided for @oneHour.
+  ///
+  /// In es, this message translates to:
+  /// **'1 hora'**
+  String get oneHour;
+
+  /// No description provided for @remindersDenied.
+  ///
+  /// In es, this message translates to:
+  /// **'Trazo no tiene permiso para avisarte. Actívalo en los ajustes del teléfono.'**
+  String get remindersDenied;
+
+  /// No description provided for @remindersUnavailable.
+  ///
+  /// In es, this message translates to:
+  /// **'Los recordatorios funcionan en la app de Android e iOS, no en el navegador.'**
+  String get remindersUnavailable;
+
+  /// No description provided for @reminderTitle.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} · {time}'**
+  String reminderTitle(String name, String time);
+
+  /// No description provided for @reminderTitlePlace.
+  ///
+  /// In es, this message translates to:
+  /// **'{name} · {time} en {place}'**
+  String reminderTitlePlace(String name, String time, String place);
+
+  /// No description provided for @reminderBodyGoal.
+  ///
+  /// In es, this message translates to:
+  /// **'Para hoy: {goal}'**
+  String reminderBodyGoal(String goal);
+
+  /// No description provided for @reminderBodyPlanned.
+  ///
+  /// In es, this message translates to:
+  /// **'Objetivo: {goal}'**
+  String reminderBodyPlanned(String goal);
+
+  /// No description provided for @reminderBodyEmpty.
+  ///
+  /// In es, this message translates to:
+  /// **'Toca para preparar la sesión.'**
+  String get reminderBodyEmpty;
+
+  /// No description provided for @reminderChannel.
+  ///
+  /// In es, this message translates to:
+  /// **'Recordatorios de sesiones'**
+  String get reminderChannel;
 }
 
 class _AppLocalizationsDelegate

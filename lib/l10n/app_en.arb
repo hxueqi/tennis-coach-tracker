@@ -271,5 +271,55 @@
         "type": "String"
       }
     }
-  }
+  },
+  "remindersTitle": "Reminders",
+  "remindersSwitch": "Remind me before each session",
+  "remindersSwitchHint": "With what to work on from «Last time»",
+  "remindersLead": "How early",
+  "oneHour": "1 hour",
+  "remindersDenied": "Trazo isn't allowed to notify you. Turn it on in your phone settings.",
+  "remindersUnavailable": "Reminders work in the Android and iOS app, not in the browser.",
+  "reminderTitle": "{name} · {time}",
+  "@reminderTitle": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderTitlePlace": "{name} · {time} at {place}",
+  "@reminderTitlePlace": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "place": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyGoal": "For today: {goal}",
+  "@reminderBodyGoal": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyPlanned": "Focus: {goal}",
+  "@reminderBodyPlanned": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyEmpty": "Tap to get ready for the session.",
+  "reminderChannel": "Session reminders"
 }

@@ -179,6 +179,17 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(22))),
       ),
+      switchTheme: SwitchThemeData(
+        thumbColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? AppColors.lime : AppColors.white,
+        ),
+        trackColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? AppColors.green : AppColors.border,
+        ),
+        trackOutlineColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected) ? AppColors.green : AppColors.muted,
+        ),
+      ),
       progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.green),
       dividerTheme: const DividerThemeData(color: AppColors.border, space: 1),
       listTileTheme: const ListTileThemeData(iconColor: AppColors.green),
