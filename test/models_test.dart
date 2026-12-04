@@ -139,4 +139,11 @@ void main() {
       expect(ApiException.fromRest(500, null).type, ApiErrorType.server);
     });
   });
+
+  test('Student lee photo_path y no lo envía en toJson', () {
+    final s = Student.fromJson({'id': 'a', 'first_name': 'Ana', 'last_name': 'Ruiz', 'photo_path': 'u1/a-1.jpg'});
+    expect(s.photoPath, 'u1/a-1.jpg');
+    expect(Student.fromJson({'id': 'b', 'first_name': 'B', 'last_name': 'C'}).photoPath, isNull);
+    expect(s.toJson().containsKey('photo_path'), isFalse);
+  });
 }

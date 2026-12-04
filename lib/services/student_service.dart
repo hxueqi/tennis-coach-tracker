@@ -29,4 +29,7 @@ class StudentService {
       Student.fromJson(ApiClient.single(await _api.patch('students', query: {'id': 'eq.$id'}, body: changes)));
 
   Future<Student> setStatus(String id, StudentStatus status) => update(id, {'status': status.code});
+
+  /// E10: guarda o quita la ruta de la foto del alumno.
+  Future<Student> setPhoto(String id, String? photoPath) => update(id, {'photo_path': photoPath});
 }

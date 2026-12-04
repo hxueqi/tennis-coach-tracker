@@ -8,6 +8,7 @@ import 'providers/calendar_provider.dart';
 import 'providers/locale_provider.dart';
 import 'providers/reminder_provider.dart';
 import 'providers/students_provider.dart';
+import 'services/photo_service.dart';
 import 'screens/auth/login_screen.dart';
 import 'screens/home_shell.dart';
 import 'theme/app_colors.dart';
@@ -67,6 +68,7 @@ class _AuthGateState extends State<AuthGate> {
           context.read<CalendarProvider>().reset();
           context.read<StudentsProvider>().reset();
           context.read<ReminderProvider>().clear();
+          context.read<PhotoService>().clear();
           if (auth.consumeExpired()) showSnack(context, AppLocalizations.of(context).errorSessionExpired);
         }
       });

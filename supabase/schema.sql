@@ -31,8 +31,12 @@ create table if not exists public.students (
   backhand_type  text not null default 'two_handed' check (backhand_type in ('one_handed', 'two_handed')),
   goals          text,
   status         text not null default 'active' check (status in ('active', 'archived')),
+  photo_path     text,
   created_at     timestamptz not null default now()
 );
+
+-- Proyectos creados antes de añadir la foto del alumno.
+alter table public.students add column if not exists photo_path text;
 
 create table if not exists public.sessions (
   id            uuid primary key default gen_random_uuid(),
@@ -152,7 +156,9 @@ create policy reports_own on public.session_reports
 -- Vista: alumnos con la fecha de su última y próxima sesión (E07)
 -- -----------------------------------------------------------------------------
 
-create or replace view public.student_overview
+-- Se vuelve a crear para que s.* incluya las columnas nuevas (photo_path).
+drop view if exists public.student_overview;
+create view public.student_overview
 with (security_invoker = true) as
 select
   s.*,
@@ -210,3 +216,19 @@ $$;
 
 revoke all on function public.complete_session(uuid, text[], text, jsonb, int, text, text) from public, anon;
 grant execute on function public.complete_session(uuid, text[], text, jsonb, int, text, text) to authenticated;
+
+-- -----------------------------------------------------------------------------
+-- Fotos de alumnos (Supabase Storage)
+-- Bucket privado. Cada foto se guarda en {coach_id}/{student_id}-{marca}.jpg y
+-- cada entrenador solo puede leer y escribir en su propia carpeta.
+-- -----------------------------------------------------------------------------
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('student-photos', 'student-photos', false, 2097152, array['image/jpeg', 'image/png'])
+on conflict (id) do nothing;
+
+drop policy if exists student_photos_own on storage.objects;
+create policy student_photos_own on storage.objects
+  for all to authenticated
+  using (bucket_id = 'student-photos' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'student-photos' and (storage.foldername(name))[1] = (select auth.uid())::text);

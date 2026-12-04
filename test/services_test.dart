@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -7,6 +8,7 @@ import 'package:trazo/models/codes.dart';
 import 'package:trazo/services/api_client.dart';
 import 'package:trazo/services/api_exception.dart';
 import 'package:trazo/services/auth_service.dart';
+import 'package:trazo/services/photo_service.dart';
 import 'package:trazo/services/session_service.dart';
 import 'package:trazo/services/student_service.dart';
 import 'package:trazo/services/token_storage.dart';
@@ -142,5 +144,60 @@ void main() {
     await auth.signOut();
     expect(storage.value, isNull);
     expect(auth.session, isNull);
+  });
+
+  test('fotos: sube a {coach}/{alumno}-…jpg, guarda la ruta y la descarga con sesión', () async {
+    final stored = <String, List<int>>{};
+    final (auth, api) = build((r) async {
+      if (r.url.path == '/auth/v1/token') return json(authBody('A1', 'R1'));
+      if (r.url.path.startsWith('/storage/v1/object/authenticated/')) {
+        final key = r.url.path.replaceFirst('/storage/v1/object/authenticated/', '');
+        return http.Response.bytes(stored[key]!, 200, headers: {'content-type': 'image/jpeg'});
+      }
+      if (r.url.path.startsWith('/storage/v1/object/')) {
+        stored[r.url.path.replaceFirst('/storage/v1/object/', '')] = r.bodyBytes;
+        return json({'Key': 'ok'});
+      }
+      return json([
+        {'id': 'st1', 'first_name': 'Marta', 'last_name': 'Soler', 'photo_path': jsonDecode(r.body)['photo_path']},
+      ]);
+    });
+    await auth.signIn(email: 'c@t.dev', password: 'x');
+    final photos = PhotoService(api, auth);
+
+    final path = await photos.upload('st1', Uint8List.fromList([1, 2, 3]));
+    final upload = requests.last;
+    expect(path, startsWith('u1/st1-'));
+    expect(path, endsWith('.jpg'));
+    expect(upload.method, 'POST');
+    expect(upload.url.path, '/storage/v1/object/student-photos/$path');
+    expect(upload.headers['Content-Type'], 'image/jpeg');
+    expect(upload.headers['x-upsert'], 'true');
+    expect(upload.headers['Authorization'], 'Bearer A1');
+
+    final student = await StudentService(api).setPhoto('st1', path);
+    expect(jsonDecode(requests.last.body), {'photo_path': path});
+    expect(student.photoPath, path);
+
+    photos.clear();
+    expect(await photos.load(path), [1, 2, 3]);
+    expect(requests.last.url.path, '/storage/v1/object/authenticated/student-photos/$path');
+  });
+
+  test('Storage también renueva el token ante un 401', () async {
+    var storageCalls = 0;
+    final (auth, api) = build((r) async {
+      if (r.url.path == '/auth/v1/token') {
+        return json(r.url.queryParameters['grant_type'] == 'refresh_token' ? authBody('A2', 'R2') : authBody('A1', 'R1'));
+      }
+      storageCalls++;
+      if (r.headers['Authorization'] == 'Bearer A1') return json({'message': 'jwt expired'}, 401);
+      return http.Response.bytes([9], 200);
+    });
+    await auth.signIn(email: 'c@t.dev', password: 'x');
+    final bytes = await api.downloadObject('student-photos', 'u1/x.jpg');
+    expect(bytes, [9]);
+    expect(storageCalls, 2);
+    expect(requests.last.headers['Authorization'], 'Bearer A2');
   });
 }

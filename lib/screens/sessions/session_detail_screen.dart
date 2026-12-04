@@ -11,6 +11,7 @@ import '../../theme/app_theme.dart';
 import '../../utils/l10n.dart';
 import '../../utils/refresh.dart';
 import '../../utils/ui.dart';
+import '../../widgets/student_avatar.dart';
 import '../../widgets/common.dart';
 import '../../widgets/last_time_card.dart';
 import '../../widgets/report_summary_card.dart';
@@ -242,7 +243,7 @@ class _Header extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 4),
               child: Row(
                 children: [
-                  InitialsAvatar(st?.initials ?? '?', size: 50),
+                  st == null ? const InitialsAvatar('?', size: 50) : StudentAvatar(student: st, size: 50),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(

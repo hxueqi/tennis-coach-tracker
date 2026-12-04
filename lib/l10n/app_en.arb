@@ -321,5 +321,46 @@
     }
   },
   "reminderBodyEmpty": "Tap to get ready for the session.",
-  "reminderChannel": "Session reminders"
+  "reminderChannel": "Session reminders",
+  "photoAdd": "Add photo",
+  "photoChange": "Change photo",
+  "photoCamera": "Take a photo",
+  "photoGallery": "Choose from gallery",
+  "photoRemove": "Remove photo",
+  "photoUploadFailed": "The student was saved, but the photo couldn't be uploaded.",
+  "photoPickFailed": "Couldn't open the photo.",
+  "shareAvailability": "Share availability",
+  "shareThisWeek": "This week",
+  "shareNextWeek": "Next week",
+  "shareLength": "Session length",
+  "sharePreview": "Message",
+  "shareCopy": "Copy",
+  "shareCopied": "Message copied",
+  "shareSend": "Share",
+  "shareSubject": "My free times",
+  "shareHeading": "{name}'s free times",
+  "@shareHeading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareWeek": "{from} to {to} · {minutes}-minute sessions",
+  "@shareWeek": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "shareNone": "no free time",
+  "shareNoneAtAll": "I have no free time left this week.",
+  "shareReply": "Reply with the day and time that suits you."
 }

@@ -13,6 +13,7 @@ import '../../utils/l10n.dart';
 import '../../utils/pickers.dart';
 import '../../utils/refresh.dart';
 import '../../utils/ui.dart';
+import '../../widgets/student_avatar.dart';
 import '../../widgets/common.dart';
 import '../../widgets/day_availability.dart';
 
@@ -449,7 +450,7 @@ class _StudentPickerState extends State<_StudentPicker> {
                         final s = list[i];
                         return ListTile(
                           minVerticalPadding: 10,
-                          leading: InitialsAvatar(s.initials, size: 40),
+                          leading: StudentAvatar(student: s, size: 40),
                           title: Text(s.fullName, style: GoogleFonts.barlow(fontWeight: FontWeight.w600, fontSize: 16)),
                           subtitle: Text(s.level.label(l)),
                           onTap: () => Navigator.of(context).pop(s),

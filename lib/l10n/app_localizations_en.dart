@@ -645,4 +645,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reminderChannel => 'Session reminders';
+
+  @override
+  String get photoAdd => 'Add photo';
+
+  @override
+  String get photoChange => 'Change photo';
+
+  @override
+  String get photoCamera => 'Take a photo';
+
+  @override
+  String get photoGallery => 'Choose from gallery';
+
+  @override
+  String get photoRemove => 'Remove photo';
+
+  @override
+  String get photoUploadFailed =>
+      'The student was saved, but the photo couldn\'t be uploaded.';
+
+  @override
+  String get photoPickFailed => 'Couldn\'t open the photo.';
+
+  @override
+  String get shareAvailability => 'Share availability';
+
+  @override
+  String get shareThisWeek => 'This week';
+
+  @override
+  String get shareNextWeek => 'Next week';
+
+  @override
+  String get shareLength => 'Session length';
+
+  @override
+  String get sharePreview => 'Message';
+
+  @override
+  String get shareCopy => 'Copy';
+
+  @override
+  String get shareCopied => 'Message copied';
+
+  @override
+  String get shareSend => 'Share';
+
+  @override
+  String get shareSubject => 'My free times';
+
+  @override
+  String shareHeading(String name) {
+    return '$name\'s free times';
+  }
+
+  @override
+  String shareWeek(String from, String to, int minutes) {
+    return '$from to $to · $minutes-minute sessions';
+  }
+
+  @override
+  String get shareNone => 'no free time';
+
+  @override
+  String get shareNoneAtAll => 'I have no free time left this week.';
+
+  @override
+  String get shareReply => 'Reply with the day and time that suits you.';
 }

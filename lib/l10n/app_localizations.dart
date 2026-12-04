@@ -1267,6 +1267,132 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Recordatorios de sesiones'**
   String get reminderChannel;
+
+  /// No description provided for @photoAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir foto'**
+  String get photoAdd;
+
+  /// No description provided for @photoChange.
+  ///
+  /// In es, this message translates to:
+  /// **'Cambiar foto'**
+  String get photoChange;
+
+  /// No description provided for @photoCamera.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacer una foto'**
+  String get photoCamera;
+
+  /// No description provided for @photoGallery.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir de la galería'**
+  String get photoGallery;
+
+  /// No description provided for @photoRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar foto'**
+  String get photoRemove;
+
+  /// No description provided for @photoUploadFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'El alumno se ha guardado, pero no se pudo subir la foto.'**
+  String get photoUploadFailed;
+
+  /// No description provided for @photoPickFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir la foto.'**
+  String get photoPickFailed;
+
+  /// No description provided for @shareAvailability.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir disponibilidad'**
+  String get shareAvailability;
+
+  /// No description provided for @shareThisWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana'**
+  String get shareThisWeek;
+
+  /// No description provided for @shareNextWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Próxima semana'**
+  String get shareNextWeek;
+
+  /// No description provided for @shareLength.
+  ///
+  /// In es, this message translates to:
+  /// **'Duración de las clases'**
+  String get shareLength;
+
+  /// No description provided for @sharePreview.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensaje'**
+  String get sharePreview;
+
+  /// No description provided for @shareCopy.
+  ///
+  /// In es, this message translates to:
+  /// **'Copiar'**
+  String get shareCopy;
+
+  /// No description provided for @shareCopied.
+  ///
+  /// In es, this message translates to:
+  /// **'Mensaje copiado'**
+  String get shareCopied;
+
+  /// No description provided for @shareSend.
+  ///
+  /// In es, this message translates to:
+  /// **'Compartir'**
+  String get shareSend;
+
+  /// No description provided for @shareSubject.
+  ///
+  /// In es, this message translates to:
+  /// **'Mis horas libres'**
+  String get shareSubject;
+
+  /// No description provided for @shareHeading.
+  ///
+  /// In es, this message translates to:
+  /// **'Horas libres de {name}'**
+  String shareHeading(String name);
+
+  /// No description provided for @shareWeek.
+  ///
+  /// In es, this message translates to:
+  /// **'Del {from} al {to} · clases de {minutes} min'**
+  String shareWeek(String from, String to, int minutes);
+
+  /// No description provided for @shareNone.
+  ///
+  /// In es, this message translates to:
+  /// **'sin horas libres'**
+  String get shareNone;
+
+  /// No description provided for @shareNoneAtAll.
+  ///
+  /// In es, this message translates to:
+  /// **'Esta semana no me quedan horas libres.'**
+  String get shareNoneAtAll;
+
+  /// No description provided for @shareReply.
+  ///
+  /// In es, this message translates to:
+  /// **'Respóndeme con el día y la hora que prefieras.'**
+  String get shareReply;
 }
 
 class _AppLocalizationsDelegate

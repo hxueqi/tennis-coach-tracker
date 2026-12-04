@@ -13,6 +13,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
+import 'dart:typed_data' show BytesBuilder;
 
 const demoEmail = 'demo@trazo.app';
 const demoPassword = 'trazo1234';
@@ -33,6 +34,7 @@ class _Db {
   final students = <Map<String, dynamic>>[];
   final sessions = <Map<String, dynamic>>[];
   final reports = <Map<String, dynamic>>[];
+  final files = <String, (List<int>, String)>{}; // bucket/ruta → (bytes, tipo)
   Duration ttl = const Duration(hours: 1);
 
   List<Map<String, dynamic>> table(String name) => switch (name) {
@@ -101,20 +103,25 @@ Future<void> main(List<String> args) async {
     req.response.headers
       ..set('Access-Control-Allow-Origin', '*')
       ..set('Access-Control-Allow-Methods', 'GET, POST, PATCH, DELETE, OPTIONS')
-      ..set('Access-Control-Allow-Headers', 'apikey, authorization, content-type, accept, prefer');
+      ..set('Access-Control-Allow-Headers', 'apikey, authorization, content-type, accept, prefer, x-upsert');
     if (req.method == 'OPTIONS') {
       req.response.statusCode = 204;
       await req.response.close();
       continue;
     }
     try {
-      final body = await utf8.decodeStream(req);
-      final json = body.isEmpty ? null : jsonDecode(body);
-      final (code, result) = _route(db, req, json);
-      status = code;
-      req.response.statusCode = code;
-      req.response.headers.contentType = ContentType.json;
-      if (result != null) req.response.write(jsonEncode(result));
+      final bytes = await req.fold<BytesBuilder>(BytesBuilder(), (b, d) => b..add(d)).then((b) => b.takeBytes());
+      if (req.uri.pathSegments.isNotEmpty && req.uri.pathSegments.first == 'storage') {
+        status = _storage(db, req, bytes);
+      } else {
+        final body = utf8.decode(bytes);
+        final json = body.isEmpty ? null : jsonDecode(body);
+        final (code, result) = _route(db, req, json);
+        status = code;
+        req.response.statusCode = code;
+        req.response.headers.contentType = ContentType.json;
+        if (result != null) req.response.write(jsonEncode(result));
+      }
     } on _HttpError catch (e) {
       status = e.status;
       req.response
@@ -156,6 +163,50 @@ String _uid(_Db db, HttpRequest req) {
     throw _HttpError(401, {'code': 'PGRST301', 'message': 'JWT expired'});
   }
   return entry.$1;
+}
+
+// ------------------------------------------------------------------ Storage
+
+/// Imita Supabase Storage para las fotos: subir, descargar con sesión y borrar.
+/// Como la política RLS real, solo deja usar la carpeta que empieza por el id del usuario.
+int _storage(_Db db, HttpRequest req, List<int> bytes) {
+  if (req.headers.value('apikey') == null) throw _HttpError(401, {'message': 'No API key found in request'});
+  final uid = _uid(db, req);
+  final segs = req.uri.pathSegments; // storage, v1, object, [authenticated,] bucket, ...ruta
+  if (segs.length < 5 || segs[1] != 'v1' || segs[2] != 'object') throw _HttpError(404, {'message': 'Not found'});
+  final rest = segs.sublist(segs[3] == 'authenticated' ? 4 : 3);
+  final bucket = rest.first;
+  final path = rest.sublist(1).join('/');
+  if (rest.length < 3 || rest[1] != uid) {
+    throw _HttpError(403, {
+      'statusCode': '403',
+      'error': 'Unauthorized',
+      'message': 'new row violates row-level security policy',
+    });
+  }
+  final key = '$bucket/$path';
+  final res = req.response;
+  switch (req.method) {
+    case 'POST' || 'PUT':
+      db.files[key] = (bytes, req.headers.contentType?.mimeType ?? 'application/octet-stream');
+      res.headers.contentType = ContentType.json;
+      res.write(jsonEncode({'Key': key}));
+      return 200;
+    case 'GET':
+      final file = db.files[key];
+      if (file == null) {
+        throw _HttpError(400, {'statusCode': '404', 'error': 'not_found', 'message': 'Object not found'});
+      }
+      res.headers.contentType = ContentType.parse(file.$2);
+      res.add(file.$1);
+      return 200;
+    case 'DELETE':
+      db.files.remove(key);
+      res.headers.contentType = ContentType.json;
+      res.write('[]');
+      return 200;
+  }
+  throw _HttpError(405, {'message': 'Method not allowed'});
 }
 
 // ------------------------------------------------------------------ Auth

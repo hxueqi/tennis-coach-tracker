@@ -12,6 +12,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/l10n.dart';
 import '../../widgets/common.dart';
+import '../../widgets/share_availability_sheet.dart';
 import '../sessions/session_detail_screen.dart';
 import '../sessions/session_form_screen.dart';
 
@@ -174,6 +175,12 @@ class _Header extends StatelessWidget {
                       ],
                     ),
                   ),
+                  IconButton(
+                    tooltip: l.shareAvailability,
+                    onPressed: () => ShareAvailabilitySheet.show(context),
+                    icon: const Icon(Icons.ios_share, color: AppColors.white),
+                  ),
+                  const SizedBox(width: 4),
                   _FormatToggle(format: format, weekLabel: l.viewWeek, monthLabel: l.viewMonth, onChanged: onFormat),
                 ],
               ),

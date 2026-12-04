@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 
@@ -11,7 +12,7 @@ import 'auth_service.dart';
 /// (p. ej. `start_at=gte.X&start_at=lt.Y`).
 typedef Query = Map<String, Object>;
 
-/// Cliente de la API REST de Supabase (`/rest/v1`).
+/// Cliente de la API REST de Supabase (`/rest/v1`) y de Storage (`/storage/v1`).
 class ApiClient {
   ApiClient({
     required this.baseUrl,
@@ -38,17 +39,18 @@ class ApiClient {
     );
   }
 
-  Future<dynamic> _send(String method, String path, {Query? query, Object? body, bool retried = false}) async {
+  /// Envía una petición con el token vigente. Ante un 401 renueva el token una vez y la repite.
+  Future<http.Response> _request(
+    String method,
+    Uri uri, {
+    Map<String, String> headers = const {},
+    List<int>? bodyBytes,
+    bool retried = false,
+  }) async {
     final token = await auth.validAccessToken();
-    final request = http.Request(method, _uri(path, query))
-      ..headers.addAll({
-        'apikey': anonKey,
-        'Authorization': 'Bearer $token',
-        'Accept': 'application/json',
-        if (body != null) 'Content-Type': 'application/json',
-        if (method == 'POST' || method == 'PATCH') 'Prefer': 'return=representation',
-      });
-    if (body != null) request.body = jsonEncode(body);
+    final request = http.Request(method, uri)
+      ..headers.addAll({'apikey': anonKey, 'Authorization': 'Bearer $token', ...headers});
+    if (bodyBytes != null) request.bodyBytes = bodyBytes;
 
     final http.Response res;
     try {
@@ -64,14 +66,62 @@ class ApiClient {
     // Token caducado o revocado: se renueva una vez y se repite la llamada.
     if (res.statusCode == 401 && !retried) {
       await auth.refresh();
-      return _send(method, path, query: query, body: body, retried: true);
+      return _request(method, uri, headers: headers, bodyBytes: bodyBytes, retried: true);
     }
+    if (res.statusCode == 401) throw const ApiException(ApiErrorType.sessionExpired);
+    return res;
+  }
+
+  Future<dynamic> _send(String method, String path, {Query? query, Object? body}) async {
+    final res = await _request(
+      method,
+      _uri(path, query),
+      headers: {
+        'Accept': 'application/json',
+        if (body != null) 'Content-Type': 'application/json',
+        if (method == 'POST' || method == 'PATCH') 'Prefer': 'return=representation',
+      },
+      bodyBytes: body == null ? null : utf8.encode(jsonEncode(body)),
+    );
     final decoded = res.body.isEmpty ? null : jsonDecode(utf8.decode(res.bodyBytes));
     if (res.statusCode >= 400) {
-      if (res.statusCode == 401) throw const ApiException(ApiErrorType.sessionExpired);
       throw ApiException.fromRest(res.statusCode, decoded is Map<String, dynamic> ? decoded : null);
     }
     return decoded;
+  }
+
+  // ---------------------------------------------------------------- Storage
+
+  Uri _object(String bucket, String path, {bool authenticated = false}) =>
+      Uri.parse('$baseUrl/storage/v1/object/${authenticated ? 'authenticated/' : ''}$bucket/$path');
+
+  static void _checkStorage(http.Response res) {
+    if (res.statusCode < 400) return;
+    final type = res.statusCode == 404 || res.statusCode == 400 ? ApiErrorType.notFound : ApiErrorType.server;
+    throw ApiException(type, statusCode: res.statusCode, detail: res.body);
+  }
+
+  /// Sube (o sustituye) un archivo en un bucket de Storage.
+  Future<void> uploadObject(String bucket, String path, Uint8List bytes, {String contentType = 'image/jpeg'}) async {
+    final res = await _request(
+      'POST',
+      _object(bucket, path),
+      headers: {'Content-Type': contentType, 'x-upsert': 'true'},
+      bodyBytes: bytes,
+    );
+    _checkStorage(res);
+  }
+
+  /// Descarga un archivo de un bucket privado con la sesión del usuario.
+  Future<Uint8List> downloadObject(String bucket, String path) async {
+    final res = await _request('GET', _object(bucket, path, authenticated: true));
+    _checkStorage(res);
+    return res.bodyBytes;
+  }
+
+  Future<void> deleteObject(String bucket, String path) async {
+    final res = await _request('DELETE', _object(bucket, path));
+    _checkStorage(res);
   }
 
   Future<List<Map<String, dynamic>>> get(String path, {Query? query}) async =>

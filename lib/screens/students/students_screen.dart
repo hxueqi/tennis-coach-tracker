@@ -7,6 +7,7 @@ import '../../models/student.dart';
 import '../../providers/students_provider.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/l10n.dart';
+import '../../widgets/student_avatar.dart';
 import '../../widgets/common.dart';
 import 'student_detail_screen.dart';
 import 'student_form_screen.dart';
@@ -153,7 +154,7 @@ class _StudentRow extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 11),
       child: Row(
         children: [
-          InitialsAvatar(s.initials, muted: s.isArchived),
+          StudentAvatar(student: s, muted: s.isArchived),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

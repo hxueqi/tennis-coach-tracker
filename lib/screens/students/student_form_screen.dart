@@ -1,15 +1,22 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
+import '../../models/coach.dart' show initialsOf;
 import '../../models/codes.dart';
 import '../../models/student.dart';
 import '../../providers/students_provider.dart';
+import '../../services/photo_service.dart';
 import '../../services/student_service.dart';
+import '../../theme/app_colors.dart';
 import '../../utils/l10n.dart';
 import '../../utils/pickers.dart';
 import '../../utils/ui.dart';
 import '../../utils/validators.dart';
 import '../../widgets/common.dart';
+import '../../widgets/student_avatar.dart';
 
 /// A08 · Crear / editar alumno.
 class StudentFormScreen extends StatefulWidget {
@@ -35,6 +42,10 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
   BackhandType _backhand = BackhandType.twoHanded;
   bool _saving = false;
   bool _dirty = false;
+
+  /// Foto nueva elegida y aún sin subir, o petición de quitar la actual.
+  Uint8List? _newPhoto;
+  bool _removePhoto = false;
 
   /// Alumno original en modo edición (E08).
   Student? _student;
@@ -104,6 +115,86 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
     }
   }
 
+  bool get _hasPhoto => _newPhoto != null || (!_removePhoto && (_student?.photoPath ?? '').isNotEmpty);
+
+  /// Cámara, galería o quitar la foto. La foto se reduce a 800 px y se sube al guardar.
+  Future<void> _pickPhoto() async {
+    final l = context.l10n;
+    final picker = ImagePicker();
+    final canUseCamera = picker.supportsImageSource(ImageSource.camera);
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (canUseCamera)
+              ListTile(
+                leading: const Icon(Icons.photo_camera_outlined),
+                title: Text(l.photoCamera),
+                onTap: () => Navigator.pop(ctx, 'camera'),
+              ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l.photoGallery),
+              onTap: () => Navigator.pop(ctx, 'gallery'),
+            ),
+            if (_hasPhoto)
+              ListTile(
+                leading: const Icon(Icons.delete_outline, color: AppColors.clay),
+                title: Text(l.photoRemove, style: const TextStyle(color: AppColors.clay)),
+                onTap: () => Navigator.pop(ctx, 'remove'),
+              ),
+          ],
+        ),
+      ),
+    );
+    if (choice == null || !mounted) return;
+    if (choice == 'remove') {
+      setState(() {
+        _newPhoto = null;
+        _removePhoto = true;
+        _dirty = true;
+      });
+      return;
+    }
+    try {
+      final file = await picker.pickImage(
+        source: choice == 'camera' ? ImageSource.camera : ImageSource.gallery,
+        maxWidth: 800,
+        maxHeight: 800,
+        imageQuality: 82,
+      );
+      if (file == null) return;
+      final bytes = await file.readAsBytes();
+      if (!mounted) return;
+      setState(() {
+        _newPhoto = bytes;
+        _removePhoto = false;
+        _dirty = true;
+      });
+    } catch (_) {
+      if (mounted) showSnack(context, l.photoPickFailed);
+    }
+  }
+
+  /// Sube la foto nueva o quita la anterior, después de guardar el alumno.
+  /// Devuelve el alumno actualizado, o `null` si la foto falló (el alumno ya está guardado).
+  Future<Student?> _savePhoto(StudentService service, PhotoService photos, Student saved) async {
+    final old = _student?.photoPath;
+    final changed = _newPhoto != null || (_removePhoto && old != null);
+    if (!changed) return saved;
+    try {
+      final path = _newPhoto == null ? null : await photos.upload(saved.id, _newPhoto!);
+      final updated = await service.setPhoto(saved.id, path);
+      if (old != null && old != path) await photos.remove(old);
+      return updated;
+    } catch (_) {
+      return null;
+    }
+  }
+
   Future<void> _save() async {
     if (!_form.currentState!.validate()) return;
     final l = context.l10n;
@@ -122,15 +213,18 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
       goals: _goals.text,
       status: _student?.status ?? StudentStatus.active,
     );
+    final service = context.read<StudentService>();
+    final photos = context.read<PhotoService>();
+    final students = context.read<StudentsProvider>();
     try {
-      final service = context.read<StudentService>();
       final saved = _editing
           ? await service.update(draft.id, draft.toJson()..remove('status'))
           : await service.create(draft);
+      final withPhoto = await _savePhoto(service, photos, saved);
       if (!mounted) return;
-      context.read<StudentsProvider>().refresh();
-      showSnack(context, _editing ? l.studentUpdated : l.studentCreated);
-      Navigator.of(context).pop(saved);
+      students.refresh();
+      showSnack(context, withPhoto == null ? l.photoUploadFailed : (_editing ? l.studentUpdated : l.studentCreated));
+      Navigator.of(context).pop(withPhoto ?? saved);
     } catch (e) {
       if (mounted) showError(context, e);
     } finally {
@@ -164,6 +258,15 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 24),
             children: [
+              _PhotoHeader(
+                newPhoto: _newPhoto,
+                student: _removePhoto ? null : _student,
+                names: Listenable.merge([_first, _last]),
+                initials: () => initialsOf('${_first.text} ${_last.text}'),
+                hasPhoto: _hasPhoto,
+                onTap: _saving ? null : _pickPhoto,
+              ),
+              const SizedBox(height: 16),
               Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -291,6 +394,81 @@ class _StudentFormScreenState extends State<StudentFormScreen> {
         bottomNavigationBar: BottomActionBar(
           children: [PrimaryButton(label: l.saveStudent, loading: _saving, onPressed: _save)],
         ),
+      ),
+    );
+  }
+}
+
+/// Foto (o iniciales) del alumno en A08, con el botón para añadirla o cambiarla.
+class _PhotoHeader extends StatelessWidget {
+  const _PhotoHeader({
+    required this.newPhoto,
+    required this.student,
+    required this.names,
+    required this.initials,
+    required this.hasPhoto,
+    required this.onTap,
+  });
+
+  final Uint8List? newPhoto;
+  final Student? student;
+  final Listenable names;
+  final String Function() initials;
+  final bool hasPhoto;
+  final VoidCallback? onTap;
+
+  static const _size = 96.0;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l10n;
+    final current = student;
+    final Widget avatar;
+    if (newPhoto != null) {
+      avatar = PhotoCircle(bytes: newPhoto!, size: _size);
+    } else if (current != null && (current.photoPath ?? '').isNotEmpty) {
+      avatar = StudentAvatar(student: current, size: _size);
+    } else {
+      avatar = ListenableBuilder(
+        listenable: names,
+        builder: (_, _) {
+          final text = initials();
+          return InitialsAvatar(text.isEmpty ? '?' : text, size: _size);
+        },
+      );
+    }
+    return Center(
+      child: Column(
+        children: [
+          Semantics(
+            button: true,
+            label: hasPhoto ? l.photoChange : l.photoAdd,
+            child: InkWell(
+              customBorder: const CircleBorder(),
+              onTap: onTap,
+              child: Stack(
+                children: [
+                  avatar,
+                  Positioned(
+                    right: 0,
+                    bottom: 0,
+                    child: Container(
+                      width: 34,
+                      height: 34,
+                      decoration: BoxDecoration(
+                        color: AppColors.green,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: AppColors.ivory, width: 3),
+                      ),
+                      child: const Icon(Icons.photo_camera_outlined, color: AppColors.white, size: 17),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          TextButton(onPressed: onTap, child: Text(hasPhoto ? l.photoChange : l.photoAdd)),
+        ],
       ),
     );
   }

@@ -321,5 +321,46 @@
     }
   },
   "reminderBodyEmpty": "Toca para preparar la sesión.",
-  "reminderChannel": "Recordatorios de sesiones"
+  "reminderChannel": "Recordatorios de sesiones",
+  "photoAdd": "Añadir foto",
+  "photoChange": "Cambiar foto",
+  "photoCamera": "Hacer una foto",
+  "photoGallery": "Elegir de la galería",
+  "photoRemove": "Quitar foto",
+  "photoUploadFailed": "El alumno se ha guardado, pero no se pudo subir la foto.",
+  "photoPickFailed": "No se pudo abrir la foto.",
+  "shareAvailability": "Compartir disponibilidad",
+  "shareThisWeek": "Esta semana",
+  "shareNextWeek": "Próxima semana",
+  "shareLength": "Duración de las clases",
+  "sharePreview": "Mensaje",
+  "shareCopy": "Copiar",
+  "shareCopied": "Mensaje copiado",
+  "shareSend": "Compartir",
+  "shareSubject": "Mis horas libres",
+  "shareHeading": "Horas libres de {name}",
+  "@shareHeading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareWeek": "Del {from} al {to} · clases de {minutes} min",
+  "@shareWeek": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "shareNone": "sin horas libres",
+  "shareNoneAtAll": "Esta semana no me quedan horas libres.",
+  "shareReply": "Respóndeme con el día y la hora que prefieras."
 }

@@ -13,6 +13,7 @@ import '../../theme/app_colors.dart';
 import '../../theme/app_theme.dart';
 import '../../utils/l10n.dart';
 import '../../utils/ui.dart';
+import '../../widgets/student_avatar.dart';
 import '../../widgets/common.dart';
 import '../../widgets/last_time_card.dart';
 import '../sessions/session_detail_screen.dart';
@@ -188,7 +189,7 @@ class _StudentDetailScreenState extends State<StudentDetailScreen> {
                   padding: const EdgeInsets.fromLTRB(16, 0, 16, 20),
                   child: Row(
                     children: [
-                      InitialsAvatar(s.initials, size: 54, muted: s.isArchived),
+                      StudentAvatar(student: s, size: 54, muted: s.isArchived),
                       const SizedBox(width: 12),
                       Expanded(
                         child: Column(

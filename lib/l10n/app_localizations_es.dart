@@ -648,4 +648,72 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get reminderChannel => 'Recordatorios de sesiones';
+
+  @override
+  String get photoAdd => 'Añadir foto';
+
+  @override
+  String get photoChange => 'Cambiar foto';
+
+  @override
+  String get photoCamera => 'Hacer una foto';
+
+  @override
+  String get photoGallery => 'Elegir de la galería';
+
+  @override
+  String get photoRemove => 'Quitar foto';
+
+  @override
+  String get photoUploadFailed =>
+      'El alumno se ha guardado, pero no se pudo subir la foto.';
+
+  @override
+  String get photoPickFailed => 'No se pudo abrir la foto.';
+
+  @override
+  String get shareAvailability => 'Compartir disponibilidad';
+
+  @override
+  String get shareThisWeek => 'Esta semana';
+
+  @override
+  String get shareNextWeek => 'Próxima semana';
+
+  @override
+  String get shareLength => 'Duración de las clases';
+
+  @override
+  String get sharePreview => 'Mensaje';
+
+  @override
+  String get shareCopy => 'Copiar';
+
+  @override
+  String get shareCopied => 'Mensaje copiado';
+
+  @override
+  String get shareSend => 'Compartir';
+
+  @override
+  String get shareSubject => 'Mis horas libres';
+
+  @override
+  String shareHeading(String name) {
+    return 'Horas libres de $name';
+  }
+
+  @override
+  String shareWeek(String from, String to, int minutes) {
+    return 'Del $from al $to · clases de $minutes min';
+  }
+
+  @override
+  String get shareNone => 'sin horas libres';
+
+  @override
+  String get shareNoneAtAll => 'Esta semana no me quedan horas libres.';
+
+  @override
+  String get shareReply => 'Respóndeme con el día y la hora que prefieras.';
 }

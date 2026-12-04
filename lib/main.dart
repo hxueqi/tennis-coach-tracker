@@ -14,6 +14,7 @@ import 'providers/students_provider.dart';
 import 'services/api_client.dart';
 import 'services/auth_service.dart';
 import 'services/coach_service.dart';
+import 'services/photo_service.dart';
 import 'services/reminder_service.dart';
 import 'services/session_service.dart';
 import 'services/student_service.dart';
@@ -47,6 +48,7 @@ Future<void> main() async {
         Provider.value(value: sessions),
         Provider.value(value: students),
         Provider.value(value: CoachService(api)),
+        Provider.value(value: PhotoService(api, auth)),
         ChangeNotifierProvider(create: (_) => AuthProvider(auth)..init()),
         ChangeNotifierProvider(create: (_) => LocaleProvider(prefs)),
         ChangeNotifierProvider(create: (_) => CalendarProvider(sessions)),

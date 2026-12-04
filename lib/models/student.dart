@@ -14,6 +14,7 @@ class Student {
     this.backhandType = BackhandType.twoHanded,
     this.goals,
     this.status = StudentStatus.active,
+    this.photoPath,
     this.lastSessionAt,
     this.nextSessionAt,
   });
@@ -29,6 +30,9 @@ class Student {
   final BackhandType backhandType;
   final String? goals;
   final StudentStatus status;
+
+  /// Ruta de la foto en Storage (`student-photos`), o `null` si no tiene.
+  final String? photoPath;
 
   /// Solo en la vista `student_overview`.
   final DateTime? lastSessionAt;
@@ -51,6 +55,7 @@ class Student {
     backhandType: BackhandType.fromCode(json['backhand_type'] as String?),
     goals: json['goals'] as String?,
     status: StudentStatus.fromCode(json['status'] as String?),
+    photoPath: json['photo_path'] as String?,
     lastSessionAt: _timestamp(json['last_session_at']),
     nextSessionAt: _timestamp(json['next_session_at']),
   );

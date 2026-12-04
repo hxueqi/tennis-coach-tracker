@@ -17,6 +17,10 @@ String _cap(String s) => s.isEmpty ? s : s[0].toUpperCase() + s.substring(1);
 /// Fechas y horas según el idioma. Formato de 24 h en ambos idiomas.
 class Fmt {
   Fmt(BuildContext context) : _l = context.localeTag;
+
+  /// Sin contexto, p. ej. en funciones puras y pruebas.
+  const Fmt.of(this._l);
+
   final String _l;
 
   bool get _es => _l == 'es';
