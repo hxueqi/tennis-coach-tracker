@@ -669,19 +669,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get photoPickFailed => 'Couldn\'t open the photo.';
 
   @override
-  String get shareAvailability => 'Share availability';
+  String get shareReport => 'Send summary to student';
 
   @override
-  String get shareThisWeek => 'This week';
+  String shareReportTitle(String name) {
+    return 'Summary for $name';
+  }
 
   @override
-  String get shareNextWeek => 'Next week';
-
-  @override
-  String get shareLength => 'Session length';
-
-  @override
-  String get sharePreview => 'Message';
+  String get shareReportHint =>
+      'Check the text before sending: you can remove anything that is just for you.';
 
   @override
   String get shareCopy => 'Copy';
@@ -693,24 +690,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareSend => 'Share';
 
   @override
-  String get shareSubject => 'My free times';
+  String get shareReportSubject => 'Session summary';
 
   @override
-  String shareHeading(String name) {
-    return '$name\'s free times';
+  String reportMsgGreeting(String name, String date) {
+    return 'Hi $name, here is the summary of our session on $date:';
   }
 
   @override
-  String shareWeek(String from, String to, int minutes) {
-    return '$from to $to · $minutes-minute sessions';
-  }
+  String get reportMsgClosing => 'Great work, see you next time!';
 
   @override
-  String get shareNone => 'no free time';
-
-  @override
-  String get shareNoneAtAll => 'I have no free time left this week.';
-
-  @override
-  String get shareReply => 'Reply with the day and time that suits you.';
+  String get shareDoneEditing => 'Done';
 }

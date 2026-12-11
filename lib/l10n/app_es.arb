@@ -329,38 +329,31 @@
   "photoRemove": "Quitar foto",
   "photoUploadFailed": "El alumno se ha guardado, pero no se pudo subir la foto.",
   "photoPickFailed": "No se pudo abrir la foto.",
-  "shareAvailability": "Compartir disponibilidad",
-  "shareThisWeek": "Esta semana",
-  "shareNextWeek": "Próxima semana",
-  "shareLength": "Duración de las clases",
-  "sharePreview": "Mensaje",
-  "shareCopy": "Copiar",
-  "shareCopied": "Mensaje copiado",
-  "shareSend": "Compartir",
-  "shareSubject": "Mis horas libres",
-  "shareHeading": "Horas libres de {name}",
-  "@shareHeading": {
+  "shareReport": "Enviar resumen al alumno",
+  "shareReportTitle": "Resumen para {name}",
+  "@shareReportTitle": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
-  "shareWeek": "Del {from} al {to} · clases de {minutes} min",
-  "@shareWeek": {
+  "shareReportHint": "Revisa el texto antes de enviarlo: puedes quitar lo que sea solo para ti.",
+  "shareCopy": "Copiar",
+  "shareCopied": "Mensaje copiado",
+  "shareSend": "Compartir",
+  "shareReportSubject": "Resumen de la clase",
+  "reportMsgGreeting": "Hola {name}, este es el resumen de la clase del {date}:",
+  "@reportMsgGreeting": {
     "placeholders": {
-      "from": {
+      "name": {
         "type": "String"
       },
-      "to": {
+      "date": {
         "type": "String"
-      },
-      "minutes": {
-        "type": "int"
       }
     }
   },
-  "shareNone": "sin horas libres",
-  "shareNoneAtAll": "Esta semana no me quedan horas libres.",
-  "shareReply": "Respóndeme con el día y la hora que prefieras."
+  "reportMsgClosing": "¡Buen trabajo y hasta la próxima!",
+  "shareDoneEditing": "Listo"
 }

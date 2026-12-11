@@ -29,41 +29,6 @@ List<DateTime> freeStartTimes(DateTime day, Duration duration, List<Session> bus
   return result;
 }
 
-/// Franjas libres del día [day] entre las 7:00 y las 22:00 en las que cabe una clase de
-/// [minLength], sin las sesiones de [busy]. Si el día es hoy, empiezan en la próxima media hora.
-List<(DateTime, DateTime)> freeRanges(DateTime day, Duration minLength, List<Session> busy, {DateTime? now}) {
-  final dayStart = DateTime(day.year, day.month, day.day, kDayStartHour);
-  final dayEnd = DateTime(day.year, day.month, day.day, kDayEndHour);
-  var cursor = dayStart;
-  final current = now ?? DateTime.now();
-  if (current.isAfter(cursor)) cursor = _nextHalfHour(current);
-  if (!cursor.isBefore(dayEnd)) return const [];
-
-  final sorted = [...busy]..sort((a, b) => a.startAt.compareTo(b.startAt));
-  final result = <(DateTime, DateTime)>[];
-  void addGap(DateTime from, DateTime to) {
-    if (!to.difference(from).isNegative && to.difference(from) >= minLength) result.add((from, to));
-  }
-
-  for (final b in sorted) {
-    if (!b.endAt.isAfter(cursor)) continue;
-    if (!b.startAt.isBefore(dayEnd)) break;
-    addGap(cursor, b.startAt.isBefore(dayEnd) ? b.startAt : dayEnd);
-    if (b.endAt.isAfter(cursor)) cursor = b.endAt;
-  }
-  if (cursor.isBefore(dayEnd)) addGap(cursor, dayEnd);
-  return result;
-}
-
-/// La siguiente hora en punto o y media (la misma si ya lo es).
-DateTime _nextHalfHour(DateTime t) {
-  final base = DateTime(t.year, t.month, t.day, t.hour);
-  final exact = t.second == 0 && t.millisecond == 0 && t.microsecond == 0;
-  if (t.minute == 0 && exact) return base;
-  if (t.minute < 30 || (t.minute == 30 && exact)) return base.add(const Duration(minutes: 30));
-  return base.add(const Duration(hours: 1));
-}
-
 /// Primera sesión ocupada que se solapa con [start, end), o `null`.
 Session? conflictWith(DateTime start, DateTime end, List<Session> busy) {
   for (final b in busy) {

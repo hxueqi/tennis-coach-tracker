@@ -2,6 +2,7 @@
 //
 //   dart run tool/seed_supabase.dart            # usa supabase.env.json
 //   dart run tool/seed_supabase.dart --reset    # borra antes los alumnos (y en cascada sus sesiones)
+//   dart run tool/seed_supabase.dart --reset --date=2026-12-18   # fechas alrededor de otro día
 //
 // Usa solo la clave pública (anon) y la API REST, igual que la app: los datos
 // se crean con la sesión del entrenador y las reglas RLS se aplican como siempre.
@@ -107,7 +108,9 @@ Future<void> main(List<String> args) async {
   final ids = [for (final s in students) s['id'] as String];
   stdout.writeln('${ids.length} alumnos creados.');
 
-  final today = DateTime.now();
+  // Las fechas son relativas a hoy, o al día de --date=AAAA-MM-DD (p. ej. el de la presentación).
+  final dateArg = args.where((a) => a.startsWith('--date=')).map((a) => a.substring(7)).firstOrNull;
+  final today = dateArg == null ? DateTime.now() : DateTime.parse(dateArg);
   DateTime at(int day, int hour, [int minute = 0]) => DateTime(today.year, today.month, today.day + day, hour, minute);
 
   // Historial: sesión prevista en el pasado (E16) + registro con complete_session (E18).
@@ -260,6 +263,11 @@ Future<void> main(List<String> args) async {
     (0, 2, 9, 0, 60, 'Pista 2', 'Juego de pies', 'scheduled'),
     (1, 3, 11, 0, 90, 'Pista 1', 'Puntos de saque', 'scheduled'),
     (2, 5, 17, 30, 60, 'Pista 3', 'Partido de práctica', 'scheduled'),
+    (3, 4, 18, 0, 60, 'Pista 4', 'Empuñaduras y derecha', 'scheduled'),
+    (0, 7, 9, 0, 60, 'Pista 2', 'Revés en carrera', 'scheduled'),
+    (1, 8, 11, 0, 90, 'Pista 1', 'Resto agresivo', 'scheduled'),
+    (2, 9, 17, 30, 60, 'Pista 3', 'Volea y remate', 'scheduled'),
+    (4, 10, 10, 0, 60, 'Pista 2', 'Consistencia desde el fondo', 'scheduled'),
     (4, -1, 10, 0, 60, 'Pista 3', 'Consistencia', 'no_show'),
     (1, -2, 11, 0, 90, 'Pista 1', 'Saque', 'cancelled'),
   ];

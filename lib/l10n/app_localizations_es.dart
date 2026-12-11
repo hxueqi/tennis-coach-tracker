@@ -672,19 +672,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get photoPickFailed => 'No se pudo abrir la foto.';
 
   @override
-  String get shareAvailability => 'Compartir disponibilidad';
+  String get shareReport => 'Enviar resumen al alumno';
 
   @override
-  String get shareThisWeek => 'Esta semana';
+  String shareReportTitle(String name) {
+    return 'Resumen para $name';
+  }
 
   @override
-  String get shareNextWeek => 'Próxima semana';
-
-  @override
-  String get shareLength => 'Duración de las clases';
-
-  @override
-  String get sharePreview => 'Mensaje';
+  String get shareReportHint =>
+      'Revisa el texto antes de enviarlo: puedes quitar lo que sea solo para ti.';
 
   @override
   String get shareCopy => 'Copiar';
@@ -696,24 +693,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get shareSend => 'Compartir';
 
   @override
-  String get shareSubject => 'Mis horas libres';
+  String get shareReportSubject => 'Resumen de la clase';
 
   @override
-  String shareHeading(String name) {
-    return 'Horas libres de $name';
+  String reportMsgGreeting(String name, String date) {
+    return 'Hola $name, este es el resumen de la clase del $date:';
   }
 
   @override
-  String shareWeek(String from, String to, int minutes) {
-    return 'Del $from al $to · clases de $minutes min';
-  }
+  String get reportMsgClosing => '¡Buen trabajo y hasta la próxima!';
 
   @override
-  String get shareNone => 'sin horas libres';
-
-  @override
-  String get shareNoneAtAll => 'Esta semana no me quedan horas libres.';
-
-  @override
-  String get shareReply => 'Respóndeme con el día y la hora que prefieras.';
+  String get shareDoneEditing => 'Listo';
 }

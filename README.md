@@ -20,6 +20,9 @@ Proyecto final del curso IFCD0002 (CIFO) · Xueqi Huang
 | F7 | Registro de entrenamiento en menos de un minuto: áreas, valoraciones de 1 a 5, esfuerzo, notas | A06 |
 | F8 | Historial de sesiones completadas, con carga de 10 en 10 | A09, A05 |
 | F9 | Interfaz en español e inglés; sigue el idioma del teléfono o se elige en el perfil | Todas, A10 |
+| F10 | Recordatorios locales antes de cada sesión (15, 30 o 60 minutos) | A10 |
+| F11 | Foto del alumno con la cámara o la galería, guardada en Supabase Storage (bucket privado) | A08, A09 |
+| F12 | Enviar al alumno el resumen de una sesión (WhatsApp, correo…) con texto editable | A05 |
 
 ## Pantallas
 
@@ -40,9 +43,11 @@ Proyecto final del curso IFCD0002 (CIFO) · Xueqi Huang
 
 - **Flutter / Dart**, Material 3 con tema propio (`lib/theme/`): paleta Verde profundo, Lima, Arcilla, Marfil y Grafito;
   tipografías Barlow y Barlow Condensed incluidas en `assets/google_fonts/` (funcionan sin conexión).
-- **Supabase** como servidor externo: Auth (`/auth/v1`) y API REST de PostgREST (`/rest/v1`), llamados con `http`.
+- **Supabase** como servidor externo: Auth (`/auth/v1`), API REST de PostgREST (`/rest/v1`) y Storage (`/storage/v1`)
+  para las fotos, llamados con `http`.
 - `provider` para el estado compartido, `table_calendar`, `flutter_secure_storage` para el token,
-  `shared_preferences` para el idioma, `intl` y `flutter_localizations` para los textos y las fechas.
+  `shared_preferences` para el idioma y los recordatorios, `intl` y `flutter_localizations` para los textos y las fechas,
+  `flutter_local_notifications` para los recordatorios, `image_picker` para las fotos y `share_plus` para compartir.
 
 ```
 lib/
@@ -84,7 +89,7 @@ flutter run --dart-define-from-file=supabase.env.json         # app contra Supab
 flutter build apk --debug --dart-define-from-file=supabase.env.json
 ```
 
-`--reset` vuelve a crear los datos de ejemplo. El script usa solo la clave pública y la API REST, así que respeta RLS.
+`--reset` vuelve a crear los datos de ejemplo y `--date=AAAA-MM-DD` los coloca alrededor de otro día. El script usa solo la clave pública y la API REST, así que respeta RLS.
 
 ## Desarrollo sin conexión (servidor local)
 
@@ -119,7 +124,8 @@ flutter test integration_test/app_flow_test.dart -d <dispositivo>   # recorrido 
 ## Entrega
 
 ```bash
-flutter build apk --debug
+flutter build apk --debug --dart-define-from-file=supabase.env.json
 ```
 
-El APK queda en `build/app/outputs/flutter-apk/app-debug.apk`.
+El APK queda en `build/app/outputs/flutter-apk/app-debug.apk` y se conecta al proyecto Supabase.
+Usuario de prueba con datos: **demo@trazo.app / trazo1234**.

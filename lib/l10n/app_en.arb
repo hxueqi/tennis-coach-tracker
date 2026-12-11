@@ -329,38 +329,31 @@
   "photoRemove": "Remove photo",
   "photoUploadFailed": "The student was saved, but the photo couldn't be uploaded.",
   "photoPickFailed": "Couldn't open the photo.",
-  "shareAvailability": "Share availability",
-  "shareThisWeek": "This week",
-  "shareNextWeek": "Next week",
-  "shareLength": "Session length",
-  "sharePreview": "Message",
-  "shareCopy": "Copy",
-  "shareCopied": "Message copied",
-  "shareSend": "Share",
-  "shareSubject": "My free times",
-  "shareHeading": "{name}'s free times",
-  "@shareHeading": {
+  "shareReport": "Send summary to student",
+  "shareReportTitle": "Summary for {name}",
+  "@shareReportTitle": {
     "placeholders": {
       "name": {
         "type": "String"
       }
     }
   },
-  "shareWeek": "{from} to {to} · {minutes}-minute sessions",
-  "@shareWeek": {
+  "shareReportHint": "Check the text before sending: you can remove anything that is just for you.",
+  "shareCopy": "Copy",
+  "shareCopied": "Message copied",
+  "shareSend": "Share",
+  "shareReportSubject": "Session summary",
+  "reportMsgGreeting": "Hi {name}, here is the summary of our session on {date}:",
+  "@reportMsgGreeting": {
     "placeholders": {
-      "from": {
+      "name": {
         "type": "String"
       },
-      "to": {
+      "date": {
         "type": "String"
-      },
-      "minutes": {
-        "type": "int"
       }
     }
   },
-  "shareNone": "no free time",
-  "shareNoneAtAll": "I have no free time left this week.",
-  "shareReply": "Reply with the day and time that suits you."
+  "reportMsgClosing": "Great work, see you next time!",
+  "shareDoneEditing": "Done"
 }

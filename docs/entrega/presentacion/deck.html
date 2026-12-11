@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Trazo · Presentación final</title>
+<style>
+  @font-face { font-family: 'Barlow'; src: url('../../../assets/google_fonts/Barlow-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Barlow'; src: url('../../../assets/google_fonts/Barlow-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Barlow'; src: url('../../../assets/google_fonts/Barlow-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Barlow'; src: url('../../../assets/google_fonts/Barlow-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'BarlowC'; src: url('../../../assets/google_fonts/BarlowCondensed-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'BarlowC'; src: url('../../../assets/google_fonts/BarlowCondensed-Bold.ttf'); font-weight: 700; }
+  :root { --green:#174C3C; --green2:#123D30; --lime:#C7DB3A; --clay:#C8653A; --ivory:#F6F4EC; --graphite:#1F2623; --muted:#5E6661; --line:#DEDACB; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: #888; }
+  body { font-family: 'Barlow', sans-serif; color: var(--graphite); }
+  .slide { width: 1920px; height: 1080px; position: relative; overflow: hidden; background: var(--ivory); padding: 110px 128px 150px; display: flex; flex-direction: column; margin: 0 auto 40px; }
+  body.one .slide { display: none; margin: 0; }
+  body.one .slide.show { display: flex; }
+  .dark { background: var(--green); color: white; }
+  .kicker { font-family: 'BarlowC'; font-weight: 600; font-size: 30px; letter-spacing: 3px; text-transform: uppercase; color: var(--clay); margin-bottom: 10px; }
+  .dark .kicker { color: var(--lime); }
+  h1 { font-family: 'BarlowC'; font-weight: 700; font-size: 84px; line-height: 1.02; color: var(--green); }
+  .dark h1 { color: white; }
+  h3 { font-family: 'BarlowC'; font-weight: 700; font-size: 40px; color: var(--green); line-height: 1.1; }
+  p, li { font-size: 30px; line-height: 1.38; }
+  .muted { color: var(--muted); }
+  .foot { position: absolute; left: 128px; right: 128px; bottom: 56px; display: flex; justify-content: space-between; font-size: 22px; color: var(--muted); }
+  .dark .foot { color: rgba(255,255,255,.6); }
+  .foot b { font-family: 'BarlowC'; color: var(--green); font-size: 26px; }
+  .dark .foot b { color: var(--lime); }
+  .phone { border: 12px solid #111; border-radius: 46px; display: block; background: #111; }
+  .row { display: flex; gap: 40px; }
+  .card { background: white; border-radius: 22px; padding: 30px 34px; }
+  .dark .card { background: rgba(255,255,255,.07); }
+  .chip { display: inline-block; background: var(--lime); color: var(--green); font-family: 'BarlowC'; font-weight: 700; font-size: 26px; padding: 3px 14px; border-radius: 10px; }
+  .new { background: var(--clay); color: white; }
+  .grow { flex: 1; }
+  .f6 .card { padding: 22px 30px; }
+</style>
+</head>
+<body>
+
+<!-- 1 · Portada -->
+<section class="slide dark" id="s1" style="padding:0">
+  <div style="position:absolute;right:-180px;top:-120px;width:900px;height:900px;border-radius:50%;background:var(--lime)"></div>
+  <img src="../../screenshots/final/A05_detalle_sesion.png" class="phone" style="position:absolute;right:200px;top:120px;width:400px;transform:rotate(4deg)">
+  <div style="position:absolute;left:128px;top:150px;width:900px">
+    <div class="kicker">Proyecto final · IFCD0002</div>
+    <img src="../../brand/trazo-logo-horizontal-fondo-oscuro.svg" style="height:170px;margin:40px 0 40px">
+    <p style="font-size:46px;line-height:1.25">Seguimiento de alumnos y sesiones para entrenadores personales de tenis</p>
+  </div>
+  <div style="position:absolute;left:128px;bottom:110px;font-size:30px;line-height:1.5">
+    <b style="font-size:38px">Xueqi Huang</b><br>
+    <span style="color:rgba(255,255,255,.75)">Desarrollo de aplicaciones móviles con Flutter · CIFO La Violeta · Diciembre 2026</span>
+  </div>
+</section>
+
+<!-- 2 · Problema -->
+<section class="slide" id="s2">
+  <div class="kicker">El problema</div>
+  <h1>Al empezar la clase:<br>¿qué trabajamos la última vez?</h1>
+  <div class="row" style="margin-top:80px">
+    <div class="card grow"><div class="chip">Agenda</div><h3 style="margin:22px 0 12px">El calendario del móvil</h3><p class="muted">Dice a qué hora es la clase, pero no qué toca trabajar.</p></div>
+    <div class="card grow"><div class="chip">Notas</div><h3 style="margin:22px 0 12px">Papel, mensajes y memoria</h3><p class="muted">La información de cada clase queda repartida y se pierde.</p></div>
+    <div class="card grow"><div class="chip">Progreso</div><h3 style="margin:22px 0 12px">Sin historial</h3><p class="muted">La evolución del alumno no queda registrada en ningún sitio.</p></div>
+  </div>
+  <p style="margin-top:60px;font-size:36px"><b>Sin un registro, cada clase empieza casi desde cero.</b></p>
+  <div class="foot"><b>Trazo</b><span>2</span></div>
+</section>
+
+<!-- 3 · Solución -->
+<section class="slide" id="s3">
+  <div class="row" style="gap:90px;height:100%">
+    <div class="grow">
+      <div class="kicker">La solución</div>
+      <h1>Agenda, alumnos y registro en una sola app</h1>
+      <p style="margin:34px 0 50px" class="muted">Antes de cada clase el entrenador ve de un vistazo qué hizo ese alumno la última vez y qué toca trabajar hoy.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:26px">
+        <div class="card"><h3><span style="color:var(--clay)">1</span> Planificar</h3><p class="muted">Programa la clase y ve sus horas libres.</p></div>
+        <div class="card"><h3><span style="color:var(--clay)">2</span> Preparar</h3><p class="muted">Consulta «La última vez».</p></div>
+        <div class="card"><h3><span style="color:var(--clay)">3</span> Entrenar</h3><p class="muted">Imparte la clase en la pista.</p></div>
+        <div class="card"><h3><span style="color:var(--clay)">4</span> Registrar</h3><p class="muted">Áreas, valoraciones y tareas en un minuto.</p></div>
+      </div>
+    </div>
+    <img src="../../screenshots/final/A05_detalle_sesion.png" class="phone" style="height:850px;margin-top:-30px">
+  </div>
+  <div class="foot"><b>Trazo</b><span>3</span></div>
+</section>
+
+<!-- 4 · Identidad -->
+<section class="slide" id="s4">
+  <div class="kicker">Identidad</div>
+  <h1>Pensada para usarse en la pista</h1>
+  <div class="row" style="margin-top:60px;gap:70px">
+    <div style="width:560px">
+      <img src="../../brand/trazo-simbolo-fondo-claro.svg" style="height:190px">
+      <p style="margin-top:30px" class="muted">«Trazar» un plan es definir el camino. La T se dibuja de un solo trazo; el punto lima es la siguiente sesión.</p>
+    </div>
+    <div class="grow">
+      <div style="display:flex;gap:18px">
+        <div style="flex:1"><div style="height:130px;border-radius:18px;background:#174C3C"></div><p style="font-size:24px;margin-top:10px"><b>Verde profundo</b><br><span class="muted">#174C3C</span></p></div>
+        <div style="flex:1"><div style="height:130px;border-radius:18px;background:#C7DB3A"></div><p style="font-size:24px;margin-top:10px"><b>Lima</b><br><span class="muted">#C7DB3A</span></p></div>
+        <div style="flex:1"><div style="height:130px;border-radius:18px;background:#C8653A"></div><p style="font-size:24px;margin-top:10px"><b>Arcilla</b><br><span class="muted">#C8653A</span></p></div>
+        <div style="flex:1"><div style="height:130px;border-radius:18px;background:#F6F4EC;border:2px solid var(--line)"></div><p style="font-size:24px;margin-top:10px"><b>Marfil</b><br><span class="muted">#F6F4EC</span></p></div>
+        <div style="flex:1"><div style="height:130px;border-radius:18px;background:#1F2623"></div><p style="font-size:24px;margin-top:10px"><b>Grafito</b><br><span class="muted">#1F2623</span></p></div>
+      </div>
+      <div class="row" style="margin-top:46px;gap:30px">
+        <div class="card grow"><h3 style="font-size:54px">Barlow Condensed</h3><p class="muted">Títulos, fechas y cifras</p></div>
+        <div class="card grow"><h3 style="font-family:Barlow;font-weight:600;font-size:46px">Barlow</h3><p class="muted">Texto, formularios y listas</p></div>
+      </div>
+      <p style="margin-top:36px">Alto contraste para exteriores · Zonas táctiles grandes · Registrar con toques, no escribiendo</p>
+    </div>
+  </div>
+  <div class="foot"><b>Trazo</b><span>4</span></div>
+</section>
+
+<!-- 5 · Demo -->
+<section class="slide dark" id="s5">
+  <div class="kicker">Demo</div>
+  <h1>La app en<br>funcionamiento</h1>
+  <p style="font-size:32px;line-height:2.05;margin-top:46px">
+    <span class="chip">1</span>&nbsp; Calendario de la semana<br>
+    <span class="chip">2</span>&nbsp; «La última vez»<br>
+    <span class="chip">3</span>&nbsp; Registrar el entrenamiento<br>
+    <span class="chip">4</span>&nbsp; Enviar el resumen al alumno<br>
+    <span class="chip">5</span>&nbsp; Nueva sesión y horas libres<br>
+    <span class="chip">6</span>&nbsp; Alumnos y foto<br>
+    <span class="chip">7</span>&nbsp; Perfil, idioma y recordatorios
+  </p>
+  <!-- Hueco del vídeo: x 1240, y 30, 470 x 1020 px -->
+  <div style="position:absolute;left:1240px;top:30px;width:470px;height:1020px;border-radius:40px;background:var(--green2);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px">
+    <div style="width:130px;height:130px;border-radius:50%;background:var(--lime);display:flex;align-items:center;justify-content:center"><div style="width:0;height:0;border-left:46px solid var(--green);border-top:28px solid transparent;border-bottom:28px solid transparent;margin-left:12px"></div></div>
+    <p style="font-size:26px;color:rgba(255,255,255,.8)">Vídeo · unos 3 min</p>
+  </div>
+  <div class="foot" style="right:auto"><b>Trazo</b></div>
+</section>
+
+<!-- 6 · Funcionalidades -->
+<section class="slide" id="s6">
+  <div class="kicker">Funcionalidades</div>
+  <h1>Doce funcionalidades, diez pantallas</h1>
+  <div class="f6" style="display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px">
+    <div class="card"><div class="chip">F1</div><h3 style="margin-top:14px;font-size:34px">Cuenta</h3><p class="muted" style="font-size:25px">Registro, sesión y perfil</p></div>
+    <div class="card"><div class="chip">F2</div><h3 style="margin-top:14px;font-size:34px">Calendario</h3><p class="muted" style="font-size:25px">Semana, mes y agenda del día</p></div>
+    <div class="card"><div class="chip">F3</div><h3 style="margin-top:14px;font-size:34px">Sesiones</h3><p class="muted" style="font-size:25px">Sin solapamientos, horas libres</p></div>
+    <div class="card"><div class="chip">F4</div><h3 style="margin-top:14px;font-size:34px">Alumnos</h3><p class="muted" style="font-size:25px">Búsqueda, activos y archivados</p></div>
+    <div class="card"><div class="chip">F5</div><h3 style="margin-top:14px;font-size:34px">Ficha del alumno</h3><p class="muted" style="font-size:25px">Datos de juego y próxima sesión</p></div>
+    <div class="card"><div class="chip">F6</div><h3 style="margin-top:14px;font-size:34px">«La última vez»</h3><p class="muted" style="font-size:25px">Lo trabajado y lo que toca hoy</p></div>
+    <div class="card"><div class="chip">F7</div><h3 style="margin-top:14px;font-size:34px">Registro</h3><p class="muted" style="font-size:25px">Áreas, valoración 1–5, notas</p></div>
+    <div class="card"><div class="chip">F8</div><h3 style="margin-top:14px;font-size:34px">Historial</h3><p class="muted" style="font-size:25px">Sesiones completadas, de 10 en 10</p></div>
+    <div class="card"><div class="chip">F9</div><h3 style="margin-top:14px;font-size:34px">Español e inglés</h3><p class="muted" style="font-size:25px">Cambio al instante</p></div>
+    <div class="card"><div class="chip new">F10</div><h3 style="margin-top:14px;font-size:34px">Recordatorios</h3><p class="muted" style="font-size:25px">15, 30 o 60 min antes</p></div>
+    <div class="card"><div class="chip new">F11</div><h3 style="margin-top:14px;font-size:34px">Foto del alumno</h3><p class="muted" style="font-size:25px">Cámara o galería</p></div>
+    <div class="card"><div class="chip new">F12</div><h3 style="margin-top:14px;font-size:34px">Resumen al alumno</h3><p class="muted" style="font-size:25px">Editable, por WhatsApp o correo</p></div>
+  </div>
+  <div class="foot"><b>Trazo</b><span><span class="chip new" style="font-size:20px">nueva</span>&nbsp; añadida tras el análisis &nbsp;·&nbsp; 6</span></div>
+</section>
+
+<!-- 7 · Pantallas -->
+<section class="slide" id="s7" style="padding-bottom:110px">
+  <div class="kicker">Pantallas</div>
+  <h1>Un recorrido por la app</h1>
+  <div style="display:flex;gap:34px;margin-top:46px;justify-content:space-between">
+    <figure style="text-align:center"><img src="../../screenshots/final/A03_calendario_semana.png" class="phone" style="width:258px"><figcaption style="font-size:24px;margin-top:12px"><b>A03</b> Calendario</figcaption></figure>
+    <figure style="text-align:center"><img src="../../screenshots/final/A05_detalle_sesion.png" class="phone" style="width:258px"><figcaption style="font-size:24px;margin-top:12px"><b>A05</b> Sesión</figcaption></figure>
+    <figure style="text-align:center"><img src="../../screenshots/final/A06_registro.png" class="phone" style="width:258px"><figcaption style="font-size:24px;margin-top:12px"><b>A06</b> Registro</figcaption></figure>
+    <figure style="text-align:center"><img src="../../screenshots/final/A07_alumnos.png" class="phone" style="width:258px"><figcaption style="font-size:24px;margin-top:12px"><b>A07</b> Alumnos</figcaption></figure>
+    <figure style="text-align:center"><img src="../../screenshots/final/A09_ficha_alumno.png" class="phone" style="width:258px"><figcaption style="font-size:24px;margin-top:12px"><b>A09</b> Ficha</figcaption></figure>
+    <figure style="text-align:center"><img src="../../screenshots/final/A10_perfil.png" class="phone" style="width:258px"><figcaption style="font-size:24px;margin-top:12px"><b>A10</b> Perfil</figcaption></figure>
+  </div>
+</section>
+
+<!-- 8 · Más allá del análisis -->
+<section class="slide" id="s8" style="padding-bottom:110px">
+  <div class="kicker">Más allá del análisis</div>
+  <h1>Cuatro mejoras durante el desarrollo</h1>
+  <div style="display:flex;gap:46px;margin-top:46px;justify-content:space-between">
+    <div style="width:370px"><img src="../../screenshots/final/A04_editar_sesion.png" class="phone" style="width:300px;margin-bottom:20px"><h3 style="font-size:34px">Agenda y horas libres</h3><p class="muted" style="font-size:24px">Elegir un hueco con un toque.</p></div>
+    <div style="width:370px"><img src="../../screenshots/final/A08_editar_alumno.png" class="phone" style="width:300px;margin-bottom:20px"><h3 style="font-size:34px">Foto del alumno</h3><p class="muted" style="font-size:24px">Guardada en un bucket privado.</p></div>
+    <div style="width:370px"><img src="../../screenshots/final/A05_resumen_alumno.png" class="phone" style="width:300px;margin-bottom:20px"><h3 style="font-size:34px">Resumen al alumno</h3><p class="muted" style="font-size:24px">El registro, listo para enviar.</p></div>
+    <div style="width:370px"><img src="../../screenshots/final/A10_perfil.png" class="phone" style="width:300px;margin-bottom:20px"><h3 style="font-size:34px">Recordatorios</h3><p class="muted" style="font-size:24px">Con lo que toca trabajar hoy.</p></div>
+  </div>
+</section>
+
+<!-- 9 · Arquitectura -->
+<section class="slide" id="s9">
+  <div class="kicker">Arquitectura</div>
+  <h1>Una app Flutter y un servidor externo</h1>
+  <div class="row" style="margin-top:56px;gap:40px;align-items:stretch">
+    <div class="card" style="flex:1;background:var(--green);color:white">
+      <h3 style="color:var(--lime)">App Flutter</h3>
+      <p style="margin-top:20px;line-height:1.9">Pantallas A01–A10<br>Providers · estado compartido<br>Servicios · un método por endpoint<br>Cliente HTTP · renueva el token</p>
+    </div>
+    <div style="display:flex;flex-direction:column;justify-content:center;align-items:center;width:150px;text-align:center">
+      <p style="font-size:24px" class="muted">HTTPS<br>REST + JWT</p>
+      <p style="font-size:80px;color:var(--clay);line-height:1">⇄</p>
+    </div>
+    <div class="card" style="flex:1.3">
+      <h3>Supabase</h3>
+      <p style="margin-top:20px;line-height:1.9"><b>Auth</b> · registro, inicio y renovación<br><b>API REST</b> · tablas, vista y funciones<br><b>Storage</b> · fotos privadas<br><b>PostgreSQL</b> · seguridad por filas (RLS)</p>
+    </div>
+  </div>
+  <div class="row" style="margin-top:40px;gap:30px">
+    <div class="grow"><h3 style="font-size:34px">Datos privados</h3><p class="muted" style="font-size:26px">Cada entrenador solo ve sus alumnos, sesiones y fotos.</p></div>
+    <div class="grow"><h3 style="font-size:34px">Sin solapamientos</h3><p class="muted" style="font-size:26px">La base de datos rechaza dos sesiones a la vez.</p></div>
+    <div class="grow"><h3 style="font-size:34px">Registro atómico</h3><p class="muted" style="font-size:26px">Guardar y completar la sesión en una transacción.</p></div>
+  </div>
+  <div class="foot"><b>Trazo</b><span>9</span></div>
+</section>
+
+<!-- 10 · Calidad -->
+<section class="slide dark" id="s10">
+  <div class="kicker">Calidad</div>
+  <h1>Probada de principio a fin</h1>
+  <div class="row" style="margin-top:70px;gap:30px">
+    <div class="card grow"><div style="font-family:BarlowC;font-weight:700;font-size:130px;color:var(--lime);line-height:1">10</div><p>pantallas</p></div>
+    <div class="card grow"><div style="font-family:BarlowC;font-weight:700;font-size:130px;color:var(--lime);line-height:1">22</div><p>endpoints documentados</p></div>
+    <div class="card grow"><div style="font-family:BarlowC;font-weight:700;font-size:130px;color:var(--lime);line-height:1">39</div><p>pruebas automáticas</p></div>
+    <div class="card grow"><div style="font-family:BarlowC;font-weight:700;font-size:130px;color:var(--lime);line-height:1">2</div><p>idiomas: español e inglés</p></div>
+  </div>
+  <div class="row" style="margin-top:56px;gap:50px">
+    <div class="grow"><h3 style="color:white;font-size:34px">Prueba de integración</h3><p style="font-size:26px;color:rgba(255,255,255,.75)">Recorre toda la app en el simulador, en español y en inglés.</p></div>
+    <div class="grow"><h3 style="color:white;font-size:34px">Servidor local de pruebas</h3><p style="font-size:26px;color:rgba(255,255,255,.75)">Imita a Supabase para desarrollar sin conexión.</p></div>
+    <div class="grow"><h3 style="color:white;font-size:34px">Código en GitHub</h3><p style="font-size:26px;color:rgba(255,255,255,.75)"><code style="font-size:24px">flutter analyze</code> sin avisos.</p></div>
+  </div>
+  <div class="foot"><b>Trazo</b><span>10</span></div>
+</section>
+
+<!-- 11 · Cambios -->
+<section class="slide" id="s11">
+  <div class="kicker">Cambios respecto al análisis</div>
+  <h1>Lo que cambié y por qué</h1>
+  <table style="margin-top:50px;border-collapse:collapse;width:100%;font-size:29px">
+    <tr style="background:var(--green);color:white;text-align:left"><th style="padding:18px 26px;border-radius:14px 0 0 0">Cambio</th><th style="padding:18px 26px;border-radius:0 14px 0 0">Motivo</th></tr>
+    <tr style="background:white"><td style="padding:17px 26px;border-bottom:2px solid var(--line)"><b>Agenda del día y horas libres</b></td><td style="padding:17px 26px;border-bottom:2px solid var(--line)" class="muted">Evitar solapamientos antes de guardar.</td></tr>
+    <tr style="background:white"><td style="padding:17px 26px;border-bottom:2px solid var(--line)"><b>Selectores de rueda</b></td><td style="padding:17px 26px;border-bottom:2px solid var(--line)" class="muted">Más rápidos con una mano.</td></tr>
+    <tr style="background:white"><td style="padding:17px 26px;border-bottom:2px solid var(--line)"><b>Recordatorios locales</b></td><td style="padding:17px 26px;border-bottom:2px solid var(--line)" class="muted">Eran una mejora futura; funcionan sin servidor.</td></tr>
+    <tr style="background:white"><td style="padding:17px 26px;border-bottom:2px solid var(--line)"><b>Foto del alumno</b></td><td style="padding:17px 26px;border-bottom:2px solid var(--line)" class="muted">Reconocer a cada alumno; primer uso de Storage.</td></tr>
+    <tr style="background:white"><td style="padding:17px 26px;border-bottom:2px solid var(--line)"><b>Resumen para el alumno</b></td><td style="padding:17px 26px;border-bottom:2px solid var(--line)" class="muted">El registro ya tenía lo útil; compartirlo cuesta un toque.</td></tr>
+    <tr style="background:white"><td style="padding:17px 26px"><b>Servidor local y datos de ejemplo</b></td><td style="padding:17px 26px" class="muted">Desarrollar y probar sin conexión, preparar la demo.</td></tr>
+  </table>
+  <div class="foot"><b>Trazo</b><span>11</span></div>
+</section>
+
+<!-- 12 · Futuro -->
+<section class="slide" id="s12">
+  <div class="kicker">Evolución futura</div>
+  <h1>Del tenis a otros deportes individuales</h1>
+  <div class="row" style="margin-top:60px;gap:26px">
+    <div class="card grow" style="background:var(--green);color:white"><div class="chip">Fase 1 · Hoy</div><h3 style="color:white;margin:20px 0 10px">Tenis</h3><p style="font-size:26px;color:rgba(255,255,255,.8)">Calendario, alumnos, registro, fotos, recordatorios y resúmenes.</p></div>
+    <div class="card grow"><div class="chip" style="background:var(--ivory)">Fase 2</div><h3 style="margin:20px 0 10px">Raqueta</h3><p class="muted" style="font-size:26px">Pádel, pickleball, bádminton y squash.</p></div>
+    <div class="card grow"><div class="chip" style="background:var(--ivory)">Fase 3</div><h3 style="margin:20px 0 10px">Individuales</h3><p class="muted" style="font-size:26px">Golf, natación y atletismo.</p></div>
+    <div class="card grow"><div class="chip" style="background:var(--ivory)">Fase 4</div><h3 style="margin:20px 0 10px">Preparación física</h3><p class="muted" style="font-size:26px">Ejercicios, series y cargas.</p></div>
+  </div>
+  <p style="margin-top:50px"><b>Las áreas de trabajo ya son datos, no pantallas:</b> añadir un deporte no obliga a rediseñar la app.</p>
+  <p class="muted" style="margin-top:20px">Otras mejoras: gráficos de evolución · uso sin conexión · informes en PDF · catalán</p>
+  <div class="foot"><b>Trazo</b><span>12</span></div>
+</section>
+
+<!-- 13 · Cierre -->
+<section class="slide dark" id="s13" style="padding:0">
+  <div style="position:absolute;right:-200px;bottom:-260px;width:860px;height:860px;border-radius:50%;background:var(--lime)"></div>
+  <div style="position:absolute;left:128px;top:150px;width:1150px">
+    <div class="kicker">Conclusión</div>
+    <h1 style="font-size:150px;margin:20px 0 40px">Gracias</h1>
+    <p style="font-size:40px;line-height:1.35">Lo que más he aprendido es a diseñar pensando en el entrenador en la pista, no solo en que el código funcione.</p>
+  </div>
+  <div style="position:absolute;left:128px;bottom:120px;font-size:30px;line-height:1.6">
+    <span style="color:var(--lime);font-family:BarlowC;font-weight:700;font-size:32px">CUENTA DE PRUEBA</span><br>
+    demo@trazo.app · trazo1234<br>
+    <span style="color:rgba(255,255,255,.7)">github.com/hxueqi/tennis-coach-tracker</span>
+  </div>
+  <div style="position:absolute;right:200px;bottom:250px;font-family:BarlowC;font-weight:700;font-size:72px;color:var(--green)">¿Preguntas?</div>
+</section>
+
+<script>
+  // ?s=N muestra solo esa diapositiva (para exportar a imagen)
+  const n = new URLSearchParams(location.search).get('s');
+  if (n) { document.body.classList.add('one'); document.getElementById('s' + n).classList.add('show'); }
+</script>
+</body>
+</html>

@@ -49,3 +49,8 @@ app.*.map.json
 
 # Conexión con el proyecto Supabase (se pasa con --dart-define-from-file)
 supabase.env.json
+
+# Entregables pesados (se suben a CIFO Virtual, no al repositorio)
+docs/entrega/*.mp4
+docs/entrega/*.mov
+docs/entrega/*.pptx

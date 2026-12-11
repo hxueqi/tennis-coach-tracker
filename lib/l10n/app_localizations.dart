@@ -1310,35 +1310,23 @@ abstract class AppLocalizations {
   /// **'No se pudo abrir la foto.'**
   String get photoPickFailed;
 
-  /// No description provided for @shareAvailability.
+  /// No description provided for @shareReport.
   ///
   /// In es, this message translates to:
-  /// **'Compartir disponibilidad'**
-  String get shareAvailability;
+  /// **'Enviar resumen al alumno'**
+  String get shareReport;
 
-  /// No description provided for @shareThisWeek.
+  /// No description provided for @shareReportTitle.
   ///
   /// In es, this message translates to:
-  /// **'Esta semana'**
-  String get shareThisWeek;
+  /// **'Resumen para {name}'**
+  String shareReportTitle(String name);
 
-  /// No description provided for @shareNextWeek.
+  /// No description provided for @shareReportHint.
   ///
   /// In es, this message translates to:
-  /// **'Próxima semana'**
-  String get shareNextWeek;
-
-  /// No description provided for @shareLength.
-  ///
-  /// In es, this message translates to:
-  /// **'Duración de las clases'**
-  String get shareLength;
-
-  /// No description provided for @sharePreview.
-  ///
-  /// In es, this message translates to:
-  /// **'Mensaje'**
-  String get sharePreview;
+  /// **'Revisa el texto antes de enviarlo: puedes quitar lo que sea solo para ti.'**
+  String get shareReportHint;
 
   /// No description provided for @shareCopy.
   ///
@@ -1358,41 +1346,29 @@ abstract class AppLocalizations {
   /// **'Compartir'**
   String get shareSend;
 
-  /// No description provided for @shareSubject.
+  /// No description provided for @shareReportSubject.
   ///
   /// In es, this message translates to:
-  /// **'Mis horas libres'**
-  String get shareSubject;
+  /// **'Resumen de la clase'**
+  String get shareReportSubject;
 
-  /// No description provided for @shareHeading.
+  /// No description provided for @reportMsgGreeting.
   ///
   /// In es, this message translates to:
-  /// **'Horas libres de {name}'**
-  String shareHeading(String name);
+  /// **'Hola {name}, este es el resumen de la clase del {date}:'**
+  String reportMsgGreeting(String name, String date);
 
-  /// No description provided for @shareWeek.
+  /// No description provided for @reportMsgClosing.
   ///
   /// In es, this message translates to:
-  /// **'Del {from} al {to} · clases de {minutes} min'**
-  String shareWeek(String from, String to, int minutes);
+  /// **'¡Buen trabajo y hasta la próxima!'**
+  String get reportMsgClosing;
 
-  /// No description provided for @shareNone.
+  /// No description provided for @shareDoneEditing.
   ///
   /// In es, this message translates to:
-  /// **'sin horas libres'**
-  String get shareNone;
-
-  /// No description provided for @shareNoneAtAll.
-  ///
-  /// In es, this message translates to:
-  /// **'Esta semana no me quedan horas libres.'**
-  String get shareNoneAtAll;
-
-  /// No description provided for @shareReply.
-  ///
-  /// In es, this message translates to:
-  /// **'Respóndeme con el día y la hora que prefieras.'**
-  String get shareReply;
+  /// **'Listo'**
+  String get shareDoneEditing;
 }
 
 class _AppLocalizationsDelegate

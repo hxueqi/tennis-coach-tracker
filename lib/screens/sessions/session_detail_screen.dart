@@ -15,6 +15,7 @@ import '../../widgets/student_avatar.dart';
 import '../../widgets/common.dart';
 import '../../widgets/last_time_card.dart';
 import '../../widgets/report_summary_card.dart';
+import '../../widgets/share_report_sheet.dart';
 import '../students/student_detail_screen.dart';
 import 'report_form_screen.dart';
 import 'session_form_screen.dart';
@@ -194,6 +195,8 @@ class _SessionDetailScreenState extends State<SessionDetailScreen> {
           ),
           SessionStatus.completed => BottomActionBar(
             children: [
+              if (s.report != null)
+                PrimaryButton(label: l.shareReport, accent: true, onPressed: () => ShareReportSheet.show(context, s)),
               OutlinedButton(
                 onPressed: () => _open(ReportFormScreen.edit(sessionId: s.id), dialog: true),
                 child: Text(l.editReport),

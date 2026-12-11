@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Trazo · Memoria del proyecto · Xueqi Huang</title>
+<style>
+  @font-face { font-family: 'Barlow'; src: url('../../assets/google_fonts/Barlow-Regular.ttf'); font-weight: 400; }
+  @font-face { font-family: 'Barlow'; src: url('../../assets/google_fonts/Barlow-Medium.ttf'); font-weight: 500; }
+  @font-face { font-family: 'Barlow'; src: url('../../assets/google_fonts/Barlow-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Barlow'; src: url('../../assets/google_fonts/Barlow-Bold.ttf'); font-weight: 700; }
+  @font-face { font-family: 'Barlow Condensed'; src: url('../../assets/google_fonts/BarlowCondensed-SemiBold.ttf'); font-weight: 600; }
+  @font-face { font-family: 'Barlow Condensed'; src: url('../../assets/google_fonts/BarlowCondensed-Bold.ttf'); font-weight: 700; }
+
+  :root { --green:#174C3C; --green-dark:#123D30; --lime:#C7DB3A; --lime-soft:#EEF3C9; --clay:#C8653A; --ivory:#F6F4EC; --graphite:#1F2623; --muted:#5E6661; --line:#DEDACB; }
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  @page :first { margin: 0; }
+  * { box-sizing: border-box; }
+  body { font-family: 'Barlow', sans-serif; color: var(--graphite); font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { font-family: 'Barlow Condensed', sans-serif; color: var(--green); margin: 0; line-height: 1.1; }
+  h1 { font-size: 30pt; display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  h1 .num { background: var(--lime); color: var(--green); border-radius: 50%; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; font-size: 18pt; }
+  h2 { font-size: 17pt; margin: 18px 0 8px; }
+  h3 { font-size: 13pt; margin: 12px 0 4px; }
+  p { margin: 0 0 8px; }
+  section { break-before: page; }
+  code { font-family: Menlo, monospace; font-size: 8.6pt; background: #EFECE2; padding: 1px 4px; border-radius: 3px; }
+  table { width: 100%; border-collapse: collapse; margin: 6px 0 10px; font-size: 9.6pt; }
+  th { background: var(--green); color: white; text-align: left; padding: 6px 8px; font-weight: 600; }
+  td { padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr { break-inside: avoid; }
+  ul { margin: 4px 0 10px; padding-left: 18px; }
+  li { margin-bottom: 3px; }
+  .lead { font-size: 12pt; }
+  .muted { color: var(--muted); }
+  .new { background: var(--lime); color: var(--green); font-weight: 700; font-size: 7.5pt; padding: 1px 6px; border-radius: 8px; margin-left: 4px; vertical-align: 1px; }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 0 12px; }
+  .cards.four { grid-template-columns: repeat(4, 1fr); }
+  .card { background: var(--ivory); border-left: 4px solid var(--lime); padding: 9px 12px; border-radius: 6px; break-inside: avoid; }
+  .card b { font-family: 'Barlow Condensed'; color: var(--green); font-size: 12.5pt; display: block; margin-bottom: 2px; }
+  .card.dark { background: var(--green); color: white; border-left-color: var(--lime); }
+  .card.dark b { color: var(--lime); }
+
+  /* Portada */
+  .cover { height: 297mm; width: 210mm; background: var(--green); color: white; position: relative; overflow: hidden; padding: 30mm 22mm; }
+  .cover::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 7mm; background: var(--lime); }
+  .cover .circle { position: absolute; right: -40mm; top: 20mm; width: 120mm; height: 120mm; border-radius: 50%; background: var(--lime); }
+  .cover .kicker { color: var(--lime); font-size: 13pt; font-weight: 500; }
+  .cover .logo { height: 24mm; margin: 8mm 0 6mm; position: relative; }
+  .cover .tagline { font-size: 16pt; max-width: 115mm; line-height: 1.35; }
+  .cover .meta { position: absolute; left: 22mm; right: 22mm; bottom: 26mm; display: grid; grid-template-columns: 1fr 1fr; gap: 9mm 12mm; font-size: 11pt; }
+  .cover .meta span { display: block; color: var(--lime); font-size: 9pt; }
+  .cover .toc { position: relative; margin-top: 22mm; width: 125mm; }
+  .cover .toc div { display: flex; gap: 14px; border-bottom: 1px solid rgba(255,255,255,.25); padding: 6px 0; font-weight: 500; }
+  .cover .toc b { color: var(--lime); width: 18px; }
+
+  /* Pantallas */
+  .screen { display: grid; grid-template-columns: 52mm 1fr; gap: 9mm; margin: 4mm 0 7mm; break-inside: avoid; align-items: start; }
+  .screen img { width: 52mm; border-radius: 7mm; border: 2.2mm solid #111; display: block; }
+  .screen .code { display: inline-block; background: var(--green); color: var(--lime); font-family: 'Barlow Condensed'; font-weight: 700; padding: 1px 8px; border-radius: 4px; font-size: 12pt; margin-right: 6px; }
+  .screen h3 { display: flex; align-items: center; font-size: 16pt; margin: 0 0 6px; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+  .phones { display: flex; gap: 5mm; }
+  .phones figure { margin: 0; text-align: center; font-size: 8.5pt; color: var(--muted); }
+  .phones img { width: 46mm; border-radius: 6mm; border: 2mm solid #111; display: block; margin-bottom: 3px; }
+  .arch { display: grid; grid-template-columns: 1fr 1.4fr; gap: 10px; align-items: stretch; margin: 8px 0 12px; }
+  .box { border: 1.5px solid var(--green); border-radius: 8px; padding: 10px 12px; }
+  .box.fill { background: var(--green); color: white; }
+  .box.fill b { color: var(--lime); }
+  .box b { font-family: 'Barlow Condensed'; font-size: 13pt; color: var(--green); }
+  .layers { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 6px; }
+  .layers div { background: var(--ivory); border-radius: 6px; padding: 6px; font-size: 8.8pt; text-align: center; }
+  .layers b { display: block; font-size: 11pt; }
+  footer { display: none; }
+  .tight td { padding: 3px 8px; font-size: 9pt; }
+  .tight h2 { margin-top: 12px; }
+  .tight p, .tight li { font-size: 10pt; margin-bottom: 4px; }
+  .tight ul { margin-bottom: 6px; }
+</style>
+</head>
+<body>
+
+<!-- ============ PORTADA ============ -->
+<div class="cover">
+  <div class="circle"></div>
+  <div class="kicker">Memoria del proyecto final</div>
+  <img class="logo" src="../brand/trazo-logo-horizontal-fondo-oscuro.svg" alt="Trazo">
+  <div class="tagline">Seguimiento de alumnos y sesiones para entrenadores personales de tenis</div>
+  <div class="toc">
+    <div><b>1</b> Objetivo y justificación</div>
+    <div><b>2</b> Descripción general de la app</div>
+    <div><b>3</b> Funcionalidades desarrolladas</div>
+    <div><b>4</b> Pantallas</div>
+    <div><b>5</b> Librerías, APIs y backend</div>
+    <div><b>6</b> Decisiones técnicas</div>
+    <div><b>7</b> Evolución futura</div>
+    <div><b>8</b> Reflexión sobre el aprendizaje</div>
+  </div>
+  <div class="meta">
+    <div><span>Autoría</span>Xueqi Huang</div>
+    <div><span>Curso</span>[IFCD0002] Desarrollo de aplicaciones móviles para iOS y Android con Flutter · CIFO La Violeta</div>
+    <div><span>Código fuente</span>github.com/hxueqi/tennis-coach-tracker</div>
+    <div><span>Fecha</span>Diciembre de 2026</div>
+  </div>
+</div>
+
+<!-- ============ 1 ============ -->
+<section>
+  <h1><span class="num">1</span> Objetivo y justificación</h1>
+  <p class="lead"><b>Trazo</b> es una app para que un entrenador personal de tenis tenga en un solo sitio su agenda de clases, sus alumnos y lo que ha trabajado con cada uno.</p>
+
+  <h2>¿Por qué este proyecto?</h2>
+  <p>Un entrenador que da clases individuales suele repartir la información entre el calendario del móvil, los mensajes y notas sueltas. Al empezar una clase no siempre recuerda qué se trabajó la última vez ni qué quedó pendiente, y la evolución del alumno no queda registrada en ningún sitio.</p>
+  <p>Quería hacer una app que resolviera un problema real y concreto, con un flujo de uso claro, y que al mismo tiempo me obligara a trabajar con todo lo que pide una app profesional: autenticación, un servidor externo con seguridad por usuario, formularios con validación, varios idiomas y un diseño propio.</p>
+
+  <h2>¿Para quién?</h2>
+  <div class="cards">
+    <div class="card"><b>Usuario</b>Entrenadores de tenis que trabajan de forma independiente o en un club y dan clases individuales.</div>
+    <div class="card"><b>Uso</b>Solo lo utiliza el entrenador, con una cuenta propia y acceso exclusivo a sus datos.</div>
+  </div>
+
+  <h2>El ciclo de uso</h2>
+  <div class="cards four">
+    <div class="card"><b>Planificar</b>Programa la clase en el calendario y ve sus horas libres.</div>
+    <div class="card"><b>Preparar</b>Antes de empezar, consulta «La última vez».</div>
+    <div class="card"><b>Entrenar</b>Imparte la clase en la pista.</div>
+    <div class="card"><b>Registrar</b>Anota áreas, valoraciones y tareas en menos de un minuto.</div>
+  </div>
+
+  <h2>Requisitos del proyecto</h2>
+  <table>
+    <tr><th>Requisito</th><th>Cómo lo cumple Trazo</th></tr>
+    <tr><td>Mínimo de 4 pantallas</td><td>10 pantallas (A01–A10), más hojas inferiores y diálogos</td></tr>
+    <tr><td>Conexión a un servidor externo</td><td>Supabase: Auth, API REST (PostgREST) y Storage, con seguridad por filas (RLS)</td></tr>
+    <tr><td>Persistencia local</td><td>Token en almacenamiento seguro; idioma y recordatorios en <code>shared_preferences</code></td></tr>
+    <tr><td>Paleta, tipografía y aspecto propios</td><td>Tema propio en <code>ThemeData</code>, paleta de 5 colores y tipografías Barlow / Barlow Condensed incluidas en la app</td></tr>
+    <tr><td>APK para Android</td><td><code>flutter build apk --debug</code> · usuario de prueba con datos: <b>demo@trazo.app / trazo1234</b></td></tr>
+  </table>
+</section>
+
+<!-- ============ 2 ============ -->
+<section class="tight">
+  <h1><span class="num">2</span> Descripción general de la app</h1>
+  <p class="lead">Trazo relaciona cada clase del calendario con la ficha del alumno y con un registro breve del entrenamiento. Antes de cada sesión el entrenador ve de un vistazo qué hizo ese alumno la última vez.</p>
+
+  <h2>Qué he hecho</h2>
+  <ul>
+    <li><b>Calendario</b> con vista de semana y mes, y la agenda del día con el estado de cada sesión.</li>
+    <li><b>Sesiones</b>: crear, editar, cancelar o marcar como «no presentado». Al programar, la app muestra la agenda del día y propone las horas libres, y el servidor impide los solapamientos.</li>
+    <li><b>Alumnos</b>: lista con búsqueda y filtro, ficha con datos de juego, foto, próxima sesión e historial.</li>
+    <li><b>«La última vez»</b>: la tarjeta protagonista, con áreas, valoraciones, notas y tareas de la sesión anterior.</li>
+    <li><b>Registro del entrenamiento</b> con toques: áreas, valoración de 1 a 5, esfuerzo, notas y tareas para la próxima.</li>
+    <li><b>Resumen para el alumno</b>: el registro de una sesión se convierte en un mensaje editable que se envía por WhatsApp, correo, etc.</li>
+    <li><b>Recordatorios</b> locales antes de cada sesión, con lo que toca trabajar.</li>
+    <li>Interfaz en <b>español e inglés</b>.</li>
+  </ul>
+
+  <h2>Cómo lo he hecho, a grandes rasgos</h2>
+  <div class="arch">
+    <div class="box fill"><b>App Flutter</b><br>Android · iOS · web<br><span style="font-size:9pt">Pantallas → providers → servicios → cliente HTTP</span></div>
+    <div class="box"><b>Supabase (servidor externo)</b>
+      <div class="layers">
+        <div><b>Auth</b>/auth/v1</div>
+        <div><b>REST</b>/rest/v1</div>
+        <div><b>Storage</b>/storage/v1</div>
+        <div><b>PostgreSQL</b>tablas + RLS</div>
+      </div>
+    </div>
+  </div>
+  <p>El código está organizado por capas: los <b>modelos</b> convierten el JSON en clases de Dart; los <b>servicios</b> hacen las llamadas HTTP (una por endpoint del análisis); los <b>providers</b> guardan el estado compartido (sesión, calendario, alumnos, idioma, recordatorios), y las <b>pantallas</b> y <b>widgets</b> solo muestran datos y reaccionan a acciones.</p>
+  <table>
+    <tr><th>Carpeta</th><th>Contenido</th></tr>
+    <tr><td><code>lib/models/</code></td><td>Coach, Student, Session, SessionReport y códigos neutros (niveles, áreas, estados)</td></tr>
+    <tr><td><code>lib/services/</code></td><td>Cliente HTTP con renovación del token, autenticación, alumnos, sesiones, fotos y recordatorios</td></tr>
+    <tr><td><code>lib/providers/</code></td><td>Estado compartido con <code>ChangeNotifier</code></td></tr>
+    <tr><td><code>lib/screens/</code></td><td>Una carpeta por grupo de pantallas (auth, calendar, sessions, students, profile)</td></tr>
+    <tr><td><code>lib/widgets/</code></td><td>Componentes reutilizables: «La última vez», agenda del día, avatar con foto, resumen, botones…</td></tr>
+    <tr><td><code>lib/theme/</code>, <code>lib/l10n/</code>, <code>lib/utils/</code></td><td>Colores y tema; textos ES/EN; formatos de fecha, validaciones, selectores y diálogos</td></tr>
+    <tr><td><code>supabase/schema.sql</code></td><td>Tablas, RLS, restricción de solapamientos, vista <code>student_overview</code>, función <code>complete_session</code> y bucket de fotos</td></tr>
+    <tr><td><code>test/</code>, <code>integration_test/</code></td><td>39 pruebas unitarias y de widgets, y un recorrido completo de la app en ES y EN</td></tr>
+  </table>
+  <p class="muted">Tamaño: 48 archivos de Dart (unas 6.400 líneas sin contar el código generado) y 212 textos traducidos por idioma.</p>
+</section>
+
+<!-- ============ 3 ============ -->
+<section>
+  <h1><span class="num">3</span> Funcionalidades desarrolladas</h1>
+  <table>
+    <tr><th style="width:9%">ID</th><th style="width:25%">Funcionalidad</th><th>Detalle</th><th style="width:13%">Pantallas</th></tr>
+    <tr><td><b>F1</b></td><td>Cuenta de entrenador</td><td>Registro, inicio y cierre de sesión. La sesión se mantiene entre aperturas y el token se renueva solo.</td><td>A01, A02, A10</td></tr>
+    <tr><td><b>F2</b></td><td>Calendario</td><td>Vistas de semana y mes, días con actividad marcados y agenda del día.</td><td>A03</td></tr>
+    <tr><td><b>F3</b></td><td>Gestión de sesiones</td><td>Crear y editar sesiones con alumno, fecha, hora, duración, pista y objetivo. Agenda del día con horas libres. Cancelar o marcar «no presentado».</td><td>A04, A05</td></tr>
+    <tr><td><b>F4</b></td><td>Lista de alumnos</td><td>Búsqueda, filtro activos / archivados y fechas de última y próxima sesión.</td><td>A07</td></tr>
+    <tr><td><b>F5</b></td><td>Ficha del alumno</td><td>Nivel, mano dominante, tipo de revés, objetivos, próxima sesión; editar, archivar o reactivar.</td><td>A08, A09</td></tr>
+    <tr><td><b>F6</b></td><td>«La última vez»</td><td>Áreas, valoraciones, notas y tareas del último entrenamiento.</td><td>A05, A09</td></tr>
+    <tr><td><b>F7</b></td><td>Registro de entrenamiento</td><td>Áreas con chips, valoración 1–5 por área, esfuerzo, ejercicios, notas y tareas.</td><td>A06</td></tr>
+    <tr><td><b>F8</b></td><td>Historial</td><td>Sesiones completadas del alumno, de la más reciente a la más antigua, cargadas de 10 en 10.</td><td>A09, A05</td></tr>
+    <tr><td><b>F9</b></td><td>Español e inglés</td><td>Sigue el idioma del teléfono o se elige en el perfil, sin reiniciar.</td><td>Todas, A10</td></tr>
+    <tr><td><b>F10</b><span class="new">nueva</span></td><td>Recordatorios</td><td>Aviso local 15, 30 o 60 minutos antes de cada sesión, con la tarea de «La última vez».</td><td>A10</td></tr>
+    <tr><td><b>F11</b><span class="new">nueva</span></td><td>Foto del alumno</td><td>Con la cámara o la galería; se guarda en un bucket privado de Supabase Storage.</td><td>A08, A09</td></tr>
+    <tr><td><b>F12</b><span class="new">nueva</span></td><td>Resumen para el alumno</td><td>Convierte el registro de una sesión en un mensaje editable y lo comparte (WhatsApp, correo…).</td><td>A05</td></tr>
+  </table>
+
+  <h2>Reglas que cumple la app</h2>
+  <ul>
+    <li>Una sesión tiene un solo alumno y un estado: Prevista, Completada, Cancelada o No presentado.</li>
+    <li>No puede haber dos sesiones previstas del mismo entrenador que se solapen: lo comprueba la app y, además, una restricción de la base de datos.</li>
+    <li>Solo se registra un entrenamiento cuando la sesión ya ha empezado; al guardarlo, la sesión pasa a Completada en la misma transacción.</li>
+    <li>Los alumnos no se borran: se archivan para conservar su historial.</li>
+    <li>Cada entrenador solo ve y modifica sus propios datos y fotos (RLS en todas las tablas y en Storage).</li>
+    <li>Estados de carga, error con «Reintentar» y listas vacías con una acción sugerida en todas las pantallas.</li>
+  </ul>
+</section>
+
+<!-- ============ 4 ============ -->
+<section>
+  <h1><span class="num">4</span> Pantallas</h1>
+  <p>Capturas de la app en un iPhone 17 Pro (simulador), conectada al proyecto Supabase con el usuario de prueba. La app es la misma en Android.</p>
+
+  <div class="pair">
+    <div class="screen" style="grid-template-columns:46mm 1fr;gap:5mm">
+      <img src="../screenshots/final/A01_login.png" style="width:46mm">
+      <div><h3><span class="code">A01</span>Inicio de sesión</h3><p>Correo y contraseña con validación. Si hay una sesión guardada, la app la renueva y entra directamente al calendario.</p></div>
+    </div>
+    <div class="screen" style="grid-template-columns:46mm 1fr;gap:5mm">
+      <img src="../screenshots/final/A02_registro.png" style="width:46mm">
+      <div><h3><span class="code">A02</span>Registro</h3><p>Nombre, correo y contraseña (mín. 8 caracteres, repetida). El perfil se crea en el servidor con un <i>trigger</i>.</p></div>
+    </div>
+  </div>
+
+  <div class="screen">
+    <img src="../screenshots/final/A03_calendario_semana.png">
+    <div><h3><span class="code">A03</span>Calendario</h3>
+      <p>Pantalla principal. Vista de semana o de mes (<code>table_calendar</code>) con un punto en los días con sesiones y, debajo, la agenda del día seleccionado: hora, duración, alumno, objetivo, pista y estado.</p>
+      <ul><li>Tocar una sesión → A05</li><li>Botón «+» → A04 con la fecha seleccionada</li><li>Deslizar hacia abajo para recargar</li></ul>
+      <div class="phones" style="margin-top:6mm"><figure><img src="../screenshots/final/A03_calendario_mes.png">Vista de mes</figure></div>
+    </div>
+  </div>
+
+  <div class="screen">
+    <img src="../screenshots/final/A04_editar_sesion.png">
+    <div><h3><span class="code">A04</span>Crear / editar sesión</h3>
+      <p>Alumno, fecha y hora (selectores tipo rueda), duración de 60, 90 o 120 minutos, pista y objetivo.</p>
+      <p>Debajo, <b>«Tu agenda»</b> dibuja el día de 7:00 a 22:00 con las sesiones ya previstas y la nueva en lima (en arcilla si se solapa). Los botones de <b>horas libres</b> ponen la hora con un toque, así el entrenador encuentra hueco sin salir del formulario.</p>
+    </div>
+  </div>
+
+  <div class="screen">
+    <img src="../screenshots/final/A05_detalle_sesion.png">
+    <div><h3><span class="code">A05</span>Detalle de sesión</h3>
+      <p>Todo lo necesario antes de la clase: alumno, fecha, horario, pista, objetivo y la tarjeta oscura <b>«La última vez»</b>, con la tarea «Para hoy» resaltada en lima.</p>
+      <p>Menú para marcar «No presentado» o cancelar. «Registrar entrenamiento» se activa cuando la sesión ya ha empezado.</p>
+    </div>
+  </div>
+
+  <div class="screen">
+    <img src="../screenshots/final/A05_sesion_completada.png">
+    <div><h3><span class="code">A05</span>Sesión completada y resumen <span class="new">nueva</span></h3>
+      <p>En una sesión completada se ve su registro y aparece <b>«Enviar resumen al alumno»</b>. El texto se genera con el registro y se puede editar antes de enviarlo, por si alguna nota es solo para el entrenador.</p>
+      <div class="phones" style="margin-top:4mm"><figure><img src="../screenshots/final/A05_resumen_alumno.png">Resumen editable · Copiar / Compartir</figure></div>
+    </div>
+  </div>
+
+  <div class="screen">
+    <img src="../screenshots/final/A06_registro.png">
+    <div><h3><span class="code">A06</span>Registrar entrenamiento</h3>
+      <p>Pensado para rellenarse en menos de un minuto al salir de la pista: chips para las áreas trabajadas, una fila de valoración de 1 a 5 por cada área elegida, esfuerzo general, ejercicios, notas y tareas para la próxima sesión.</p>
+      <p>Al guardar, la función <code>complete_session</code> crea el registro y completa la sesión en una sola transacción.</p>
+    </div>
+  </div>
+
+  <div class="screen">
+    <img src="../screenshots/final/A07_alumnos.png">
+    <div><h3><span class="code">A07</span>Lista de alumnos</h3>
+      <p>Buscador, filtro Activos / Archivados y, en cada fila, la foto o las iniciales, el nivel y las fechas de la última y la próxima sesión. Si un alumno no tiene próxima sesión y hace tiempo de la última, el texto se muestra en arcilla.</p>
+    </div>
+  </div>
+
+  <div class="screen">
+    <img src="../screenshots/final/A08_editar_alumno.png">
+    <div><h3><span class="code">A08</span>Crear / editar alumno</h3>
+      <p>Foto, nombre y apellidos, teléfono, nacimiento, correo, nivel, mano dominante, tipo de revés y objetivos.</p>
+      <p><b>Foto</b> <span class="new">nueva</span>: «Hacer una foto» o «Elegir de la galería» (<code>image_picker</code>). La imagen se reduce a 800 px antes de subirla a un bucket privado.</p>
+      <div class="phones" style="margin-top:4mm"><figure><img src="../screenshots/final/A08_foto_alumno.png">Origen de la foto</figure></div>
+    </div>
+  </div>
+
+  <div class="screen">
+    <img src="../screenshots/final/A09_ficha_alumno.png">
+    <div><h3><span class="code">A09</span>Ficha del alumno</h3>
+      <p>Cabecera con foto y datos de juego, próxima sesión, «La última vez», objetivos e historial de sesiones completadas (carga de 10 en 10). Desde aquí se edita, se archiva o se programa una sesión con el alumno ya elegido.</p>
+    </div>
+  </div>
+
+  <div class="screen">
+    <img src="../screenshots/final/A10_perfil.png">
+    <div><h3><span class="code">A10</span>Perfil del entrenador</h3>
+      <p>Nombre, teléfono y club; idioma de la app (Automático, Español, English) aplicado al instante; <b>recordatorios</b> <span class="new">nueva</span> con la antelación elegida; guardar cambios y cerrar sesión.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section>
+  <h1><span class="num">5</span> Librerías, APIs y backend</h1>
+  <h2>Librerías</h2>
+  <table>
+    <tr><th>Paquete</th><th>Para qué lo uso</th></tr>
+    <tr><td><code>http</code></td><td>Llamadas a la API de Supabase y conversión de JSON a modelos</td></tr>
+    <tr><td><code>provider</code></td><td>Estado compartido entre pantallas (<code>ChangeNotifier</code>)</td></tr>
+    <tr><td><code>table_calendar</code></td><td>Vistas de semana y mes del calendario</td></tr>
+    <tr><td><code>flutter_secure_storage</code></td><td>Guardar el token de sesión de forma cifrada</td></tr>
+    <tr><td><code>shared_preferences</code></td><td>Recordar el idioma y la configuración de los recordatorios</td></tr>
+    <tr><td><code>flutter_localizations</code>, <code>intl</code></td><td>Textos en español e inglés (ARB + gen-l10n), fechas y horas según el idioma</td></tr>
+    <tr><td><code>google_fonts</code></td><td>Barlow y Barlow Condensed, incluidas como recursos para que funcionen sin conexión</td></tr>
+    <tr><td><code>flutter_local_notifications</code>, <code>timezone</code>, <code>flutter_timezone</code></td><td>Recordatorios locales a la hora correcta de la zona del teléfono</td></tr>
+    <tr><td><code>image_picker</code></td><td>Foto del alumno con la cámara o la galería</td></tr>
+    <tr><td><code>share_plus</code></td><td>Hoja de compartir del sistema para enviar el resumen al alumno</td></tr>
+    <tr><td><code>flutter_test</code>, <code>integration_test</code>, <code>flutter_lints</code></td><td>Pruebas y reglas de estilo del código</td></tr>
+  </table>
+
+  <h2>Backend: Supabase</h2>
+  <p>Un único servidor externo con autenticación, base de datos PostgreSQL con API REST automática y almacenamiento de archivos. Todas las llamadas llevan la clave pública y el token del entrenador; si el token ha caducado (401), el cliente lo renueva una vez y repite la petición.</p>
+  <table>
+    <tr><th>Tabla / objeto</th><th>Contenido</th></tr>
+    <tr><td><code>coaches</code></td><td>Perfil del entrenador (se crea con un <i>trigger</i> al registrarse)</td></tr>
+    <tr><td><code>students</code></td><td>Datos del alumno, estado activo / archivado y ruta de su foto</td></tr>
+    <tr><td><code>sessions</code></td><td>Clases con horario, pista, objetivo y estado; restricción <code>exclude using gist</code> contra solapamientos</td></tr>
+    <tr><td><code>session_reports</code></td><td>Registro de cada sesión: áreas, ejercicios, valoraciones (JSON), esfuerzo, notas, tareas</td></tr>
+    <tr><td><code>student_overview</code></td><td>Vista con la última y la próxima sesión de cada alumno (<code>security_invoker</code>)</td></tr>
+    <tr><td><code>complete_session()</code></td><td>Función que guarda el registro y completa la sesión en una transacción</td></tr>
+    <tr><td>Bucket <code style="white-space:nowrap">student-photos</code></td><td>Fotos privadas, en una carpeta por entrenador protegida con RLS</td></tr>
+  </table>
+
+  <h2>Endpoints</h2>
+  <table style="font-size:8.8pt">
+    <tr><th>ID</th><th>Método</th><th>Ruta</th><th>Función</th></tr>
+    <tr><td>E01–E04</td><td>POST</td><td><code>/auth/v1/signup</code>, <code>/token?grant_type=password | refresh_token</code>, <code>/logout</code></td><td>Registro, inicio, renovación y cierre de sesión</td></tr>
+    <tr><td>E05–E06</td><td>GET / PATCH</td><td><code>/rest/v1/coaches?id=eq.{uid}</code></td><td>Leer y editar el perfil</td></tr>
+    <tr><td>E07</td><td>GET</td><td><code>/rest/v1/student_overview?status=eq.{estado}</code></td><td>Alumnos con última y próxima sesión</td></tr>
+    <tr><td>E08–E10</td><td>GET / POST / PATCH</td><td><code>/rest/v1/students</code></td><td>Ficha, alta, edición, archivo y foto</td></tr>
+    <tr><td>E11–E14</td><td>GET</td><td><code>/rest/v1/sessions?…</code></td><td>Periodo del calendario, detalle, historial («La última vez» con <code>limit=1</code>) y próxima sesión</td></tr>
+    <tr><td>E15</td><td>GET</td><td><code>/rest/v1/sessions?status=eq.scheduled&amp;start_at=lt.{fin}&amp;end_at=gt.{inicio}</code></td><td>Sesiones del día para la agenda y los solapamientos</td></tr>
+    <tr><td>E16–E17</td><td>POST / PATCH</td><td><code>/rest/v1/sessions</code></td><td>Crear, editar o cambiar el estado</td></tr>
+    <tr><td>E18–E19</td><td>POST / PATCH</td><td><code>/rest/v1/rpc/complete_session</code>, <code>/session_reports</code></td><td>Guardar y editar el registro</td></tr>
+    <tr><td>E20<span class="new">nuevo</span></td><td>POST</td><td><code>/storage/v1/object/student-photos/{coach}/{alumno}-{marca}.jpg</code></td><td>Subir la foto de un alumno</td></tr>
+    <tr><td>E21<span class="new">nuevo</span></td><td>GET</td><td><code>/storage/v1/object/authenticated/student-photos/{ruta}</code></td><td>Descargar la foto con la sesión del entrenador</td></tr>
+    <tr><td>E22<span class="new">nuevo</span></td><td>DELETE</td><td><code>/storage/v1/object/student-photos/{ruta}</code></td><td>Borrar la foto anterior al cambiarla o quitarla</td></tr>
+  </table>
+</section>
+
+<!-- ============ 6 ============ -->
+<section>
+  <h1><span class="num">6</span> Decisiones técnicas</h1>
+  <table>
+    <tr><th style="width:30%">Decisión</th><th>Motivo</th></tr>
+    <tr><td><b>Supabase con llamadas REST propias</b> (paquete <code>http</code>, sin el SDK de Supabase)</td><td>Quería entender y controlar cada petición: cabeceras, códigos de error y JSON. Así cada servicio corresponde a un endpoint del análisis y el cliente puede renovar el token y repetir la petición.</td></tr>
+    <tr><td><b>Seguridad en el servidor (RLS)</b></td><td>Cada fila y cada foto solo es accesible si pertenece al entrenador conectado. Aunque alguien tenga la clave pública, no puede leer datos de otro entrenador.</td></tr>
+    <tr><td><b>Reglas importantes también en la base de datos</b></td><td>Los solapamientos se impiden con una restricción <code>exclude using gist</code> y el registro se guarda con una función transaccional. La app avisa antes, pero los datos nunca quedan inconsistentes.</td></tr>
+    <tr><td><b>Arquitectura por capas con <code>provider</code></b></td><td>Modelos, servicios, providers y pantallas separados: las pantallas no hacen llamadas HTTP y la lógica se puede probar sin interfaz. <code>provider</code> es sencillo y suficiente para este tamaño de app.</td></tr>
+    <tr><td><b>Funciones puras para la lógica</b></td><td>Horas libres, recordatorios y texto del resumen son funciones sin estado, fáciles de probar con tests unitarios.</td></tr>
+    <tr><td><b>Datos como códigos</b> (<code>forehand</code>, <code>completed</code>…)</td><td>Los datos no dependen del idioma: se traducen al mostrarlos. También prepara la app para otros deportes.</td></tr>
+    <tr><td><b>Fechas en UTC en el servidor</b></td><td>Se guardan en UTC y se muestran en la hora local del teléfono, para evitar errores con el cambio de hora.</td></tr>
+    <tr><td><b>Fotos en un bucket privado</b></td><td>Son datos personales de alumnos: no hay URL pública. La app las descarga con el token, las reduce a 800 px antes de subirlas y guarda en memoria las ya descargadas. El nombre lleva una marca de tiempo para no ver nunca una versión antigua.</td></tr>
+    <tr><td><b>Recordatorios locales</b> en lugar de notificaciones push</td><td>No necesitan servidor ni cuentas de Firebase o Apple, funcionan sin conexión y se reprograman al cambiar el calendario.</td></tr>
+    <tr><td><b>Compartir con la hoja del sistema</b></td><td>El alumno no necesita la app: recibe el resumen por el canal que ya usa con su entrenador.</td></tr>
+    <tr><td><b>Servidor local de pruebas</b> (<code>tool/mock_supabase.dart</code>)</td><td>Imita las respuestas de Supabase (incluido Storage) para desarrollar y ejecutar las pruebas de integración sin conexión.</td></tr>
+    <tr><td><b>Script de datos de ejemplo</b> (<code>tool/seed_supabase.dart</code>)</td><td>Crea el usuario de prueba y sus datos usando la misma API y las mismas reglas que la app.</td></tr>
+  </table>
+  <h2>Calidad</h2>
+  <ul>
+    <li><code>flutter analyze</code> sin avisos, con <code>flutter_lints</code>.</li>
+    <li>39 pruebas automáticas: modelos, servicios (con un cliente HTTP falso), horas libres, recordatorios, texto del resumen y widgets.</li>
+    <li>Prueba de integración que recorre la app completa en español e inglés contra el servidor local.</li>
+    <li>Ningún texto escrito directamente en los widgets: todo sale de los archivos ARB.</li>
+  </ul>
+</section>
+
+<!-- ============ 7 ============ -->
+<section>
+  <h1><span class="num">7</span> Evolución futura</h1>
+  <p>Trazo empieza con el tenis para validar la idea con un alcance realizable. Las pantallas y el ciclo planificar → preparar → entrenar → registrar sirven para cualquier deporte en el que un entrenador trabaja de forma individual; lo que cambia es el contenido.</p>
+  <div class="cards four">
+    <div class="card dark"><b>Fase 1 · Hoy</b>Tenis: calendario, alumnos, registro, historial, fotos, recordatorios y resúmenes.</div>
+    <div class="card"><b>Fase 2</b>Deportes de raqueta: pádel, pickleball, bádminton y squash.</div>
+    <div class="card"><b>Fase 3</b>Otros deportes individuales: golf, natación, atletismo.</div>
+    <div class="card"><b>Fase 4</b>Preparación física: ejercicios, series y cargas.</div>
+  </div>
+  <p>Para ello se añadirían las tablas <code>sports</code> y <code>sport_areas</code> y el campo <code>sport_id</code> en <code>students</code>. Las tablas actuales ya guardan áreas y valoraciones como listas y JSON, válidas para cualquier deporte.</p>
+  <h2>Otras mejoras posibles</h2>
+  <div class="cards">
+    <div class="card"><b>Gráficos de evolución</b>Valoraciones de cada área a lo largo del tiempo en la ficha del alumno.</div>
+    <div class="card"><b>Uso sin conexión</b>Guardar en el teléfono los datos de la semana y sincronizar al recuperar la red.</div>
+    <div class="card"><b>Clases en grupo y sesiones recurrentes</b>Varios alumnos por sesión y clases que se repiten cada semana.</div>
+    <div class="card"><b>Informes en PDF</b>Resumen mensual del progreso de cada alumno.</div>
+    <div class="card"><b>Vídeo en el registro</b>Adjuntar un clip corto del golpe trabajado, usando el mismo Storage que las fotos.</div>
+    <div class="card"><b>Más idiomas</b>Catalán como siguiente idioma: solo hace falta un nuevo archivo ARB.</div>
+  </div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section class="tight">
+  <h1><span class="num">8</span> Reflexión sobre el aprendizaje</h1>
+
+  <h2>Impresión personal sobre el resultado</h2>
+  <p>Valoro muy positivamente el resultado: Trazo funciona de principio a fin con un servidor real, se ve como una app profesional y cumple lo que planteé en el análisis, con algunas funciones más. Lo que más me gusta es «La última vez», porque resume en una tarjeta el problema que quería resolver.</p>
+
+  <h2>Dificultades</h2>
+  <ul>
+    <li><b>Seguridad en Supabase (RLS):</b> entender que las reglas se escriben en la base de datos y probar que un entrenador no puede ver los datos de otro.</li>
+    <li><b>Sesión que caduca:</b> renovar el token de forma transparente y repetir la petición sin que el usuario lo note.</li>
+    <li><b>Fechas y zonas horarias:</b> guardar en UTC, mostrar en hora local y calcular bien las horas libres y los recordatorios.</li>
+    <li><b>Solapamientos:</b> comprobarlos en la app para avisar a tiempo y en el servidor para que nunca se guarden.</li>
+    <li><b>Detalles de interfaz:</b> el teclado tapaba botones en las hojas inferiores, textos largos en inglés, el estado al volver de un formulario…</li>
+    <li><b>Herramientas:</b> configurar Xcode, el simulador, el emulador de Android y la firma de la app ha llevado más tiempo del que esperaba.</li>
+  </ul>
+
+  <h2>Cambios desde el documento de análisis</h2>
+  <table>
+    <tr><th style="width:32%">Cambio</th><th>Motivo</th></tr>
+    <tr><td>Agenda del día y horas libres en A04</td><td>En lugar de solo avisar del solapamiento al guardar, el entrenador ve su día y elige un hueco libre con un toque.</td></tr>
+    <tr><td>Selectores de fecha y hora tipo rueda</td><td>Más rápidos de usar con una mano que el calendario y el reloj de Material.</td></tr>
+    <tr><td>Recordatorios (F10)</td><td>Estaban en «mejoras posibles»; se hicieron con notificaciones locales, sin servidor de push.</td></tr>
+    <tr><td>Foto del alumno (F11)</td><td>Los archivos adjuntos estaban fuera del alcance; añadí solo la foto, que ayuda a reconocer a cada alumno. Supuso usar Storage (E20–E22).</td></tr>
+    <tr><td>Resumen para el alumno (F12)</td><td>El registro ya contenía la información útil para el alumno; compartirla era un paso pequeño con mucho valor.</td></tr>
+    <tr><td>Servidor local y script de datos</td><td>No estaban previstos; los creé para desarrollar sin conexión, hacer pruebas y preparar la demostración.</td></tr>
+  </table>
+
+  <h2>Reflexión general: qué me ha aportado</h2>
+  <p>El proyecto me ha obligado a unir todo lo aprendido en una app completa: diseño, navegación, estado, red, seguridad, idiomas y pruebas. Pasar de un documento de análisis a una app real me ha enseñado a priorizar, a dividir el trabajo en partes pequeñas y a probar cada cambio en el dispositivo antes de darlo por terminado. También he aprendido a usar Git para guardar el historial del proyecto.</p>
+
+  <h2>Aportaciones del curso a mi futuro profesional</h2>
+  <p>El curso me ha dado una base sólida en Dart y Flutter para desarrollar apps para Android e iOS con un único código. Trazo queda como proyecto de portfolio que puedo enseñar y seguir ampliando, y me ha dado confianza para trabajar con un backend real y con las herramientas que se usan en un equipo de desarrollo.</p>
+</section>
+
+</body>
+</html>
