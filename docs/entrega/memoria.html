@@ -170,15 +170,15 @@
   <table>
     <tr><th>Carpeta</th><th>Contenido</th></tr>
     <tr><td><code>lib/models/</code></td><td>Coach, Student, Session, SessionReport y códigos neutros (niveles, áreas, estados)</td></tr>
-    <tr><td><code>lib/services/</code></td><td>Cliente HTTP con renovación del token, autenticación, alumnos, sesiones, fotos y recordatorios</td></tr>
+    <tr><td><code>lib/services/</code></td><td>Cliente HTTP con renovación del token, autenticación, alumnos, sesiones, fotos, vídeos y recordatorios</td></tr>
     <tr><td><code>lib/providers/</code></td><td>Estado compartido con <code>ChangeNotifier</code></td></tr>
     <tr><td><code>lib/screens/</code></td><td>Una carpeta por grupo de pantallas (auth, calendar, sessions, students, profile)</td></tr>
     <tr><td><code>lib/widgets/</code></td><td>Componentes reutilizables: «La última vez», agenda del día, avatar con foto, resumen, botones…</td></tr>
     <tr><td><code>lib/theme/</code>, <code>lib/l10n/</code>, <code>lib/utils/</code></td><td>Colores y tema; textos ES/EN; formatos de fecha, validaciones, selectores y diálogos</td></tr>
-    <tr><td><code>supabase/schema.sql</code></td><td>Tablas, RLS, restricción de solapamientos, vista <code>student_overview</code>, función <code>complete_session</code> y bucket de fotos</td></tr>
-    <tr><td><code>test/</code>, <code>integration_test/</code></td><td>40 pruebas unitarias y de widgets, y un recorrido completo de la app en ES y EN</td></tr>
+    <tr><td><code>supabase/schema.sql</code></td><td>Tablas, RLS, restricción de solapamientos, vista <code>student_overview</code>, función <code>complete_session</code> y buckets de archivos</td></tr>
+    <tr><td><code>test/</code>, <code>integration_test/</code></td><td>45 pruebas unitarias y de widgets, y un recorrido completo de la app en ES y EN</td></tr>
   </table>
-  <p class="muted">Tamaño: 48 archivos de Dart (unas 6.400 líneas sin contar el código generado) y 212 textos traducidos por idioma.</p>
+  <p class="muted">Tamaño: 51 archivos de Dart (unas 7.000 líneas sin contar el código generado) y 227 textos traducidos por idioma.</p>
 </section>
 
 <!-- ============ 3 ============ -->
@@ -198,6 +198,7 @@
     <tr><td><b>F10</b><span class="new">nueva</span></td><td>Recordatorios</td><td>Aviso local 15, 30 o 60 minutos antes de cada sesión, con la tarea de «La última vez».</td><td>A10</td></tr>
     <tr><td><b>F11</b><span class="new">nueva</span></td><td>Foto del alumno</td><td>Con la cámara o la galería; se guarda en un bucket privado de Supabase Storage.</td><td>A08, A09</td></tr>
     <tr><td><b>F12</b><span class="new">nueva</span></td><td>Resumen para el alumno</td><td>Convierte el registro de una sesión en un mensaje editable y lo comparte (WhatsApp, correo…).</td><td>A05</td></tr>
+    <tr><td><b>F13</b><span class="new">nueva</span></td><td>Fotos y vídeos del entrenamiento</td><td>Hasta 4 fotos y 1 vídeo de 30 s por registro, con límite de tamaño.</td><td>A05, A06</td></tr>
   </table>
 
   <h2>Reglas que cumple la app</h2>
@@ -261,10 +262,11 @@
   </div>
 
   <div class="screen">
-    <img src="../screenshots/final/A06_registro.png">
+    <img src="../screenshots/final/A06_registro_media.png">
     <div><h3><span class="code">A06</span>Registrar entrenamiento</h3>
       <p>Pensado para rellenarse en menos de un minuto al salir de la pista: chips para las áreas trabajadas, una fila de valoración de 1 a 5 por cada área elegida, esfuerzo general, ejercicios, notas y tareas para la próxima sesión.</p>
       <p>Al guardar, la función <code>complete_session</code> crea el registro y completa la sesión en una sola transacción.</p>
+      <p><b>Fotos y vídeos</b> <span class="new">nueva</span>: hasta 4 fotos y 1 vídeo por registro. Las fotos se reducen a 1600 px y el vídeo se graba con un máximo de 30 s; un archivo de más de 20 MB se rechaza con un aviso antes de subirlo. En el detalle de la sesión se ven como miniaturas y se abren a pantalla completa.</p>
     </div>
   </div>
 
@@ -313,7 +315,8 @@
     <tr><td><code>flutter_localizations</code>, <code>intl</code></td><td>Textos en español e inglés (ARB + gen-l10n), fechas y horas según el idioma</td></tr>
     <tr><td><code>google_fonts</code></td><td>Barlow y Barlow Condensed, incluidas como recursos para que funcionen sin conexión</td></tr>
     <tr><td><code>flutter_local_notifications</code>, <code>timezone</code>, <code>flutter_timezone</code></td><td>Recordatorios locales a la hora correcta de la zona del teléfono</td></tr>
-    <tr><td><code>image_picker</code></td><td>Foto del alumno con la cámara o la galería</td></tr>
+    <tr><td><code>image_picker</code></td><td>Fotos y vídeos con la cámara o la galería</td></tr>
+    <tr><td><code>video_player</code></td><td>Reproducir los vídeos del registro</td></tr>
     <tr><td><code>share_plus</code></td><td>Hoja de compartir del sistema para enviar el resumen al alumno</td></tr>
     <tr><td><code>flutter_test</code>, <code>integration_test</code>, <code>flutter_lints</code></td><td>Pruebas y reglas de estilo del código</td></tr>
   </table>
@@ -325,10 +328,11 @@
     <tr><td><code>coaches</code></td><td>Perfil del entrenador (se crea con un <i>trigger</i> al registrarse)</td></tr>
     <tr><td><code>students</code></td><td>Datos del alumno, estado activo / archivado y ruta de su foto</td></tr>
     <tr><td><code>sessions</code></td><td>Clases con horario, pista, objetivo y estado; restricción <code>exclude using gist</code> contra solapamientos</td></tr>
-    <tr><td><code>session_reports</code></td><td>Registro de cada sesión: áreas, ejercicios, valoraciones (JSON), esfuerzo, notas, tareas</td></tr>
+    <tr><td><code>session_reports</code></td><td>Registro de cada sesión: áreas, ejercicios, valoraciones (JSON), esfuerzo, notas, tareas y lista de fotos y vídeos (máximo 5)</td></tr>
     <tr><td><code>student_overview</code></td><td>Vista con la última y la próxima sesión de cada alumno (<code>security_invoker</code>)</td></tr>
     <tr><td><code>complete_session()</code></td><td>Función que guarda el registro y completa la sesión en una transacción</td></tr>
     <tr><td>Bucket <code style="white-space:nowrap">student-photos</code></td><td>Fotos privadas, en una carpeta por entrenador protegida con RLS</td></tr>
+    <tr><td>Bucket <code style="white-space:nowrap">session-media</code></td><td>Fotos y vídeos de los registros, privados, con límite de 20 MB por archivo y solo JPEG, PNG, MP4 y MOV</td></tr>
   </table>
 
   <h2>Endpoints</h2>
@@ -345,6 +349,9 @@
     <tr><td>E20<span class="new">nuevo</span></td><td>POST</td><td><code>/storage/v1/object/student-photos/{coach}/{alumno}-{marca}.jpg</code></td><td>Subir la foto de un alumno</td></tr>
     <tr><td>E21<span class="new">nuevo</span></td><td>GET</td><td><code>/storage/v1/object/authenticated/student-photos/{ruta}</code></td><td>Descargar la foto con la sesión del entrenador</td></tr>
     <tr><td>E22<span class="new">nuevo</span></td><td>DELETE</td><td><code>/storage/v1/object/student-photos/{ruta}</code></td><td>Borrar la foto anterior al cambiarla o quitarla</td></tr>
+    <tr><td>E23<span class="new">nuevo</span></td><td>POST / DELETE</td><td><code>/storage/v1/object/session-media/{coach}/{sesión}/{marca}.jpg|mp4</code></td><td>Subir o borrar una foto o un vídeo del registro</td></tr>
+    <tr><td>E24<span class="new">nuevo</span></td><td>GET</td><td><code>/storage/v1/object/authenticated/session-media/{ruta}</code></td><td>Descargar una foto del registro</td></tr>
+    <tr><td>E25<span class="new">nuevo</span></td><td>POST</td><td><code>/storage/v1/object/sign/session-media/{ruta}</code></td><td>Dirección firmada de 1 hora para reproducir un vídeo</td></tr>
   </table>
 </section>
 
@@ -360,7 +367,7 @@
     <tr><td><b>Funciones puras para la lógica</b></td><td>Horas libres, recordatorios y texto del resumen son funciones sin estado, fáciles de probar con tests unitarios.</td></tr>
     <tr><td><b>Datos como códigos</b> (<code>forehand</code>, <code>completed</code>…)</td><td>Los datos no dependen del idioma: se traducen al mostrarlos. También prepara la app para otros deportes.</td></tr>
     <tr><td><b>Fechas en UTC en el servidor</b></td><td>Se guardan en UTC y se muestran en la hora local del teléfono, para evitar errores con el cambio de hora.</td></tr>
-    <tr><td><b>Fotos en un bucket privado</b></td><td>Son datos personales de alumnos: no hay URL pública. La app las descarga con el token, las reduce a 800 px antes de subirlas y guarda en memoria las ya descargadas. El nombre lleva una marca de tiempo para no ver nunca una versión antigua.</td></tr>
+    <tr><td><b>Fotos y vídeos en buckets privados, con límites</b></td><td>Son datos personales: no hay URL pública. Las fotos se descargan con el token y se guardan en memoria; los vídeos se reproducen con una dirección firmada de 1 hora. Para controlar el espacio, la app reduce las fotos, corta el vídeo a 30 s y rechaza archivos de más de 20 MB; el bucket y la base de datos aplican también los límites.</td></tr>
     <tr><td><b>Recordatorios locales</b> en lugar de notificaciones push</td><td>No necesitan servidor ni cuentas de Firebase o Apple, funcionan sin conexión y se reprograman al cambiar el calendario.</td></tr>
     <tr><td><b>Compartir con la hoja del sistema</b></td><td>El alumno no necesita la app: recibe el resumen por el canal que ya usa con su entrenador.</td></tr>
     <tr><td><b>Servidor local de pruebas</b> (<code>tool/mock_supabase.dart</code>)</td><td>Imita las respuestas de Supabase (incluido Storage) para desarrollar y ejecutar las pruebas de integración sin conexión.</td></tr>
@@ -369,7 +376,7 @@
   <h2>Calidad</h2>
   <ul>
     <li><code>flutter analyze</code> sin avisos, con <code>flutter_lints</code>.</li>
-    <li>40 pruebas automáticas: modelos, servicios (con un cliente HTTP falso), horas libres, recordatorios, texto del resumen y widgets.</li>
+    <li>45 pruebas automáticas: modelos, servicios (con un cliente HTTP falso), horas libres, recordatorios, texto del resumen, límites de archivos y widgets.</li>
     <li>Prueba de integración que recorre la app completa en español e inglés contra el servidor local.</li>
     <li>Ningún texto escrito directamente en los widgets: todo sale de los archivos ARB.</li>
   </ul>
@@ -380,7 +387,7 @@
   <h1><span class="num">7</span> Evolución futura</h1>
   <p>Trazo empieza con el tenis para validar la idea con un alcance realizable. Las pantallas y el ciclo planificar → preparar → entrenar → registrar sirven para cualquier deporte en el que un entrenador trabaja de forma individual; lo que cambia es el contenido.</p>
   <div class="cards four">
-    <div class="card dark"><b>Fase 1 · Hoy</b>Tenis: calendario, alumnos, registro, historial, fotos, recordatorios y resúmenes.</div>
+    <div class="card dark"><b>Fase 1 · Hoy</b>Tenis: calendario, alumnos, registro con fotos y vídeos, historial, recordatorios y resúmenes.</div>
     <div class="card"><b>Fase 2</b>Deportes de raqueta: pádel, pickleball, bádminton y squash.</div>
     <div class="card"><b>Fase 3</b>Otros deportes individuales: golf, natación, atletismo.</div>
     <div class="card"><b>Fase 4</b>Preparación física: ejercicios, series y cargas.</div>
@@ -392,7 +399,7 @@
     <div class="card"><b>Uso sin conexión</b>Guardar en el teléfono los datos de la semana y sincronizar al recuperar la red.</div>
     <div class="card"><b>Clases en grupo y sesiones recurrentes</b>Varios alumnos por sesión y clases que se repiten cada semana.</div>
     <div class="card"><b>Informes en PDF</b>Resumen mensual del progreso de cada alumno.</div>
-    <div class="card"><b>Vídeo en el registro</b>Adjuntar un clip corto del golpe trabajado, usando el mismo Storage que las fotos.</div>
+    <div class="card"><b>Vídeo comentado</b>Dibujar sobre el vídeo del golpe y compararlo con uno anterior del mismo alumno.</div>
     <div class="card"><b>Más idiomas</b>Añadir un idioma nuevo solo requiere otro archivo ARB con las traducciones.</div>
   </div>
 </section>
@@ -420,7 +427,7 @@
     <tr><td>Agenda del día y horas libres en A04</td><td>En lugar de solo avisar del solapamiento al guardar, el entrenador ve su día y elige un hueco libre con un toque.</td></tr>
     <tr><td>Selectores de fecha y hora tipo rueda</td><td>Más rápidos de usar con una mano que el calendario y el reloj de Material.</td></tr>
     <tr><td>Recordatorios (F10)</td><td>Estaban en «mejoras posibles»; se hicieron con notificaciones locales, sin servidor de push.</td></tr>
-    <tr><td>Foto del alumno (F11)</td><td>Los archivos adjuntos estaban fuera del alcance; añadí solo la foto, que ayuda a reconocer a cada alumno. Supuso usar Storage (E20–E22).</td></tr>
+    <tr><td>Foto del alumno, fotos y vídeos del registro (F11, F13)</td><td>Los archivos adjuntos estaban fuera del alcance. Añadí la foto del alumno y después fotos y vídeos del registro, con límites de tamaño, usando Storage (E20–E25).</td></tr>
     <tr><td>Resumen para el alumno (F12)</td><td>El registro ya contenía la información útil para el alumno; compartirla era un paso pequeño con mucho valor.</td></tr>
     <tr><td>Servidor local y script de datos</td><td>No estaban previstos; los creé para desarrollar sin conexión, hacer pruebas y preparar la demostración.</td></tr>
   </table>

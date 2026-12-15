@@ -37,9 +37,11 @@
 		<true/>
 	</dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Trazo usa la cámara para hacer la foto de tus alumnos.</string>
+	<string>Trazo usa la cámara para hacer fotos y vídeos de tus alumnos.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Trazo accede a tus fotos para elegir la foto de un alumno.</string>
+	<string>Trazo accede a tus fotos para elegir fotos y vídeos de tus alumnos.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Trazo usa el micrófono para grabar el sonido de los vídeos de entrenamiento.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

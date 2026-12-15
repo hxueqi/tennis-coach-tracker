@@ -1369,6 +1369,96 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'Listo'**
   String get shareDoneEditing;
+
+  /// No description provided for @mediaSection.
+  ///
+  /// In es, this message translates to:
+  /// **'Fotos y vídeos'**
+  String get mediaSection;
+
+  /// No description provided for @mediaLimitsHint.
+  ///
+  /// In es, this message translates to:
+  /// **'Hasta {photos} fotos y {videos} vídeo de {seconds} s ({mb} MB como máximo).'**
+  String mediaLimitsHint(int photos, int videos, int seconds, int mb);
+
+  /// No description provided for @mediaAdd.
+  ///
+  /// In es, this message translates to:
+  /// **'Añadir'**
+  String get mediaAdd;
+
+  /// No description provided for @mediaTakePhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Hacer una foto'**
+  String get mediaTakePhoto;
+
+  /// No description provided for @mediaChoosePhoto.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir una foto de la galería'**
+  String get mediaChoosePhoto;
+
+  /// No description provided for @mediaRecordVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Grabar un vídeo ({seconds} s)'**
+  String mediaRecordVideo(int seconds);
+
+  /// No description provided for @mediaChooseVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Elegir un vídeo de la galería'**
+  String get mediaChooseVideo;
+
+  /// No description provided for @mediaTooManyPhotos.
+  ///
+  /// In es, this message translates to:
+  /// **'Ya hay {max} fotos en este registro.'**
+  String mediaTooManyPhotos(int max);
+
+  /// No description provided for @mediaTooManyVideos.
+  ///
+  /// In es, this message translates to:
+  /// **'Solo se puede añadir {max} vídeo por registro.'**
+  String mediaTooManyVideos(int max);
+
+  /// No description provided for @mediaTooBig.
+  ///
+  /// In es, this message translates to:
+  /// **'El archivo pesa {size} MB y el máximo es {max} MB.'**
+  String mediaTooBig(String size, int max);
+
+  /// No description provided for @mediaPickFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo abrir el archivo.'**
+  String get mediaPickFailed;
+
+  /// No description provided for @mediaUploadFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudieron subir las fotos o los vídeos. Inténtalo de nuevo.'**
+  String get mediaUploadFailed;
+
+  /// No description provided for @mediaRemove.
+  ///
+  /// In es, this message translates to:
+  /// **'Quitar'**
+  String get mediaRemove;
+
+  /// No description provided for @mediaLoadFailed.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar.'**
+  String get mediaLoadFailed;
+
+  /// No description provided for @mediaVideo.
+  ///
+  /// In es, this message translates to:
+  /// **'Vídeo'**
+  String get mediaVideo;
 }
 
 class _AppLocalizationsDelegate

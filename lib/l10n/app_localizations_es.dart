@@ -705,4 +705,60 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareDoneEditing => 'Listo';
+
+  @override
+  String get mediaSection => 'Fotos y vídeos';
+
+  @override
+  String mediaLimitsHint(int photos, int videos, int seconds, int mb) {
+    return 'Hasta $photos fotos y $videos vídeo de $seconds s ($mb MB como máximo).';
+  }
+
+  @override
+  String get mediaAdd => 'Añadir';
+
+  @override
+  String get mediaTakePhoto => 'Hacer una foto';
+
+  @override
+  String get mediaChoosePhoto => 'Elegir una foto de la galería';
+
+  @override
+  String mediaRecordVideo(int seconds) {
+    return 'Grabar un vídeo ($seconds s)';
+  }
+
+  @override
+  String get mediaChooseVideo => 'Elegir un vídeo de la galería';
+
+  @override
+  String mediaTooManyPhotos(int max) {
+    return 'Ya hay $max fotos en este registro.';
+  }
+
+  @override
+  String mediaTooManyVideos(int max) {
+    return 'Solo se puede añadir $max vídeo por registro.';
+  }
+
+  @override
+  String mediaTooBig(String size, int max) {
+    return 'El archivo pesa $size MB y el máximo es $max MB.';
+  }
+
+  @override
+  String get mediaPickFailed => 'No se pudo abrir el archivo.';
+
+  @override
+  String get mediaUploadFailed =>
+      'No se pudieron subir las fotos o los vídeos. Inténtalo de nuevo.';
+
+  @override
+  String get mediaRemove => 'Quitar';
+
+  @override
+  String get mediaLoadFailed => 'No se pudo cargar.';
+
+  @override
+  String get mediaVideo => 'Vídeo';
 }

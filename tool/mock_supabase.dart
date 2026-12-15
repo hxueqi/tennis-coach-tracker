@@ -35,6 +35,7 @@ class _Db {
   final sessions = <Map<String, dynamic>>[];
   final reports = <Map<String, dynamic>>[];
   final files = <String, (List<int>, String)>{}; // bucket/ruta → (bytes, tipo)
+  final signed = <String, String>{}; // token de dirección firmada → bucket/ruta
   Duration ttl = const Duration(hours: 1);
 
   List<Map<String, dynamic>> table(String name) => switch (name) {
@@ -167,14 +168,30 @@ String _uid(_Db db, HttpRequest req) {
 
 // ------------------------------------------------------------------ Storage
 
-/// Imita Supabase Storage para las fotos: subir, descargar con sesión y borrar.
+/// Tamaño máximo por archivo de cada bucket, igual que en `supabase/schema.sql`.
+const _bucketLimits = {'student-photos': 2 * 1024 * 1024, 'session-media': 20 * 1024 * 1024};
+
+/// Imita Supabase Storage para las fotos y los vídeos: subir, descargar con sesión, firmar y borrar.
 /// Como la política RLS real, solo deja usar la carpeta que empieza por el id del usuario.
 int _storage(_Db db, HttpRequest req, List<int> bytes) {
+  final segs = req.uri.pathSegments; // storage, v1, object, [authenticated | sign,] bucket, ...ruta
+  if (segs.length < 5 || segs[1] != 'v1' || segs[2] != 'object') throw _HttpError(404, {'message': 'Not found'});
+  final res = req.response;
+
+  // GET de una dirección firmada: no lleva cabeceras, el token de la URL basta.
+  if (segs[3] == 'sign' && req.method == 'GET') {
+    final key = segs.sublist(4).join('/');
+    final file = db.files[key];
+    if (file == null || db.signed[req.uri.queryParameters['token']] != key) {
+      throw _HttpError(400, {'statusCode': '400', 'error': 'InvalidSignature', 'message': 'Invalid signature'});
+    }
+    return _sendFile(req, file);
+  }
+
   if (req.headers.value('apikey') == null) throw _HttpError(401, {'message': 'No API key found in request'});
   final uid = _uid(db, req);
-  final segs = req.uri.pathSegments; // storage, v1, object, [authenticated,] bucket, ...ruta
-  if (segs.length < 5 || segs[1] != 'v1' || segs[2] != 'object') throw _HttpError(404, {'message': 'Not found'});
-  final rest = segs.sublist(segs[3] == 'authenticated' ? 4 : 3);
+  final signing = segs[3] == 'sign';
+  final rest = segs.sublist(segs[3] == 'authenticated' || signing ? 4 : 3);
   final bucket = rest.first;
   final path = rest.sublist(1).join('/');
   if (rest.length < 3 || rest[1] != uid) {
@@ -185,9 +202,22 @@ int _storage(_Db db, HttpRequest req, List<int> bytes) {
     });
   }
   final key = '$bucket/$path';
-  final res = req.response;
+  if (signing) {
+    if (!db.files.containsKey(key)) {
+      throw _HttpError(400, {'statusCode': '404', 'error': 'not_found', 'message': 'Object not found'});
+    }
+    final token = _id();
+    db.signed[token] = key;
+    res.headers.contentType = ContentType.json;
+    res.write(jsonEncode({'signedURL': '/object/sign/$key?token=$token'}));
+    return 200;
+  }
   switch (req.method) {
     case 'POST' || 'PUT':
+      final limit = _bucketLimits[bucket];
+      if (limit != null && bytes.length > limit) {
+        throw _HttpError(413, {'statusCode': '413', 'error': 'Payload too large', 'message': 'The object exceeded the maximum allowed size'});
+      }
       db.files[key] = (bytes, req.headers.contentType?.mimeType ?? 'application/octet-stream');
       res.headers.contentType = ContentType.json;
       res.write(jsonEncode({'Key': key}));
@@ -197,9 +227,7 @@ int _storage(_Db db, HttpRequest req, List<int> bytes) {
       if (file == null) {
         throw _HttpError(400, {'statusCode': '404', 'error': 'not_found', 'message': 'Object not found'});
       }
-      res.headers.contentType = ContentType.parse(file.$2);
-      res.add(file.$1);
-      return 200;
+      return _sendFile(req, file);
     case 'DELETE':
       db.files.remove(key);
       res.headers.contentType = ContentType.json;
@@ -207,6 +235,37 @@ int _storage(_Db db, HttpRequest req, List<int> bytes) {
       return 200;
   }
   throw _HttpError(405, {'message': 'Method not allowed'});
+}
+
+/// Envía un archivo respetando la cabecera Range, como Storage.
+/// El reproductor de vídeo de iOS no reproduce nada sin respuestas 206.
+int _sendFile(HttpRequest req, (List<int>, String) file) {
+  final res = req.response;
+  final data = file.$1;
+  res.headers
+    ..contentType = ContentType.parse(file.$2)
+    ..set('Accept-Ranges', 'bytes');
+  final range = RegExp(r'^bytes=(\d*)-(\d*)$').firstMatch(req.headers.value('range') ?? '');
+  if (range == null || data.isEmpty) {
+    res.add(data);
+    return 200;
+  }
+  var start = int.tryParse(range[1]!);
+  var end = int.tryParse(range[2]!);
+  if (start == null) {
+    start = data.length - (end ?? data.length);
+    end = data.length - 1;
+  }
+  end = (end == null || end >= data.length) ? data.length - 1 : end;
+  if (start < 0 || start > end) {
+    res.statusCode = 416;
+    res.headers.set('Content-Range', 'bytes */${data.length}');
+    return 416;
+  }
+  res.statusCode = 206;
+  res.headers.set('Content-Range', 'bytes $start-$end/${data.length}');
+  res.add(data.sublist(start, end + 1));
+  return 206;
 }
 
 // ------------------------------------------------------------------ Auth
@@ -401,7 +460,7 @@ const _writable = {
     'status',
   },
   'sessions': {'student_id', 'start_at', 'end_at', 'location', 'planned_goal', 'status'},
-  'session_reports': {'focus_areas', 'drills', 'ratings', 'effort', 'notes', 'next_goals'},
+  'session_reports': {'focus_areas', 'drills', 'ratings', 'effort', 'notes', 'next_goals', 'media'},
 };
 
 void _validate(_Db db, String uid, String table, Map<String, dynamic> row) {
@@ -419,6 +478,9 @@ void _validate(_Db db, String uid, String table, Map<String, dynamic> row) {
   }
   if (table == 'session_reports' && ((row['focus_areas'] as List?) ?? const []).isEmpty) {
     throw _HttpError(400, {'code': '23514', 'message': 'violates check constraint on focus_areas'});
+  }
+  if (table == 'session_reports' && ((row['media'] as List?) ?? const []).length > 5) {
+    throw _HttpError(400, {'code': '23514', 'message': 'violates check constraint session_reports_media_check'});
   }
 }
 
@@ -508,6 +570,7 @@ void _validate(_Db db, String uid, String table, Map<String, dynamic> row) {
     'effort': p['effort'],
     'notes': p['notes'],
     'next_goals': p['next_goals'],
+    'media': p['media'] ?? [],
     'created_at': _now(),
     'updated_at': _now(),
   };

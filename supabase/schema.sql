@@ -67,9 +67,17 @@ create table if not exists public.session_reports (
   effort       smallint check (effort between 1 and 5),
   notes        text,
   next_goals   text,
+  media        jsonb not null default '[]'::jsonb,
   created_at   timestamptz not null default now(),
   updated_at   timestamptz not null default now()
 );
+
+-- Fotos y vídeos del registro: [{"path", "type": "image" | "video", "size"}].
+-- Como máximo 4 fotos y 1 vídeo (5 archivos); la app también lo comprueba.
+alter table public.session_reports add column if not exists media jsonb not null default '[]'::jsonb;
+alter table public.session_reports drop constraint if exists session_reports_media_check;
+alter table public.session_reports add constraint session_reports_media_check
+  check (jsonb_typeof(media) = 'array' and jsonb_array_length(media) <= 5);
 
 create index if not exists students_coach_idx on public.students (coach_id, status);
 create index if not exists sessions_coach_start_idx on public.sessions (coach_id, start_at);
@@ -172,6 +180,9 @@ from public.students s;
 -- RPC (E18): guarda el registro y completa la sesión en una sola transacción
 -- -----------------------------------------------------------------------------
 
+-- La versión anterior no recibía media: se borra para no tener dos funciones con el mismo nombre.
+drop function if exists public.complete_session(uuid, text[], text, jsonb, int, text, text);
+
 create or replace function public.complete_session(
   session_id  uuid,
   focus_areas text[],
@@ -179,7 +190,8 @@ create or replace function public.complete_session(
   ratings     jsonb default '{}'::jsonb,
   effort      int default null,
   notes       text default null,
-  next_goals  text default null
+  next_goals  text default null,
+  media       jsonb default '[]'::jsonb
 )
 returns public.session_reports
 language plpgsql
@@ -203,19 +215,20 @@ begin
   end if;
 
   insert into public.session_reports
-    (session_id, focus_areas, drills, ratings, effort, notes, next_goals)
+    (session_id, focus_areas, drills, ratings, effort, notes, next_goals, media)
   values
     (complete_session.session_id, complete_session.focus_areas, complete_session.drills,
      coalesce(complete_session.ratings, '{}'::jsonb), complete_session.effort,
-     complete_session.notes, complete_session.next_goals)
+     complete_session.notes, complete_session.next_goals,
+     coalesce(complete_session.media, '[]'::jsonb))
   returning * into result;
 
   return result;
 end;
 $$;
 
-revoke all on function public.complete_session(uuid, text[], text, jsonb, int, text, text) from public, anon;
-grant execute on function public.complete_session(uuid, text[], text, jsonb, int, text, text) to authenticated;
+revoke all on function public.complete_session(uuid, text[], text, jsonb, int, text, text, jsonb) from public, anon;
+grant execute on function public.complete_session(uuid, text[], text, jsonb, int, text, text, jsonb) to authenticated;
 
 -- -----------------------------------------------------------------------------
 -- Fotos de alumnos (Supabase Storage)
@@ -232,3 +245,22 @@ create policy student_photos_own on storage.objects
   for all to authenticated
   using (bucket_id = 'student-photos' and (storage.foldername(name))[1] = (select auth.uid())::text)
   with check (bucket_id = 'student-photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- -----------------------------------------------------------------------------
+-- Fotos y vídeos de los registros (Supabase Storage)
+-- Bucket privado con un límite de 20 MB por archivo, para que el espacio no crezca
+-- sin control. Rutas: {coach_id}/{session_id}/{marca}.jpg | .mp4 | .mov
+-- -----------------------------------------------------------------------------
+
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('session-media', 'session-media', false, 20971520,
+        array['image/jpeg', 'image/png', 'video/mp4', 'video/quicktime'])
+on conflict (id) do update
+  set file_size_limit = excluded.file_size_limit,
+      allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists session_media_own on storage.objects;
+create policy session_media_own on storage.objects
+  for all to authenticated
+  using (bucket_id = 'session-media' and (storage.foldername(name))[1] = (select auth.uid())::text)
+  with check (bucket_id = 'session-media' and (storage.foldername(name))[1] = (select auth.uid())::text);

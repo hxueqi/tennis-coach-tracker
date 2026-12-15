@@ -23,6 +23,7 @@ Proyecto final del curso IFCD0002 (CIFO) · Xueqi Huang
 | F10 | Recordatorios locales antes de cada sesión (15, 30 o 60 minutos) | A10 |
 | F11 | Foto del alumno con la cámara o la galería, guardada en Supabase Storage (bucket privado) | A08, A09 |
 | F12 | Enviar al alumno el resumen de una sesión (WhatsApp, correo…) con texto editable | A05 |
+| F13 | Fotos y vídeos en el registro: hasta 4 fotos y 1 vídeo de 30 s, máximo 20 MB por archivo | A05, A06 |
 
 ## Pantallas
 
@@ -44,10 +45,10 @@ Proyecto final del curso IFCD0002 (CIFO) · Xueqi Huang
 - **Flutter / Dart**, Material 3 con tema propio (`lib/theme/`): paleta Verde profundo, Lima, Arcilla, Marfil y Grafito;
   tipografías Barlow y Barlow Condensed incluidas en `assets/google_fonts/` (funcionan sin conexión).
 - **Supabase** como servidor externo: Auth (`/auth/v1`), API REST de PostgREST (`/rest/v1`) y Storage (`/storage/v1`)
-  para las fotos, llamados con `http`.
+  para las fotos y los vídeos, llamados con `http`.
 - `provider` para el estado compartido, `table_calendar`, `flutter_secure_storage` para el token,
   `shared_preferences` para el idioma y los recordatorios, `intl` y `flutter_localizations` para los textos y las fechas,
-  `flutter_local_notifications` para los recordatorios, `image_picker` para las fotos y `share_plus` para compartir.
+  `flutter_local_notifications` para los recordatorios, `image_picker` para fotos y vídeos, `video_player` para reproducirlos y `share_plus` para compartir.
 
 ```
 lib/
@@ -60,14 +61,14 @@ lib/
   theme/             Colores y ThemeData
   l10n/              Textos: app_es.arb y app_en.arb
   utils/             Formatos de fecha, traducción de códigos, validaciones y diálogos
-supabase/schema.sql  Tablas, seguridad por filas, vista student_overview y función complete_session
+supabase/schema.sql  Tablas, seguridad por filas, vista student_overview, función complete_session y buckets
 tool/mock_supabase.dart  Servidor local que imita a Supabase para desarrollar sin conexión
 ```
 
 ## Puesta en marcha con Supabase
 
 1. Crea un proyecto gratuito en [supabase.com](https://supabase.com).
-2. En **SQL Editor**, pega y ejecuta `supabase/schema.sql`.
+2. En **SQL Editor**, pega y ejecuta `supabase/schema.sql`. Se puede volver a ejecutar para actualizar un proyecto que ya existe.
 3. En **Authentication → Sign In / Providers → Email**, desactiva *Confirm email* para entrar justo después de
    registrarse. Si la dejas activada, la app pide confirmar el correo antes de iniciar sesión.
 4. En **Project Settings → API** copia la *Project URL* y la clave *anon public*.

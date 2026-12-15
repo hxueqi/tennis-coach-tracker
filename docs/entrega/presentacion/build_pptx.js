@@ -20,15 +20,15 @@ const notes = [
   // 5
   `Ahora os enseño la app funcionando (vídeo de unos 3 minutos). Mientras se reproduce comento: calendario de la semana; abrir la sesión de Marta y ver «La última vez»; registrar el entrenamiento en menos de un minuto; enviar el resumen al alumno; programar una sesión viendo la agenda y las horas libres; alumnos y foto; perfil, cambio de idioma y recordatorios. Si el vídeo falla, recorro las capturas de la diapositiva siguiente. (3 min)`,
   // 6
-  `En total hay doce funcionalidades repartidas en diez pantallas. Las nueve primeras estaban en el análisis; las tres en arcilla las añadí durante el desarrollo: recordatorios, foto del alumno y el resumen para el alumno. (30 s)`,
+  `En total hay trece funcionalidades repartidas en diez pantallas. Las nueve primeras estaban en el análisis; las cuatro en arcilla las añadí durante el desarrollo: recordatorios, foto del alumno, el resumen para el alumno y las fotos y vídeos del registro. (30 s)`,
   // 7
   `Un repaso rápido a las pantallas principales: calendario, detalle de sesión, registro, lista de alumnos, ficha y perfil. Todas comparten los mismos componentes y estados de carga, error y lista vacía. (20 s)`,
   // 8
-  `Cuatro mejoras más allá del análisis. Al crear una sesión se ve la agenda del día y las horas libres. Cada alumno puede tener foto, guardada en un bucket privado de Supabase Storage. El registro se convierte en un mensaje que el entrenador revisa y envía por WhatsApp o correo. Y los recordatorios avisan antes de cada clase con lo que toca trabajar. (40 s)`,
+  `Cinco mejoras más allá del análisis. Al crear una sesión se ve la agenda del día y las horas libres. Cada alumno puede tener foto, guardada en un bucket privado de Supabase Storage. El registro se convierte en un mensaje que el entrenador revisa y envía por WhatsApp o correo. Los recordatorios avisan antes de cada clase con lo que toca trabajar. Y el registro admite hasta cuatro fotos y un vídeo de treinta segundos; para que el almacenamiento no crezca, la app reduce las fotos y rechaza archivos de más de 20 MB, y el servidor aplica el mismo límite. (50 s)`,
   // 9
   `La app se conecta a un único servidor externo, Supabase, con llamadas REST y un token JWT, sin usar su SDK: quería entender cada petición. Dentro de la app separo pantallas, providers para el estado y servicios para la API. Las reglas importantes también están en el servidor: seguridad por filas, una restricción que impide sesiones solapadas y una función que guarda el registro y completa la sesión en una transacción. (45 s)`,
   // 10
-  `Para asegurar la calidad: 40 pruebas automáticas de modelos, servicios, horas libres, recordatorios, texto del resumen y widgets; una prueba de integración que recorre la app completa en español e inglés; un servidor local que imita a Supabase; y flutter analyze sin avisos. (30 s)`,
+  `Para asegurar la calidad: 45 pruebas automáticas de modelos, servicios, horas libres, recordatorios, texto del resumen, límites de archivos y widgets; una prueba de integración que recorre la app completa en español e inglés; un servidor local que imita a Supabase; y flutter analyze sin avisos. (30 s)`,
   // 11
   `Respecto al análisis cambié o añadí seis cosas, siempre pensando en el uso real en la pista. Las diez pantallas, las reglas y los endpoints del análisis se mantienen. (30 s)`,
   // 12

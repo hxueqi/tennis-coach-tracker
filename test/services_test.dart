@@ -8,6 +8,8 @@ import 'package:trazo/models/codes.dart';
 import 'package:trazo/services/api_client.dart';
 import 'package:trazo/services/api_exception.dart';
 import 'package:trazo/services/auth_service.dart';
+import 'package:trazo/models/session_report.dart';
+import 'package:trazo/services/media_service.dart';
 import 'package:trazo/services/photo_service.dart';
 import 'package:trazo/services/session_service.dart';
 import 'package:trazo/services/student_service.dart';
@@ -199,5 +201,39 @@ void main() {
     expect(bytes, [9]);
     expect(storageCalls, 2);
     expect(requests.last.headers['Authorization'], 'Bearer A2');
+  });
+
+  test('media: sube a {coach}/{sesión}/…mp4 con su tipo, firma la URL del vídeo y la guarda en el registro', () async {
+    final (auth, api) = build((r) async {
+      if (r.url.path == '/auth/v1/token') return json(authBody('A1', 'R1'));
+      if (r.url.path.startsWith('/storage/v1/object/sign/')) {
+        return json({'signedURL': '/object/sign/session-media/u1/s9/1.mp4?token=T'});
+      }
+      if (r.url.path.startsWith('/storage/')) return json({'Key': 'ok'});
+      return json([
+        {'id': 'r1', 'session_id': 's9', 'focus_areas': ['serve']},
+      ]);
+    });
+    await auth.signIn(email: 'c@t.dev', password: 'x');
+    final media = MediaService(api, auth);
+
+    final item = await media.upload('s9', Uint8List(10), type: MediaType.video, contentType: 'video/mp4');
+    final up = requests.last;
+    expect(up.method, 'POST');
+    expect(up.url.path, matches(RegExp(r'^/storage/v1/object/session-media/u1/s9/\d+\.mp4$')));
+    expect(up.headers['Content-Type'], 'video/mp4');
+    expect(item.size, 10);
+    expect(item.isVideo, isTrue);
+
+    final url = await media.videoUrl(item.path);
+    expect(jsonDecode(requests.last.body), {'expiresIn': 3600});
+    expect(url.toString(), '$base/storage/v1/object/sign/session-media/u1/s9/1.mp4?token=T');
+
+    await SessionService(api).complete(SessionReport(sessionId: 's9', focusAreas: const ['serve'], media: [item]));
+    final rpc = jsonDecode(requests.last.body) as Map<String, dynamic>;
+    expect(requests.last.url.path, '/rest/v1/rpc/complete_session');
+    expect(rpc['media'], [
+      {'path': item.path, 'type': 'video', 'size': 10},
+    ]);
   });
 }

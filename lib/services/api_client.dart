@@ -45,6 +45,7 @@ class ApiClient {
     Uri uri, {
     Map<String, String> headers = const {},
     List<int>? bodyBytes,
+    Duration? timeout,
     bool retried = false,
   }) async {
     final token = await auth.validAccessToken();
@@ -54,7 +55,7 @@ class ApiClient {
 
     final http.Response res;
     try {
-      res = await http.Response.fromStream(await _http.send(request).timeout(timeout));
+      res = await http.Response.fromStream(await _http.send(request).timeout(timeout ?? this.timeout));
     } on SocketException {
       throw const ApiException(ApiErrorType.network);
     } on TimeoutException {
@@ -66,7 +67,7 @@ class ApiClient {
     // Token caducado o revocado: se renueva una vez y se repite la llamada.
     if (res.statusCode == 401 && !retried) {
       await auth.refresh();
-      return _request(method, uri, headers: headers, bodyBytes: bodyBytes, retried: true);
+      return _request(method, uri, headers: headers, bodyBytes: bodyBytes, timeout: timeout, retried: true);
     }
     if (res.statusCode == 401) throw const ApiException(ApiErrorType.sessionExpired);
     return res;
@@ -101,15 +102,31 @@ class ApiClient {
     throw ApiException(type, statusCode: res.statusCode, detail: res.body);
   }
 
-  /// Sube (o sustituye) un archivo en un bucket de Storage.
+  /// Sube (o sustituye) un archivo en un bucket de Storage. Los archivos grandes (vídeos)
+  /// tienen más tiempo: unos 2 segundos por MB, con un mínimo del tiempo normal.
   Future<void> uploadObject(String bucket, String path, Uint8List bytes, {String contentType = 'image/jpeg'}) async {
+    final perMb = Duration(seconds: 2 * (bytes.length ~/ (1024 * 1024)));
     final res = await _request(
       'POST',
       _object(bucket, path),
       headers: {'Content-Type': contentType, 'x-upsert': 'true'},
       bodyBytes: bytes,
+      timeout: perMb > timeout ? perMb : null,
     );
     _checkStorage(res);
+  }
+
+  /// Dirección firmada y temporal de un archivo privado (para reproducir vídeos).
+  Future<Uri> signedObjectUrl(String bucket, String path, {int expiresIn = 3600}) async {
+    final res = await _request(
+      'POST',
+      Uri.parse('$baseUrl/storage/v1/object/sign/$bucket/$path'),
+      headers: {'Content-Type': 'application/json'},
+      bodyBytes: utf8.encode(jsonEncode({'expiresIn': expiresIn})),
+    );
+    _checkStorage(res);
+    final signed = (jsonDecode(res.body) as Map)['signedURL'] as String;
+    return Uri.parse('$baseUrl/storage/v1$signed');
   }
 
   /// Descarga un archivo de un bucket privado con la sesión del usuario.

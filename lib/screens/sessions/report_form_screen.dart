@@ -1,16 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../../models/codes.dart';
 import '../../models/session.dart';
 import '../../models/session_report.dart';
+import '../../services/media_service.dart';
 import '../../services/session_service.dart';
 import '../../theme/app_colors.dart';
 import '../../utils/l10n.dart';
+import '../../utils/media_limits.dart';
 import '../../utils/refresh.dart';
 import '../../utils/ui.dart';
 import '../../widgets/common.dart';
+import '../../widgets/session_media.dart';
 
 /// A06 · Registrar entrenamiento. Pensado para completarse en menos de un minuto.
 class ReportFormScreen extends StatefulWidget {
@@ -35,6 +39,12 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
   final List<String> _areas = [];
   final Map<String, int> _ratings = {};
   int? _effort;
+
+  /// Fotos y vídeos: los ya guardados que se conservan y los nuevos que aún no se han subido.
+  final List<MediaItem> _media = [];
+  final List<PendingMedia> _pending = [];
+  final List<String> _removed = [];
+
   bool _areasError = false;
   bool _saving = false;
   bool _dirty = false;
@@ -75,6 +85,9 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
           ..clear()
           ..addAll(r?.ratings ?? const {});
         _effort = r?.effort;
+        _media
+          ..clear()
+          ..addAll(r?.media ?? const []);
         _dirty = false;
       });
     } catch (e) {
@@ -101,6 +114,77 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
     }
   });
 
+  int _count(MediaType type) =>
+      _media.where((m) => m.type == type).length + _pending.where((p) => p.type == type).length;
+
+  /// Hoja con las cuatro opciones. Las fotos se reducen al elegirlas; los vídeos se graban
+  /// con un máximo de 30 s y se rechazan si pesan más de 20 MB.
+  Future<void> _addMedia() async {
+    final l = context.l10n;
+    final picker = ImagePicker();
+    final camera = picker.supportsImageSource(ImageSource.camera);
+    final photosLeft = _count(MediaType.image) < MediaLimits.maxPhotos;
+    final videosLeft = _count(MediaType.video) < MediaLimits.maxVideos;
+
+    ListTile option(String value, IconData icon, String title, bool enabled) => ListTile(
+      enabled: enabled,
+      leading: Icon(icon),
+      title: Text(title),
+      onTap: () => Navigator.pop(context, value),
+    );
+
+    final choice = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (camera) option('photo-camera', Icons.photo_camera_outlined, l.mediaTakePhoto, photosLeft),
+            option('photo-gallery', Icons.photo_library_outlined, l.mediaChoosePhoto, photosLeft),
+            if (camera)
+              option('video-camera', Icons.videocam_outlined, l.mediaRecordVideo(MediaLimits.maxVideoSeconds), videosLeft),
+            option('video-gallery', Icons.video_library_outlined, l.mediaChooseVideo, videosLeft),
+          ],
+        ),
+      ),
+    );
+    if (choice == null || !mounted) return;
+
+    final type = choice.startsWith('video') ? MediaType.video : MediaType.image;
+    final source = choice.endsWith('camera') ? ImageSource.camera : ImageSource.gallery;
+    try {
+      final XFile? file = type == MediaType.video
+          ? await picker.pickVideo(source: source, maxDuration: const Duration(seconds: MediaLimits.maxVideoSeconds))
+          : await picker.pickImage(
+              source: source,
+              maxWidth: MediaLimits.photoMaxSide,
+              maxHeight: MediaLimits.photoMaxSide,
+              imageQuality: MediaLimits.photoQuality,
+            );
+      if (file == null) return;
+      final size = await file.length();
+      if (!mounted) return;
+      final rejection = checkMedia(type: type, bytes: size, current: _count(type));
+      if (rejection != null) {
+        showSnack(context, switch (rejection) {
+          MediaRejection.tooBig => l.mediaTooBig(megabytes(size), MediaLimits.maxBytes(type) ~/ (1024 * 1024)),
+          MediaRejection.tooMany =>
+            type == MediaType.video ? l.mediaTooManyVideos(MediaLimits.maxVideos) : l.mediaTooManyPhotos(MediaLimits.maxPhotos),
+        });
+        return;
+      }
+      final bytes = await file.readAsBytes();
+      if (!mounted) return;
+      setState(() {
+        _pending.add(PendingMedia(bytes: bytes, type: type, contentType: mediaContentType(file.name)));
+        _dirty = true;
+      });
+    } catch (_) {
+      if (mounted) showSnack(context, l.mediaPickFailed);
+    }
+  }
+
   Future<void> _save() async {
     final l = context.l10n;
     if (_areas.isEmpty) {
@@ -109,6 +193,24 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
     }
     FocusScope.of(context).unfocus();
     setState(() => _saving = true);
+    final mediaService = context.read<MediaService>();
+
+    // Primero se suben los archivos nuevos; si algo falla, se borran los ya subidos.
+    final uploaded = <MediaItem>[];
+    try {
+      for (final p in _pending) {
+        uploaded.add(await mediaService.upload(widget.sessionId, p.bytes, type: p.type, contentType: p.contentType));
+      }
+    } catch (_) {
+      await mediaService.removeAll(uploaded.map((m) => m.path));
+      if (mounted) {
+        setState(() => _saving = false);
+        showSnack(context, l.mediaUploadFailed);
+      }
+      return;
+    }
+    if (!mounted) return;
+
     final report = SessionReport(
       sessionId: widget.sessionId,
       focusAreas: List.of(_areas),
@@ -117,6 +219,7 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
       drills: _drills.text,
       notes: _notes.text,
       nextGoals: _next.text,
+      media: [..._media, ...uploaded],
     );
     try {
       final service = context.read<SessionService>();
@@ -125,11 +228,14 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
       } else {
         await service.complete(report);
       }
+      // Los archivos quitados se borran solo cuando el registro ya no los usa.
+      await mediaService.removeAll(_removed);
       if (!mounted) return;
       refreshSharedData(context);
       showSnack(context, _editing ? l.reportUpdated : l.reportSaved);
       Navigator.of(context).pop(true);
     } catch (e) {
+      await mediaService.removeAll(uploaded.map((m) => m.path));
       if (mounted) showError(context, e);
     } finally {
       if (mounted) setState(() => _saving = false);
@@ -237,6 +343,21 @@ class _ReportFormScreenState extends State<ReportFormScreen> {
                 labelText: l.nextGoalsLabel,
                 prefixIcon: const Icon(Icons.flag_outlined, color: AppColors.limeDeep),
               ),
+            ),
+            SectionHeader(l.mediaSection),
+            MediaEditor(
+              saved: _media,
+              pending: _pending,
+              onAdd: _addMedia,
+              onRemoveSaved: (m) => setState(() {
+                _media.remove(m);
+                _removed.add(m.path);
+                _dirty = true;
+              }),
+              onRemovePending: (p) => setState(() {
+                _pending.remove(p);
+                _dirty = true;
+              }),
             ),
           ],
         ),

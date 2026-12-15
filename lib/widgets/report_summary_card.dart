@@ -6,6 +6,7 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/l10n.dart';
 import 'common.dart';
+import 'session_media.dart';
 
 /// Resumen del registro de una sesión completada (A05).
 /// Tarjeta clara: la única tarjeta oscura es «La última vez».
@@ -61,6 +62,7 @@ class ReportSummaryCard extends StatelessWidget {
       if ((r.drills ?? '').isNotEmpty) block(l.drillsLabel, r.drills!),
       if ((r.notes ?? '').isNotEmpty) block(l.notesLabel, r.notes!),
       if ((r.nextGoals ?? '').isNotEmpty) block(l.forNextTime, r.nextGoals!),
+      if (r.media.isNotEmpty) ...[Text(l.mediaSection, style: label), MediaGallery(media: r.media)],
     ];
 
     return AppCard(

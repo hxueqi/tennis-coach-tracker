@@ -355,5 +355,20 @@
     }
   },
   "reportMsgClosing": "Great work, see you next time!",
-  "shareDoneEditing": "Done"
+  "shareDoneEditing": "Done",
+  "mediaSection": "Photos and videos",
+  "mediaLimitsHint": "Up to {photos} photos and {videos} video of {seconds} s ({mb} MB max).",
+  "mediaAdd": "Add",
+  "mediaTakePhoto": "Take a photo",
+  "mediaChoosePhoto": "Choose a photo from the gallery",
+  "mediaRecordVideo": "Record a video ({seconds} s)",
+  "mediaChooseVideo": "Choose a video from the gallery",
+  "mediaTooManyPhotos": "This log already has {max} photos.",
+  "mediaTooManyVideos": "You can only add {max} video per log.",
+  "mediaTooBig": "The file is {size} MB and the limit is {max} MB.",
+  "mediaPickFailed": "Couldn't open the file.",
+  "mediaUploadFailed": "Couldn't upload the photos or videos. Try again.",
+  "mediaRemove": "Remove",
+  "mediaLoadFailed": "Couldn't load.",
+  "mediaVideo": "Video"
 }

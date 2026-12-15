@@ -355,5 +355,67 @@
     }
   },
   "reportMsgClosing": "¡Buen trabajo y hasta la próxima!",
-  "shareDoneEditing": "Listo"
+  "shareDoneEditing": "Listo",
+  "mediaSection": "Fotos y vídeos",
+  "mediaLimitsHint": "Hasta {photos} fotos y {videos} vídeo de {seconds} s ({mb} MB como máximo).",
+  "@mediaLimitsHint": {
+    "placeholders": {
+      "photos": {
+        "type": "int"
+      },
+      "videos": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "int"
+      },
+      "mb": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaAdd": "Añadir",
+  "mediaTakePhoto": "Hacer una foto",
+  "mediaChoosePhoto": "Elegir una foto de la galería",
+  "mediaRecordVideo": "Grabar un vídeo ({seconds} s)",
+  "@mediaRecordVideo": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaChooseVideo": "Elegir un vídeo de la galería",
+  "mediaTooManyPhotos": "Ya hay {max} fotos en este registro.",
+  "@mediaTooManyPhotos": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaTooManyVideos": "Solo se puede añadir {max} vídeo por registro.",
+  "@mediaTooManyVideos": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaTooBig": "El archivo pesa {size} MB y el máximo es {max} MB.",
+  "@mediaTooBig": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "mediaPickFailed": "No se pudo abrir el archivo.",
+  "mediaUploadFailed": "No se pudieron subir las fotos o los vídeos. Inténtalo de nuevo.",
+  "mediaRemove": "Quitar",
+  "mediaLoadFailed": "No se pudo cargar.",
+  "mediaVideo": "Vídeo"
 }
