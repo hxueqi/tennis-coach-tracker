@@ -32,7 +32,7 @@ const notes = [
   // 11
   `Respecto al análisis cambié o añadí seis cosas, siempre pensando en el uso real en la pista. Las diez pantallas, las reglas y los endpoints del análisis se mantienen. (30 s)`,
   // 12
-  `Trazo nace con el tenis para validar la idea con un alcance realizable. Como las áreas de trabajo ya son datos, se puede extender a otros deportes de raqueta, después a otros deportes individuales y a la preparación física sin rediseñar la app. Otras mejoras: gráficos de evolución, uso sin conexión, informes en PDF y catalán. (30 s)`,
+  `Trazo nace con el tenis para validar la idea con un alcance realizable. Como las áreas de trabajo ya son datos, se puede extender a otros deportes de raqueta, después a otros deportes individuales y a la preparación física sin rediseñar la app. Otras mejoras: gráficos de evolución, uso sin conexión, informes en PDF y más idiomas. (30 s)`,
   // 13
   `Lo que más he aprendido es a diseñar pensando en el entrenador en la pista, no solo en que el código funcione. Gracias. ¿Preguntas? Posibles preguntas: por qué Supabase y no Firebase (datos relacionados y reglas en la base de datos); cómo gestiono el estado (provider por área y servicios separados); qué pasa sin conexión (la sesión se mantiene y los recordatorios programados siguen funcionando); qué fue lo más difícil (fechas y zonas horarias, y las reglas de seguridad). (30 s + preguntas)`,
 ];
