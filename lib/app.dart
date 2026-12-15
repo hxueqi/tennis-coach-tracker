@@ -14,6 +14,7 @@ import 'screens/home_shell.dart';
 import 'theme/app_colors.dart';
 import 'theme/app_theme.dart';
 import 'utils/ui.dart';
+import 'widgets/common.dart';
 import 'widgets/trazo_logo.dart';
 
 /// Navegador principal: permite abrir una sesión al tocar un recordatorio.
@@ -39,6 +40,8 @@ class TrazoApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       localeListResolutionCallback: (device, _) => locale ?? LocaleProvider.resolve(device),
+      // Tocar fuera de un campo de texto cierra el teclado en todas las pantallas.
+      builder: (context, child) => DismissKeyboard(child: child!),
       home: const AuthGate(),
     );
   }

@@ -28,7 +28,7 @@ const notes = [
   // 9
   `La app se conecta a un único servidor externo, Supabase, con llamadas REST y un token JWT, sin usar su SDK: quería entender cada petición. Dentro de la app separo pantallas, providers para el estado y servicios para la API. Las reglas importantes también están en el servidor: seguridad por filas, una restricción que impide sesiones solapadas y una función que guarda el registro y completa la sesión en una transacción. (45 s)`,
   // 10
-  `Para asegurar la calidad: 39 pruebas automáticas de modelos, servicios, horas libres, recordatorios, texto del resumen y widgets; una prueba de integración que recorre la app completa en español e inglés; un servidor local que imita a Supabase; y flutter analyze sin avisos. (30 s)`,
+  `Para asegurar la calidad: 40 pruebas automáticas de modelos, servicios, horas libres, recordatorios, texto del resumen y widgets; una prueba de integración que recorre la app completa en español e inglés; un servidor local que imita a Supabase; y flutter analyze sin avisos. (30 s)`,
   // 11
   `Respecto al análisis cambié o añadí seis cosas, siempre pensando en el uso real en la pista. Las diez pantallas, las reglas y los endpoints del análisis se mantienen. (30 s)`,
   // 12

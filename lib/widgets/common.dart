@@ -6,6 +6,19 @@ import '../theme/app_colors.dart';
 import '../theme/app_theme.dart';
 import '../utils/l10n.dart';
 
+/// Cierra el teclado al tocar fuera de un campo de texto. Envuelve toda la app.
+class DismissKeyboard extends StatelessWidget {
+  const DismissKeyboard({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => GestureDetector(
+    onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+    child: child,
+  );
+}
+
 /// Círculo lima con las iniciales del alumno o del entrenador.
 class InitialsAvatar extends StatelessWidget {
   const InitialsAvatar(this.initials, {super.key, this.size = 44, this.muted = false});

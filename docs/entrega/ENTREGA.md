@@ -8,7 +8,7 @@ Todo lo que pide «Especificacions de Projecte» y dónde está.
 |---|---|---|
 | Memoria (PDF) | `docs/entrega/Trazo_Memoria_XueqiHuang.pdf` | Lista (revisar la reflexión personal) |
 | Código fuente | https://github.com/hxueqi/tennis-coach-tracker | Falta subir los últimos cambios |
-| APK de Android | `build/app/outputs/flutter-apk/app-debug.apk` (~200 MB) | Generado el 11 dic |
+| APK de Android | `build/app/outputs/flutter-apk/app-debug.apk` (~200 MB) | Generado el 15 dic |
 | Usuario de prueba | **demo@trazo.app** · **trazo1234** | Con datos hasta el 21 dic |
 
 El APK se genera con:

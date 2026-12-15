@@ -25,6 +25,7 @@ Widget wrap(Widget child, {Locale locale = const Locale('es')}) => MaterialApp(
     GlobalWidgetsLocalizations.delegate,
     GlobalCupertinoLocalizations.delegate,
   ],
+  builder: (context, child) => DismissKeyboard(child: child!),
   home: child,
 );
 
@@ -49,6 +50,22 @@ void main() {
     await tester.tap(find.text('Entrar'));
     await tester.pumpAndSettle();
     expect(find.text('Introduce un correo válido'), findsOneWidget);
+  });
+
+  testWidgets('Tocar fuera de un campo cierra el teclado', (tester) async {
+    final auth = AuthService(baseUrl: 'http://localhost', anonKey: 'k', storage: MemoryTokenStorage());
+    await tester.pumpWidget(
+      ChangeNotifierProvider(create: (_) => AuthProvider(auth), child: wrap(const LoginScreen())),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.byType(TextFormField).first);
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isTrue);
+
+    await tester.tapAt(const Offset(20, 20)); // zona vacía de la pantalla
+    await tester.pump();
+    expect(tester.testTextInput.isVisible, isFalse);
+    expect(FocusManager.instance.primaryFocus?.context?.widget, isNot(isA<EditableText>()));
   });
 
   testWidgets('A01 se muestra en inglés', (tester) async {
